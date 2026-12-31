@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>ඉතිහාසය හැදෑරීමේ මූලාශ්‍රය — 10 ශ්‍රේණිය | 01 වන ඒකකය</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Serif+Sinhala:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Broadsheet: page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Sinhala faces listed first per non-Latin spec) */
+      --font-headline: 'Noto Serif Sinhala', 'Bitter', serif;
+      --font-body: 'Noto Serif Sinhala', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans Sinhala', 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --rule-primary: 2px solid var(--primary);
+      --rule-secondary: 2px solid var(--secondary);
+
+      /* Shared semantic & focus tokens */
+      --positive: #0d7680;
+      --positive-bg: #e0f0f1;
+      --warning: #9a6312;
+      --warning-bg: #f4ead6;
+      --focus: #990f3d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 3.2vw, 3.65rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.22;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .num {
+      font-family: 'Bitter', 'Noto Serif Sinhala', serif;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Broadsheet Treatment 1: Masthead rules */
+    .masthead-line {
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+    }
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .masthead-nav a:hover,
+    .masthead-nav a.is-current {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    /* Broadsheet Treatment 3: Column hairlines */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+    .columns-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+    .columns-2 > * {
+      border-left: var(--rule-column);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .columns-2 > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns-2 > :last-child {
+      padding-right: 0;
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: 'Bitter', 'Noto Serif Sinhala', serif;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .stat-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Broadsheet Treatment 4: Section top rule & claret label */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .section-dek {
+      font-family: var(--font-body);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 62ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* Broadsheet Treatment 5: Bare teal tags (only on --background) */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+    .tag-claret {
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    /* Asymmetric editorial split */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .editorial-split-wide-right {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.4fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Rare filled newsprint panel for interactive study tools & forms */
+    .newsprint-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .newsprint-panel-inset {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--rule-primary);
+    }
+
+    /* Buttons (square, no shadows) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn-filter {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: var(--rule-column);
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-filter:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-filter.is-active {
+      background-color: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* Broadsheet Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      text-align: left;
+    }
+    table.broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    table.broadsheet-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+    table.broadsheet-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.broadsheet-table th:first-child,
+    table.broadsheet-table td:first-child {
+      padding-left: 0;
+    }
+    table.broadsheet-table th:last-child,
+    table.broadsheet-table td:last-child {
+      padding-right: 0;
+    }
+    .row-highlight {
+      background-color: var(--primary-container);
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Lists */
+    .numbered-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: var(--rule-column);
+    }
+    .numbered-list li {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-column);
+      align-items: baseline;
+    }
+    .list-idx {
+      font-family: 'Bitter', serif;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Interactive Timeline SVG */
+    .timeline-container {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .timeline-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 170px;
+    }
+    .era-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    /* Interactive Critic & Stone Inscription selector */
+    .selector-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule-ink);
+    }
+    .selector-item {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-column);
+      border-left: 3px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .selector-item:hover {
+      background-color: var(--surface-container-low);
+    }
+    .selector-item.is-selected {
+      background-color: var(--surface-container-low);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .criteria-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .criteria-cell {
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+
+    /* Epigraphy cross-section schematic */
+    .schematic-box {
+      border: var(--rule-column);
+      padding: var(--space-md);
+      background-color: var(--background);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 220px;
+    }
+
+    /* Boundary symbols grid */
+    .symbol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .symbol-cell {
+      padding: var(--space-md);
+      border-right: var(--rule-column);
+      border-bottom: var(--rule-column);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    /* Classification Activity */
+    .activity-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-block: var(--space-md);
+      border-bottom: var(--rule-column);
+      align-items: start;
+    }
+    .activity-row:last-child {
+      border-bottom: var(--rule-section);
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .broadsheet-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .broadsheet-select:focus {
+      border-color: var(--primary);
+    }
+    .feedback-note {
+      grid-column: 1 / -1;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      font-size: 0.93rem;
+    }
+    .feedback-note.is-correct {
+      border-left-color: var(--positive);
+      background-color: var(--positive-bg);
+    }
+    .feedback-note.is-wrong {
+      border-left-color: var(--error);
+      background-color: var(--primary-container);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container);
+      border: var(--rule-column);
+      margin-top: var(--space-sm);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Collapsible details (progressive disclosure for secondary details) */
+    details.editorial-details {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+    }
+    details.editorial-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    details.editorial-details summary::-webkit-details-marker { display: none; }
+    details.editorial-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-section);
+      padding-block: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 820px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .columns > * {
+        border-left: 0;
+        border-bottom: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .editorial-split,
+      .editorial-split-wide-right,
+      .columns-2,
+      .criteria-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns-2 > * {
+        border-left: 0;
+        border-bottom: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .activity-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>10 ශ්‍රේණිය — ඉතිහාසය · 01 වන ඒකකය</span>
+        <nav class="masthead-nav" aria-label="පාඩම් කොටස්">
+          <a href="#classification" class="is-current">වර්ගීකරණය</a>
+          <a href="#literary">සාහිත්‍ය මූලාශ්‍රය</a>
+          <a href="#foreign">විදේශීය වාර්තා</a>
+          <a href="#archaeology">පුරාවිද්‍යාව</a>
+          <a href="#verification">සාක්ෂි තුලනය</a>
+          <a href="#preservation">උරුමය රැකීම</a>
+          <a href="#activity">ක්‍රියාකාරකම</a>
+        </nav>
+      </div>
+      <div class="masthead">
+        <h1>ඉතිහාසය හැදෑරීමේ මූලාශ්‍රය</h1>
+        <p class="standfirst">
+          අතීත මිනිසා ලියා තැබූ ලේඛන හා ගොඩනැඟූ නිර්මාණ තර්කානුකූලව විමසා බලා, එක් එක් කාලපරිච්ඡේදවල ජන ජීවිතය පිළිබඳ විශ්වාසදායී ඉතිහාසයක් ගොඩනඟන ආකාරය.
+        </p>
+      </div>
+
+      <!-- KEY FIGURES ROW -->
+      <div class="columns" aria-label="ඒකකයේ මූලික සංඛ්‍යාත්මක තොරතුරු">
+        <div>
+          <div class="stat-label">ප්‍රධාන මූලාශ්‍රය කොටස්</div>
+          <div class="stat-value">02</div>
+          <div class="stat-note">සාහිත්‍ය හා පුරාවිද්‍යාත්මක</div>
+        </div>
+        <div>
+          <div class="stat-label">දේශීය ලිඛිත සම්ප්‍රදාය</div>
+          <div class="stat-value">වසර 2,000+</div>
+          <div class="stat-note">දීපවංසයෙන් ඇරඹි අඛණ්ඩ වංසකතා</div>
+        </div>
+        <div>
+          <div class="stat-label">සෙල්ලිපි ප්‍රභේද</div>
+          <div class="stat-value">05</div>
+          <div class="stat-note">ලෙන්, ගිරි, ටැම්, පුවරු, ආසන</div>
+        </div>
+        <div>
+          <div class="stat-label">විචාර මිනුම්දඬු</div>
+          <div class="stat-value">04</div>
+          <div class="stat-note">කාලය, කතුවරයා, අරමුණ, මූලය</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-grid" style="padding: 0; max-width: none; gap: var(--space-2xl);">
+      <!-- SECTION 1: CLASSIFICATION & TIMELINE -->
+      <section id="classification" class="section-open reveal">
+        <div class="section-header">
+          <span class="section-label">1.1 මූලාශ්‍රය වර්ගීකරණය</span>
+          <h2>ලේඛන සහ භෞතික නිර්මාණ ඔස්සේ අතීතය කියැවීම</h2>
+          <p class="section-dek">
+            ඉතිහාසය යනු අතීත මිනිස් ක්‍රියාකාරකම් පිළිබඳ හදාරන විෂයකි. අතීත මිනිසුන් ලියා තැබූ දේ හා ඔවුන්ගේ නිර්මාණ මගින් එම යුගයේ සමාජ පරිසරය හඳුනා ගත හැකි බැවින් ඒවා <strong>මූලාශ්‍රය</strong> ලෙස හැඳින්වේ.
+          </p>
+        </div>
+
+        <div class="columns-2">
+          <div>
+            <span class="tag">පළමු ප්‍රභේදය</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">1. සාහිත්‍ය මූලාශ්‍රය</h3>
+            <p>
+              අතීත ප්‍රජාව විසින් විවිධ කාල වකවානුවල ලියන ලද ග්‍රන්ථ හෝ ලේඛන සාහිත්‍ය මූලාශ්‍රය ලෙස සැලකේ. ශ්‍රී ලංකාවේ ඉතිහාසය හැදෑරීමට යොදා ගත හැකි සාහිත්‍ය මූලාශ්‍රය <strong>දේශීය</strong> සහ <strong>විදේශීය</strong> යනුවෙන් දෙකොටසකට බෙදේ.
+            </p>
+            <p class="tag" style="margin-top: var(--space-xs);">උදාහරණ: දීපවංසය, මහාවංසය, පාහියන් වාර්තාව, එදා හෙළදිව</p>
+          </div>
+          <div>
+            <span class="tag">දෙවන ප්‍රභේදය</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">2. පුරාවිද්‍යාත්මක මූලාශ්‍රය</h3>
+            <p>
+              පුරාවිද්‍යා කැණීම් හා පර්යේෂණ මගින් සොයා ගැනෙන පුරාවස්තු, ස්මාරක, කාසි, ශිලාලිපි හා විවිධ නටබුන් ආදිය පුරාවිද්‍යාත්මක මූලාශ්‍රය ලෙස හැඳින්වේ. මේවා බොහෝ විට සිදුවීම්වලට <strong>සමකාලීන</strong> සාක්ෂි වේ.
+            </p>
+            <p class="tag" style="margin-top: var(--space-xs);">උදාහරණ: බ්‍රාහ්මීය සෙල්ලිපි, කහපණ කාසි, සීගිරිය, පනාකඩුව සන්නස</p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE TIMELINE -->
+        <div class="timeline-container">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <span class="tag-claret">කාලරේඛා අන්තර්ක්‍රියාව</span>
+              <h3>මූලාශ්‍රය පරම්පරාවන්ගේ කාල පරාසය (ක්‍රි.පූ. 2 සියවස – ක්‍රි.ව. 18 සියවස)</h3>
+            </div>
+            <span class="stat-label" id="timeline-active-era">කාලපරිච්ඡේදයක් තෝරන්න</span>
+          </div>
+
+          <svg class="timeline-svg" viewBox="0 0 920 180" role="img" aria-label="ශ්‍රී ලංකාවේ සාහිත්‍ය හා පුරාවිද්‍යා මූලාශ්‍රය කාලරේඛාව">
+            <!-- Horizontal gridlines -->
+            <line x1="40" y1="30" x2="880" y2="30" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="40" y1="85" x2="880" y2="85" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="40" y1="140" x2="880" y2="140" stroke="var(--outline)" stroke-width="1.5" />
+
+            <!-- Track Labels -->
+            <text x="40" y="22" fill="var(--secondary)" font-size="11" font-weight="700">පුරාවිද්‍යා සාක්ෂි (සෙල්ලිපි / කාසි / නටබුන්)</text>
+            <text x="40" y="77" fill="var(--primary)" font-size="11" font-weight="700">දේශීය හා විදේශීය සාහිත්‍ය මූලාශ්‍රය</text>
+
+            <!-- Archaeological continuous span bar: 2nd BCE to Kandy -->
+            <rect x="70" y="34" width="760" height="14" fill="var(--data-2)" opacity="0.85" />
+            <text x="76" y="45" fill="var(--on-primary)" font-size="10" font-weight="700">බ්‍රාහ්මීය ලිපි ඇරඹුමේ සිට මහනුවර සමය දක්වා අඛණ්ඩ ශිලාලේඛන</text>
+
+            <!-- Literary span bar: 4th CE to 18th CE -->
+            <rect x="275" y="90" width="555" height="14" fill="var(--data-1)" opacity="0.85" />
+            <text x="282" y="101" fill="var(--on-primary)" font-size="10" font-weight="700">දීපවංසය, මහාවංසය, විදේශීය දේශාටන හා කාව්‍ය ග්‍රන්ථ</text>
+
+            <!-- Early pre-BCE / Roman-Greek indirect mentions -->
+            <rect x="70" y="90" width="180" height="14" fill="var(--data-context)" />
+            <text x="76" y="101" fill="var(--on-surface)" font-size="10" font-weight="700">පැරණි ග්‍රීක/රෝම සහ අටුවා සම්ප්‍රදාය</text>
+
+            <!-- Era Markers -->
+            <g class="timeline-marker" data-era="0" style="cursor: pointer;" onclick="selectTimelineEra(0)">
+              <line x1="110" y1="30" x2="110" y2="148" stroke="var(--on-surface)" stroke-width="1.5" />
+              <circle cx="110" cy="140" r="6" fill="var(--secondary)" stroke="var(--background)" stroke-width="2" />
+              <text x="110" y="166" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">ක්‍රි.පූ. 2 – ක්‍රි.ව. 2</text>
+            </g>
+            <g class="timeline-marker" data-era="1" style="cursor: pointer;" onclick="selectTimelineEra(1)">
+              <line x1="310" y1="30" x2="310" y2="148" stroke="var(--on-surface)" stroke-width="1.5" />
+              <circle cx="310" cy="140" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+              <text x="310" y="166" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">ක්‍රි.ව. 4 – 6 සියවස්</text>
+            </g>
+            <g class="timeline-marker" data-era="2" style="cursor: pointer;" onclick="selectTimelineEra(2)">
+              <line x1="480" y1="30" x2="480" y2="148" stroke="var(--on-surface)" stroke-width="1.5" />
+              <circle cx="480" cy="140" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+              <text x="480" y="166" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">ක්‍රි.ව. 7 – 12 සියවස්</text>
+            </g>
+            <g class="timeline-marker" data-era="3" style="cursor: pointer;" onclick="selectTimelineEra(3)">
+              <line x1="650" y1="30" x2="650" y2="148" stroke="var(--on-surface)" stroke-width="1.5" />
+              <circle cx="650" cy="140" r="6" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2" />
+              <text x="650" y="166" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">14 – 16 සියවස්</text>
+            </g>
+            <g class="timeline-marker" data-era="4" style="cursor: pointer;" onclick="selectTimelineEra(4)">
+              <line x1="805" y1="30" x2="805" y2="148" stroke="var(--on-surface)" stroke-width="1.5" />
+              <circle cx="805" cy="140" r="6" fill="var(--data-4)" stroke="var(--background)" stroke-width="2" />
+              <text x="805" y="166" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">17 – 18 සියවස්</text>
+            </g>
+          </svg>
+
+          <div class="era-btn-row" role="group" aria-label="කාලපරිච්ඡේද තේරීම">
+            <button type="button" class="btn-filter is-active" id="era-btn-0" onclick="selectTimelineEra(0)">ක්‍රි.පූ. 2 – ක්‍රි.ව. 2</button>
+            <button type="button" class="btn-filter" id="era-btn-1" onclick="selectTimelineEra(1)">ක්‍රි.ව. 4 – 6 සියවස්</button>
+            <button type="button" class="btn-filter" id="era-btn-2" onclick="selectTimelineEra(2)">ක්‍රි.ව. 7 – 12 සියවස්</button>
+            <button type="button" class="btn-filter" id="era-btn-3" onclick="selectTimelineEra(3)">ගම්පොළ – කෝට්ටේ සමය</button>
+            <button type="button" class="btn-filter" id="era-btn-4" onclick="selectTimelineEra(4)">17 – 18 සියවස් (මහනුවර)</button>
+          </div>
+
+          <div class="newsprint-panel-inset" id="timeline-detail-box" style="margin-top: var(--space-md);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INDIGENOUS LITERARY SOURCES & CRITIQUE -->
+      <section id="literary" class="section-open reveal">
+        <div class="section-header">
+          <span class="section-label">දේශීය සාහිත්‍ය මූලාශ්‍රය</span>
+          <h2>පුස්කොළ පොතින් අඛණ්ඩ වංසකතාවකට</h2>
+          <p class="section-dek">
+            අදින් වසර දෙදහසකට පමණ පෙර සිට ශ්‍රී ලාංකිකයන් විසින් ගද්‍ය හා පද්‍ය වශයෙන් ලියන ලද කෘති දේශීය සාහිත්‍ය මූලාශ්‍රය ගණයට අයත් වේ. ලොව රටක ඉතිහාසය අඛණ්ඩව එකම කෘතියක ලියැවී ඇති රටවල් සංඛ්‍යාව සීමිත බැවින් මහාවංසය ලාංකිකයන්ට ආඩම්බර විය හැකි මූලාශ්‍රයකි.
+          </p>
+        </div>
+
+        <div class="editorial-split">
+          <div>
+            <h3>වංසකතා සම්ප්‍රදායේ විකාශනය</h3>
+            <p style="margin-top: var(--space-sm);">
+              ශ්‍රී ලංකාවේ දේශීය සාහිත්‍ය මූලාශ්‍රය අතර පැරණිතම කෘතිය <strong>දීපවංසය</strong> යි. ක්‍රිස්තු වර්ෂ 4 වන සියවසේ පමණ රචිත මෙහි මහසෙන් රාජ්‍ය සමය අවසානය තෙක් ඓතිහාසික හා ශාසන ඉතිහාස පුවත් ඇතුළත් වේ. එහෙත් කරුණු කෙටියෙන් දැක්වීම හා පුනරුක්ති දෝෂ තිබීම නිසා වඩා අඩුපාඩු අඩු කෘතියක් ලෙස <strong>මහාවංසය</strong> රචනා විය.
+            </p>
+            <p>
+              මහාවංසයේ මුල් කොටස ක්‍රිස්තු වර්ෂ 5 හෝ 6 වන සියවසේ දී අනුරාධපුර <strong>දික්සඳ සෙනෙවියා පිරිවෙනේ</strong> විසූ <strong>මහානාම හිමියන්</strong> විසින් රචනා කරන ලදී. මුල් කෘති වූ සීහළට්ඨකතා මහාවංසය, උත්තර විහාරට්ඨකතා හා විනයට්ඨකතා යන ග්‍රන්ථවල ආභාසය දීපවංසයටත් මහාවංසයටත් ලැබී ඇත. මහානාම හිමියන්ගෙන් පසුව වෙනත් කතුවරුන් විසින් වරින් වර කොටස් එක් කිරීමෙන් මහාවංසය අඛණ්ඩ කෘතියක් ලෙස දීර්ඝ විය.
+            </p>
+            <p>
+              මහාවංසයේ මුල් කොටස ලියැවී සියවස් හතරකට පමණ පසු, එහි ඇතැම් තැන් විස්තර කරමින් අර්ථ විවරණය සඳහා පාලි භාෂාවෙන් <strong>වංසත්ථප්පකාසිනී</strong> නම් මහාවංස ටීකාව සම්පාදනය කෙරිණි. වෙනත් මූලාශ්‍රයවලින් නොලැබෙන තොරතුරු රැසක් එහි ඇතුළත් ය.
+            </p>
+
+            <div class="pull-quote">
+              “පුරාණ කාලයට අයත් සාහිත්‍ය, ආගමික තොරතුරු හා වංසකතා ලියැවී ඇත්තේ පුස්කොළ පොත්වල ය. දීර්ඝ කාලයකට අයත් පුස්කොළ පොත් සම්ප්‍රදායක් ශ්‍රී ලංකාව සතු ව තිබේ.”
+            </div>
+          </div>
+
+          <div>
+            <h3>යුග අනුව විවිධ දේශීය ග්‍රන්ථ</h3>
+            <p style="margin-top: var(--space-sm); color: var(--on-surface-variant);">
+              අනුරාධපුර යුගයේ සිට කෝට්ටේ යුගය දක්වා බොහෝ කෘති ආගමික අරමුණින් ලියැවිණි. ඒවා රචනා වූයේ එහි සඳහන් සිදුවීම්වලින් සියවස් කිහිපයකට පසුව ය.
+            </p>
+            <div class="table-wrap">
+              <table class="broadsheet-table">
+                <thead>
+                  <tr>
+                    <th>සාහිත්‍ය ප්‍රභේදය / යුගය</th>
+                    <th>ප්‍රධාන කෘති සහ අන්තර්ගතය</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>ධර්ම හා වංස ග්‍රන්ථ</strong><br><span class="stat-label">රජරට ශිෂ්ටාචාර සමය</span></td>
+                    <td>බෝධිවංශය, ථූපවංශය, ධාතුවංශය, පූජාවලිය, සද්ධර්මාලංකාරය</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ගම්පොළ – කෝට්ටේ</strong><br><span class="stat-label">ශාසන හා දේශපාලන</span></td>
+                    <td>නිකාය සංග්‍රහය (ශාසන ඉතිහාසය), රාජාවලිය (දේශපාලන තොරතුරු)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>සන්දේශ කාව්‍ය</strong><br><span class="stat-label">කෝට්ටේ – මහනුවර</span></td>
+                    <td>මයුර සන්දේශය, තිසර සන්දේශය, සැළලිහිණි සන්දේශය</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ප්‍රශස්ති කාව්‍ය</strong><br><span class="stat-label">කෝට්ටේ – මහනුවර</span></td>
+                    <td>පැරකුම්බා සිරිත</td>
+                  </tr>
+                  <tr>
+                    <td><strong>හටන් කාව්‍ය</strong><br><span class="stat-label">කෝට්ටේ – මහනුවර</span></td>
+                    <td>සීතාවක හටන, කොන්ස්තන්තිනූ හටන, ඉංග්‍රීසි හටන</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details class="editorial-details" style="margin-top: var(--space-md);">
+              <summary>අමතර තොරතුරු: දික්සඳ සෙනෙවියා පිරිවෙන යනු කුමක්ද?</summary>
+              <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+                අනුරාධපුර මහාවිහාරයට අනුබද්ධව පැවති පිරිවෙන් මඬුල්ලට අයත් ප්‍රධාන පිරිවෙන් අතර සුන්හාත පිරිවෙන, මරුගණ පිරිවෙන, ඵලග්ග පිරිවෙන මෙන්ම දික්සඳ සෙනෙවියා පිරිවෙන ද විය. මහාවංසය රචනා කළ මහානාම හිමියන් වැඩ වාසය කළේ මෙම පිරිවෙනෙහි ය.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE MOMENT 1: 4-CRITERIA SOURCE EVALUATOR -->
+        <div class="newsprint-panel">
+          <span class="tag-claret">විචාර බුද්ධියෙන් මූලාශ්‍රය පිරික්සීම</span>
+          <h3 style="margin-top: var(--space-xs);">සාහිත්‍ය මූලාශ්‍රය විචාර පරීක්ෂකය (කරුණු 04)</h3>
+          <p style="color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            ඉතිහාසය ගොඩනැඟීමට සාහිත්‍ය මූලාශ්‍රය යොදා ගැනීමේ දී කාලය, කතුවරයා, අරමුණු හා කරුණු සපයා ගත් ආකාරය යන කරුණු හතර විමසිය යුතු ය. පහත මූලාශ්‍රයක් තෝරා එම පරීක්ෂණය සිදු කරන්න.
+          </p>
+
+          <div class="editorial-split-wide-right" style="margin-top: var(--space-md);">
+            <div class="selector-list" role="tablist" aria-label="සාහිත්‍ය මූලාශ්‍රය ලැයිස්තුව">
+              <button type="button" class="selector-item is-selected" id="critic-btn-0" onclick="selectCriticSource(0)">
+                <span>01. දීපවංසය</span>
+                <span class="stat-label">ක්‍රි.ව. 4 සියවස</span>
+              </button>
+              <button type="button" class="selector-item" id="critic-btn-1" onclick="selectCriticSource(1)">
+                <span>02. මහාවංසය (මුල් කොටස)</span>
+                <span class="stat-label">ක්‍රි.ව. 5–6 සියවස්</span>
+              </button>
+              <button type="button" class="selector-item" id="critic-btn-2" onclick="selectCriticSource(2)">
+                <span>03. එදා හෙළදිව (රොබට් නොක්ස්)</span>
+                <span class="stat-label">ක්‍රි.ව. 1681</span>
+              </button>
+              <button type="button" class="selector-item" id="critic-btn-3" onclick="selectCriticSource(3)">
+                <span>04. ක්වේරෝස් පියතුමාගේ ග්‍රන්ථය</span>
+                <span class="stat-label">ක්‍රි.ව. 1688</span>
+              </button>
+            </div>
+
+            <div id="critic-detail-panel" style="background: var(--background); padding: var(--space-md); border: var(--rule-column);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: FOREIGN LITERARY SOURCES -->
+      <section id="foreign" class="section-open reveal">
+        <div class="section-header">
+          <span class="section-label">විදේශීය සාහිත්‍ය මූලාශ්‍රය</span>
+          <h2>ඉන්දියානු සාගරයේ වෙළෙඳ සබඳතා සහ විදේශීය දේශාටන වාර්තා</h2>
+          <p class="section-dek">
+            අනුරාධපුර යුගයේ මුල්භාගයේ සිටම ශ්‍රී ලංකාව විදේශ රටවල් සමඟ වෙළෙඳ සබඳතා පැවැත්වූ බැවින් ක්‍රිස්තු පූර්ව අවධියේ පවා විදේශීය කෘතිවල ලංකාව ගැන සඳහන් විය. දකුණු ඉන්දියාවේ <strong>සිලප්පාදිකාරම්, මණිමේඛලෙයි, පදිර්රුපත්තු</strong> වැනි දෙමළ ග්‍රන්ථවල ද ලංකාව පිළිබඳ තොරතුරු හමු වේ.
+          </p>
+        </div>
+
+        <!-- SVG GEOGRAPHIC OBSERVER NETWORK -->
+        <div class="schematic-box">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <div>
+              <span class="tag">දැනුම් ජාලය (වගු 1.2 සහ 1.3)</span>
+              <h3 style="margin-top: var(--space-xs);">ලංකාවට පැමිණ ලියූවන් සහ නොපැමිණ අසා ලියූවන්</h3>
+            </div>
+            <span class="stat-label">ටොලමි (ක්‍රි.ව. 90–168) ඇලෙක්සැන්ඩ්‍රියාවේ සිට ලංකා සිතියම ඇන්දේ ය</span>
+          </div>
+
+          <svg class="schematic-svg" viewBox="0 0 920 260" role="img" aria-label="ශ්‍රී ලංකාව පිළිබඳ විදේශීය මූලාශ්‍රය පැමිණි කලාප දැක්වෙන රූප සටහන">
+            <!-- Subtle grid -->
+            <line x1="0" y1="65" x2="920" y2="65" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="0" y1="130" x2="920" y2="130" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="0" y1="195" x2="920" y2="195" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+
+            <!-- Center Hub: Sri Lanka -->
+            <rect x="395" y="102" width="130" height="56" fill="var(--on-surface)" />
+            <text x="460" y="127" text-anchor="middle" fill="var(--background)" font-size="14" font-weight="700">ශ්‍රී ලංකාව</text>
+            <text x="460" y="146" text-anchor="middle" fill="var(--surface-container)" font-size="11">මූලාශ්‍රය කේන්ද්‍රය</text>
+
+            <!-- Left Column: Unvisited (Indirect) -->
+            <text x="30" y="28" fill="var(--primary)" font-size="12" font-weight="700">ලංකාවට නොපැමිණ අසා ලියූ මූලාශ්‍රය (වගුව 1.3)</text>
+
+            <line x1="255" y1="62" x2="395" y2="118" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <rect x="30" y="42" width="225" height="40" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+            <text x="42" y="60" fill="var(--on-surface)" font-size="12" font-weight="700">ග්‍රීක හා රෝම (ඇලෙක්සැන්ඩ්‍රියාව)</text>
+            <text x="42" y="75" fill="var(--on-surface-variant)" font-size="10.5">ඇරිස්ටෝටල්, මෙගස්තීනිස්, ප්ලිනී, ටොලමි</text>
+
+            <line x1="255" y1="130" x2="395" y2="130" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <rect x="30" y="110" width="225" height="40" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+            <text x="42" y="128" fill="var(--on-surface)" font-size="12" font-weight="700">චීන (ඉන්දියාවේ සිට)</text>
+            <text x="42" y="143" fill="var(--on-surface-variant)" font-size="10.5">හියුං සිඇං භික්ෂුව (ක්‍රි.ව. 602–664)</text>
+
+            <line x1="255" y1="198" x2="395" y2="142" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <rect x="30" y="178" width="225" height="40" fill="var(--background)" stroke="var(--outline)" stroke-width="1" />
+            <text x="42" y="196" fill="var(--on-surface)" font-size="12" font-weight="700">පෘතුගීසි (ඉන්දියාවේ සිට)</text>
+            <text x="42" y="211" fill="var(--on-surface-variant)" font-size="10.5">ෆර්නාඕ ද ක්වේරෝස් පියතුමා (1688)</text>
+
+            <!-- Right Column: Visited (Firsthand) -->
+            <text x="650" y="28" fill="var(--secondary)" font-size="12" font-weight="700">ලංකාවට පැමිණ ඇසින් දුටු මූලාශ්‍රය (වගුව 1.2)</text>
+
+            <line x1="525" y1="114" x2="650" y2="62" stroke="var(--secondary)" stroke-width="2" />
+            <rect x="650" y="42" width="240" height="40" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="662" y="60" fill="var(--on-surface)" font-size="12" font-weight="700">චීන හා අරාබි දේශාටන</text>
+            <text x="662" y="75" fill="var(--on-surface-variant)" font-size="10.5">පාහියන් හිමි (5 සි.), ඉබන් බතූතා</text>
+
+            <line x1="525" y1="130" x2="650" y2="130" stroke="var(--secondary)" stroke-width="2" />
+            <rect x="650" y="110" width="240" height="40" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="662" y="128" fill="var(--on-surface)" font-size="12" font-weight="700">පෘතුගීසි හා ඕලන්ද (17 සි.)</text>
+            <text x="662" y="143" fill="var(--on-surface-variant)" font-size="10.5">ජොආඕ රිබෙයිරෝ (වසර 18), පිලිප්පස් බැල්දියස්</text>
+
+            <line x1="525" y1="146" x2="650" y2="198" stroke="var(--secondary)" stroke-width="2" />
+            <rect x="650" y="178" width="240" height="40" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.5" />
+            <text x="662" y="196" fill="var(--on-surface)" font-size="12" font-weight="700">ඉංග්‍රීසි (17 සි. මහනුවර සමාජය)</text>
+            <text x="662" y="211" fill="var(--on-surface-variant)" font-size="10.5">රොබට් නොක්ස් — එදා හෙළදිව (වසර 19)</text>
+
+            <!-- Legend at bottom -->
+            <line x1="30" y1="242" x2="65" y2="242" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="72" y="246" fill="var(--on-surface-variant)" font-size="11">අසා දැන ගත් වාර්තා</text>
+            <line x1="230" y1="242" x2="265" y2="242" stroke="var(--secondary)" stroke-width="2" />
+            <text x="272" y="246" fill="var(--on-surface-variant)" font-size="11">සියැසින් දැක ලියූ වාර්තා</text>
+          </svg>
+        </div>
+
+        <!-- FILTERABLE FOREIGN SOURCES EXPLORER -->
+        <div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+            <div class="btn-group" role="group" aria-label="විදේශීය මූලාශ්‍රය පෙරහන">
+              <button type="button" class="btn-filter is-active" id="foreign-filter-all" onclick="filterForeignSources('all')">සියලු මූලාශ්‍රය (09)</button>
+              <button type="button" class="btn-filter" id="foreign-filter-visited" onclick="filterForeignSources('visited')">ලංකාවට පැමිණි අය (05)</button>
+              <button type="button" class="btn-filter" id="foreign-filter-indirect" onclick="filterForeignSources('indirect')">නොපැමිණ අසා ලියූ අය (04)</button>
+            </div>
+            <span class="stat-label" id="foreign-count-label">පෙන්වන්නේ: 09 / 09</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="broadsheet-table">
+              <thead>
+                <tr>
+                  <th>මූලාශ්‍රය වර්ගය</th>
+                  <th>කතුවරයා හා කෘතිය</th>
+                  <th>සාක්ෂි ස්වභාවය</th>
+                  <th>ඓතිහාසික තොරතුරු හා විශේෂත්වය</th>
+                </tr>
+              </thead>
+              <tbody id="foreign-table-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4 BENEFITS OF LITERARY SOURCES -->
+        <div style="border-top: var(--rule-ink); padding-top: var(--space-md);">
+          <span class="tag-claret">සාරාංශය</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">සාහිත්‍ය මූලාශ්‍රයවලින් ලැබෙන ප්‍රධාන ප්‍රයෝජන 04</h3>
+          <div class="columns">
+            <div>
+              <div class="stat-label">ප්‍රයෝජනය 01</div>
+              <p><strong>ඓතිහාසික කාල අනුපිළිවෙළ</strong> නිවැරදිව සකස් කර ගැනීමට හැකි වීම.</p>
+            </div>
+            <div>
+              <div class="stat-label">ප්‍රයෝජනය 02</div>
+              <p>එක් එක් අවධිවල <strong>දේශපාලන, ආර්ථික, සමාජ හා සංස්කෘතික</strong> කටයුතු පිළිබඳ තොරතුරු ලබා ගැනීම.</p>
+            </div>
+            <div>
+              <div class="stat-label">ප්‍රයෝජනය 03</div>
+              <p>එක් මූලාශ්‍රයකින් ලැබෙන තොරතුරු <strong>තවත් මූලාශ්‍රයක් මගින් සනාථ කර</strong> ගැනීම.</p>
+            </div>
+            <div>
+              <div class="stat-label">ප්‍රයෝජනය 04</div>
+              <p>රටක <strong>විදේශීය සබඳතා</strong> අධ්‍යයනය කිරීමට (විදේශීය සාහිත්‍ය මූලාශ්‍රය මෙහි දී විශේෂයෙන් වැදගත් වේ).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ARCHAEOLOGICAL SOURCES -->
+      <section id="archaeology" class="section-open reveal">
+        <div class="section-header">
+          <span class="section-label">2. පුරාවිද්‍යාත්මක මූලාශ්‍රය</span>
+          <h2>අභිලේඛන, කාසි, නටබුන් සහ කලා නිර්මාණ</h2>
+          <p class="section-dek">
+            සාහිත්‍ය මූලාශ්‍රයවල සඳහන් නොවන බොහෝ තොරතුරු අනාවරණය කර ගැනීමටත්, ලිඛිත වාර්තාවල අඩුපාඩු සම්පූර්ණ කර සනාථ කර ගැනීමටත් පුරාවිද්‍යාත්මක මූලාශ්‍රය උපකාරී වේ.
+          </p>
+        </div>
+
+        <!-- 4A. EPIGRAPHY & STONE INSCRIPTION TYPES -->
+        <div class="editorial-split">
+          <div>
+            <span class="tag">අභිලේඛන හා සෙල්ලිපි (වගු 1.4 සහ 1.5)</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">විවිධ මාධ්‍ය මත ලියූ පැරණි ලේඛන</h3>
+            <p>
+              ගල් (ශිලා), මැටි පුවරු, බිත්ති, තඹ තහඩු, රන් තහඩු, දැව හා විවිධ භාජන ආදියෙහි ලියා ඇති පැරණි ලේඛන පොදුවේ <strong>අභිලේඛන</strong> නම් වේ. ගල් මත ලියූ ලේඛන <strong>ශිලාලේඛන හෙවත් සෙල්ලිපි</strong> ලෙස හැඳින්වේ.
+            </p>
+            <p>
+              මෙරට පැරණිතම ශිලාලේඛන <strong>බ්‍රාහ්මීය ලිපි</strong> ලෙස හැඳින්වෙන අතර, ප්‍රධාන වශයෙන් භික්ෂූන් වහන්සේලාට ලෙන් පිදීම වාර්තා කිරීමට ඒවා ලියා ඇත. ක්‍රිස්තු පූර්ව 2 වන සියවසේ සිට මහනුවර රාජ්‍ය සමය දක්වා අඛණ්ඩව සෙල්ලිපි ලිවීම පැවතුණි. ක්‍රිස්තු වර්ෂ 2 වන සියවසෙන් පසුව විහාරාරාමවලට ගම්බිම් පිදීම, විහාර පාලනය, රජයේ නීති, බදු අයකිරීම, වෙළෙඳාම, වැරදිකරුවන්ට සමාව දීම සහ සේවය ඇගයීම ආදිය ද සෙල්ලිපිවල සඳහන් කෙරිණි.
+            </p>
+
+            <!-- Stone Inscription Visual Schematic -->
+            <div class="schematic-box" style="margin-top: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-sm);">
+                <span class="tag-claret">සෙල්ලිපි වර්ග 05 — ගලේ ස්වරූපය අනුව</span>
+                <span class="stat-label" id="inscription-type-label">වර්ගයක් මත ක්ලික් කරන්න</span>
+              </div>
+              <svg class="schematic-svg" viewBox="0 0 600 185" role="img" aria-label="සෙල්ලිපි වර්ග පහේ රූප සටහන">
+                <!-- Ground line -->
+                <line x1="15" y1="150" x2="585" y2="150" stroke="var(--outline)" stroke-width="1.5" />
+
+                <!-- 1. Len Lipi (Cave drip-ledge) -->
+                <g style="cursor: pointer;" onclick="selectInscriptionType(0)">
+                  <path d="M25,150 L25,55 Q50,25 100,40 L100,62 L48,68 L48,150 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                  <path d="M52,55 L96,55" stroke="var(--primary)" stroke-width="2.5" />
+                  <text x="62" y="170" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">ලෙන් ලිපි</text>
+                </g>
+
+                <!-- 2. Giri Lipi (Rock outcrop) -->
+                <g style="cursor: pointer;" onclick="selectInscriptionType(1)">
+                  <path d="M125,150 Q145,75 180,72 Q215,75 230,150 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                  <rect x="160" y="92" width="38" height="22" fill="none" stroke="var(--primary)" stroke-width="2" />
+                  <line x1="165" y1="100" x2="193" y2="100" stroke="var(--primary)" stroke-width="1.5" />
+                  <line x1="165" y1="107" x2="193" y2="107" stroke="var(--primary)" stroke-width="1.5" />
+                  <text x="178" y="170" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">ගිරි ලිපි</text>
+                </g>
+
+                <!-- 3. Tam Lipi (Stone pillar) -->
+                <g style="cursor: pointer;" onclick="selectInscriptionType(2)">
+                  <rect x="275" y="40" width="28" height="110" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                  <line x1="281" y1="58" x2="297" y2="58" stroke="var(--primary)" stroke-width="1.5" />
+                  <line x1="281" y1="68" x2="297" y2="68" stroke="var(--primary)" stroke-width="1.5" />
+                  <line x1="281" y1="78" x2="297" y2="78" stroke="var(--primary)" stroke-width="1.5" />
+                  <line x1="281" y1="88" x2="297" y2="88" stroke="var(--primary)" stroke-width="1.5" />
+                  <text x="289" y="170" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">ටැම් ලිපි</text>
+                </g>
+
+                <!-- 4. Puwara Lipi (Prepared upright slab) -->
+                <g style="cursor: pointer;" onclick="selectInscriptionType(3)">
+                  <rect x="360" y="50" width="64" height="100" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                  <line x1="370" y1="66" x2="414" y2="66" stroke="var(--primary)" stroke-width="1.5" />
+                  <line x1="370" y1="76" x2="414" y2="76" stroke="var(--primary)" stroke-width="1.5" />
+                  <line x1="370" y1="86" x2="414" y2="86" stroke="var(--primary)" stroke-width="1.5" />
+                  <line x1="370" y1="96" x2="414" y2="96" stroke="var(--primary)" stroke-width="1.5" />
+                  <text x="392" y="170" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">පුවරු ලිපි</text>
+                </g>
+
+                <!-- 5. Asana Lipi (Flower-altar horizontal slab) -->
+                <g style="cursor: pointer;" onclick="selectInscriptionType(4)">
+                  <rect x="465" y="122" width="105" height="28" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                  <line x1="476" y1="132" x2="559" y2="132" stroke="var(--primary)" stroke-width="1.5" />
+                  <line x1="476" y1="140" x2="559" y2="140" stroke="var(--primary)" stroke-width="1.5" />
+                  <text x="517" y="170" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">ආසන ලිපි</text>
+                </g>
+              </svg>
+              <div id="inscription-type-detail" style="margin-top: var(--space-sm); font-size: 0.94rem; border-top: var(--rule-column); padding-top: var(--space-sm);">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3>අභිලේඛන මාධ්‍ය සහ සුවිශේෂී නිදසුන්</h3>
+            <div class="table-wrap" style="margin-top: var(--space-sm);">
+              <table class="broadsheet-table">
+                <thead>
+                  <tr>
+                    <th>ලියා ඇති මාධ්‍යය</th>
+                    <th>ප්‍රධාන උදාහරණය</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>ශිලා (ගල්)</strong></td>
+                    <td>කීර්ති ශ්‍රී නිශ්ශංකමල්ල රජුගේ <strong>ගල්පොත සෙල්ලිපිය</strong> (පොළොන්නරුව)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>බිත්ති</strong></td>
+                    <td><strong>සීගිරි ගී</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>තඹ තහඩු</strong></td>
+                    <td>පළමු වන විජයබාහු රජුගේ <strong>පනාකඩුව තඹ සන්නස</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>රන් තහඩු</strong></td>
+                    <td><strong>වල්ලිපුරම් රන්පත</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>දැව</strong></td>
+                    <td><strong>ඇම්බැක්කේ දේවාලයේ</strong> දැව කණුවල ලියූ ලේඛන</td>
+                  </tr>
+                  <tr>
+                    <td><strong>මැටි පුවරු</strong></td>
+                    <td>උළු හා ගඩොල් මත ලියූ අකුරු</td>
+                  </tr>
+                  <tr>
+                    <td><strong>භාජන</strong></td>
+                    <td>මැටි වළං, පාත්‍ර ආදියේ ලියූ අකුරු</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="newsprint-panel-inset" style="margin-top: var(--space-md);">
+              <span class="tag-claret">පනාකඩුව තඹ සන්නස — ක්‍රි.ව. 12 වන සියවස</span>
+              <p style="margin-top: var(--space-xs); font-size: 0.95rem;">
+                පළමු වන විජයබාහු රජතුමා තමාට පක්ෂපාතීත්වය දැක්වූ <strong>සිත්නාරුබිම් බුදල්නා</strong> නම් නිලධාරියාට කළගුණ සලකනු පිණිස පිරිනමන ලදී. මෙහි පළමු පේළියේ සිට තෙවන පේළිය දක්වා <em>“සිරිසඟබෝ විජයබාහු රජපා වහන්සේ”</em> යන රාජකීය පරපුර පිළිබඳ ගෞරවනීය පාඨය සඳහන් වේ.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4B. COINS, RUINS & ARTIFACTS -->
+        <div class="columns-2" style="border-top: var(--rule-ink); padding-top: var(--space-md);">
+          <div>
+            <span class="tag">නාණක විද්‍යාව — කාසි</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">ආර්ථිකය, වෙළෙඳාම හා ලෝහ තාක්ෂණය</h3>
+            <p>
+              පැරණි කාසි පිළිබඳ හදාරන විෂය <strong>නාණක විද්‍යාව</strong> ලෙස හැඳින්වේ. අනුරාධපුර යුගයේ සිට මෙරට කාසි භාවිතය පැවතුණි. පැරණිතම කාසි <strong>කහපණ</strong> (පුරාණ හෝ ධරණ) නම් වේ. ඊට අමතරව <strong>ඇතා සහ ස්වස්තික කාසි</strong>, <strong>ලක්ෂ්මී කාසි</strong>, <strong>අක</strong> නම් රන් කාසි සහ පොළොන්නරු යුගයේ <strong>තඹ මස්ස කාසි</strong> භාවිත විය.
+            </p>
+            <p>
+              රට තුළම කාසි නිෂ්පාදනය කළ බව කැණීම්වලින් හමු වූ <strong>කාසි නිපදවූ අච්චු</strong> මගින් තහවුරු වේ. දේශීය කාසිවලට අමතරව <strong>රෝම, චීන සහ ඉන්දියානු කාසි</strong> ද මෙරටින් හමු වී ඇති අතර, මධ්‍යකාලීන රන් කහවණුව වැනි කාසි පුරාණ ආර්ථිකය මෙන්ම තාක්ෂණය හැදෑරීමට ද ඉවහල් වේ.
+            </p>
+          </div>
+          <div>
+            <span class="tag">නටබුන්, චිත්‍ර, මූර්ති හා පුරාවස්තු</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">වාස්තු විද්‍යාව, ජල පාලනය හා ජීවන රටාව</h3>
+            <p>
+              පුරාණ ගොඩනැගිලි, දාගැබ්, ගල් කණු, වැව්, පොකුණු ආදී <strong>පුරාණ නටබුන්</strong> (ඓතිහාසික ස්ථාන හෝ පුරාවිද්‍යාත්මක ස්මාරක) පැරණි ජනතාවගේ නිර්මාණාත්මක හැකියාව, තාක්ෂණය, වාස්තු විද්‍යාව, පරිසර සංරක්ෂණය සහ ජල පාලනය පිළිබඳ නිරවුල් දැනුමක් ලබා දෙයි.
+            </p>
+            <p>
+              <strong>චිත්‍ර, මූර්ති හා කැටයම්</strong> අපේ සංස්කෘතික ඉතිහාසය පෙන්නුම් කරන ජීවමාන සාක්ෂි වේ. <strong>සීගිරි චිත්‍ර</strong> මගින් පැරණි කාන්තාවන්ගේ ඇඳුම් පැළඳුම්, ආභරණ, කොණ්ඩ මෝස්තර හා රූපලාවණ්‍ය කටයුතු හඳුනා ගත හැකි ය. අනුරාධපුර ඉසුරුමුණි විහාරයේ පිහිටි <strong>අශ්ව හිස සහ මිනිසා දැක්වෙන මූර්තිය</strong> (ක්‍රි.ව. 7 වන සියවස) මගින් අග්නි (අශ්ව හිස) සහ පර්ජන්‍ය (මිනිස් රූපය) යන දෙවිවරුන් නිරූපිතයැයි විශ්වාස කෙරේ.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: VERIFICATION / WEIGHING EVIDENCE -->
+      <section id="verification" class="section-open reveal">
+        <div class="section-header">
+          <span class="section-label">සාක්ෂි තුලනය කිරීම</span>
+          <h2>සාහිත්‍යය සහ පුරාවිද්‍යාව එක්ව සත්‍යය සනාථ කරන ආකාරය</h2>
+          <p class="section-dek">
+            සාහිත්‍ය මූලාශ්‍රය බොහෝ විට පසුකාලීන වාර්තා වන අතර කතුවරුන්ගේ රුචි අරුචිකම් ඇතුළු විය හැකි ය. පුරාවිද්‍යා මූලාශ්‍රය සිදුවීම්වලට සමකාලීන බැවින්, සාහිත්‍ය තොරතුරු පුරාවිද්‍යාත්මකව සනාථ වේ නම් ඒවා වඩා විශ්වාසදායී තොරතුරු බවට පත් වේ.
+          </p>
+        </div>
+
+        <div class="newsprint-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="tag-claret">සංසන්දනාත්මක අධ්‍යයනය</span>
+              <h3>ඓතිහාසික සිදුවීමක් පිරික්සීම: සාහිත්‍යය එදිරිව පුරාවිද්‍යාව</h3>
+            </div>
+            <div class="btn-group" role="group" aria-label="සංසන්දන අවස්ථා">
+              <button type="button" class="btn-filter is-active" id="case-btn-0" onclick="selectVerificationCase(0)">01. රාජ්‍ය වංසය හා විජයබාහු රජු</button>
+              <button type="button" class="btn-filter" id="case-btn-1" onclick="selectVerificationCase(1)">02. විදේශ වෙළෙඳාම හා කාසි</button>
+              <button type="button" class="btn-filter" id="case-btn-2" onclick="selectVerificationCase(2)">03. විහාර පාලනය හා බදු නීති</button>
+            </div>
+          </div>
+
+          <div class="columns-2" id="verification-case-view" style="background: var(--background); border: var(--rule-ink); padding: var(--space-md);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: IMPORTANCE & PRESERVATION -->
+      <section id="preservation" class="section-open reveal">
+        <div class="section-header">
+          <span class="section-label">1.2 වැදගත්කම සහ 1.3 උරුමය රැකගැනීම</span>
+          <h2>ඉතිහාසයෙන් ගොඩනැඟෙන විචාර බුද්ධිය සහ පුරාවස්තු සුරැකීමේ වගකීම</h2>
+          <p class="section-dek">
+            ඉතිහාසය හැදෑරීමෙන් කෙනෙකුගේ පෞරුෂත්වය වර්ධනය වන අතර ගැටලු නිසි පරිදි තේරුම් ගෙන නිර්මාණාත්මක පිළිතුරු සෙවීමට පෙළඹීමක් ඇති කරයි.
+          </p>
+        </div>
+
+        <div class="editorial-split">
+          <div>
+            <h3>1.2 ඉතිහාසය ඉගෙනීමෙන් අත්වන ප්‍රයෝජන 06</h3>
+            <ol class="numbered-list" style="margin-top: var(--space-sm);">
+              <li><span class="list-idx">01</span><span>තමා ජීවත් වන සමාජය හා ලෝකය පිළිබඳ යථාවබෝධය ලැබීම.</span></li>
+              <li><span class="list-idx">02</span><span>අතීත අත්දැකීම් මගින් වර්තමානය තේරුම් ගෙන අනාගතය ගොඩනැගීම.</span></li>
+              <li><span class="list-idx">03</span><span>රටේ ජාතික අනන්‍යතාව හඳුනා ගැනීම.</span></li>
+              <li><span class="list-idx">04</span><span>මනුෂ්‍යත්වයට ආදරය කිරීමෙන් ජාතික සමගිය ගොඩනැගීම.</span></li>
+              <li><span class="list-idx">05</span><span>අන්‍ය සංස්කෘතීන්ට ගරු කිරීමට පුරුදු වීම.</span></li>
+              <li><span class="list-idx">06</span><span>විවිධ මත ඉවසීමට හුරු වීම.</span></li>
+            </ol>
+          </div>
+
+          <div>
+            <h3>1.3 පුරාවිද්‍යාත්මක මූලාශ්‍රය ආරක්ෂා කර ගැනීම</h3>
+            <p style="margin-top: var(--space-sm);">
+              වර්තමානයේ අපට ඉතිරිව ඇත්තේ ගල්, ලෝහ හෝ පිළිස්සූ මැටි වැනි කල් පවතින අමුද්‍රව්‍යවලින් කළ නිර්මාණ සහ වැව් අමුණු වැනි මහා පරිමාණ නිර්මාණ පමණි. ශීඝ්‍ර නාගරීක ජනාවාස ව්‍යාප්තිය, මංමාවත් තැනීම, ගොඩනැගිලි ඉදිකිරීම හා කෘෂිකාර්මික කටයුතු නිසා මේවා විනාශ වීමේ අවදානමක් පවතී.
+            </p>
+            <p>
+              එමෙන්ම ගල්වල කොටා ඇති පැරණි සලකුණු (නිදසුන්: ඉර හඳ රූප, වටාපොත, දුන්න, ඊතලය, හක්ගෙඩිය, ගොන්කුරය, ඇත් අඩිය) යනු <strong>වර්තමාන මාර්ග සලකුණු මෙන් පැරණි ප්‍රාදේශීය මායිම් පෙන්වන සන්නිවේදන ක්‍රමයකි</strong>. එහි වටිනා දේ තැන්පත් කර ඇතැයි වරදවා සිතා හාරා විනාශ කිරීම මෙන්ම සඳකඩපහණ, මුරගල්, ගල්කණු මත අකුරු ලිවීම හා රූප ඇඳීම රටේ නීතිය අනුව දඬුවම් ලැබෙන වරදකි.
+            </p>
+          </div>
+        </div>
+
+        <!-- ANCIENT BOUNDARY MARKERS SVG GALLERY -->
+        <div>
+          <span class="tag-claret">වරදවා වටහා නොගත යුතු පැරණි සන්නිවේදන සලකුණු</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">ගල් මත කෙටූ පැරණි ප්‍රාදේශීය මායිම් සලකුණු</h3>
+          <div class="symbol-grid">
+            <div class="symbol-cell">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                <circle cx="16" cy="22" r="7" fill="none" stroke="var(--primary)" stroke-width="2" />
+                <path d="M34,14 A9,9 0 1,0 34,30 A6,6 0 1,1 34,14 Z" fill="none" stroke="var(--secondary)" stroke-width="2" />
+              </svg>
+              <strong>ඉර හඳ රූප</strong>
+              <span class="stat-label" style="margin: 0;">ස්ථිර මායිම් සලකුණකි</span>
+            </div>
+            <div class="symbol-cell">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                <circle cx="22" cy="17" r="10" fill="none" stroke="var(--outline)" stroke-width="2" />
+                <line x1="22" y1="27" x2="22" y2="39" stroke="var(--outline)" stroke-width="2.5" />
+              </svg>
+              <strong>වටාපොත</strong>
+              <span class="stat-label" style="margin: 0;">විහාර ගම් සීමා සලකුණ</span>
+            </div>
+            <div class="symbol-cell">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                <path d="M14,8 Q30,22 14,36" fill="none" stroke="var(--outline)" stroke-width="2" />
+                <line x1="14" y1="8" x2="14" y2="36" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <line x1="8" y1="22" x2="36" y2="22" stroke="var(--primary)" stroke-width="2" />
+                <polyline points="30,17 36,22 30,27" fill="none" stroke="var(--primary)" stroke-width="2" />
+              </svg>
+              <strong>දුන්න හා ඊතලය</strong>
+              <span class="stat-label" style="margin: 0;">දිශාව හා සීමා සලකුණ</span>
+            </div>
+            <div class="symbol-cell">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                <path d="M14,26 C12,16 20,10 28,14 C34,17 34,26 26,32 L18,35 L16,28 Z" fill="none" stroke="var(--secondary)" stroke-width="2" />
+                <circle cx="23" cy="21" r="2.5" fill="var(--secondary)" />
+              </svg>
+              <strong>හක්ගෙඩිය</strong>
+              <span class="stat-label" style="margin: 0;">පූජනීය / රාජකීය මායිම</span>
+            </div>
+            <div class="symbol-cell">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                <ellipse cx="22" cy="24" rx="11" ry="12" fill="none" stroke="var(--outline)" stroke-width="2" />
+                <circle cx="15" cy="11" r="2" fill="var(--outline)" />
+                <circle cx="22" cy="9" r="2" fill="var(--outline)" />
+                <circle cx="29" cy="11" r="2" fill="var(--outline)" />
+              </svg>
+              <strong>ඇත් අඩිය හා ගොන්කුරය</strong>
+              <span class="stat-label" style="margin: 0;">ප්‍රාදේශීය ගමන් මායිම</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: INTERACTIVE CLASSIFICATION ACTIVITY (TEXTBOOK ACTIVITY 1 + PERSISTENCE) -->
+      <section id="activity" class="section-open reveal">
+        <div class="section-header">
+          <span class="section-label">ප්‍රායෝගික ක්‍රියාකාරකම</span>
+          <h2>මූලාශ්‍රය වර්ගීකරණ වැඩමුළුව (පෙළපොත් අභ්‍යාසය 01)</h2>
+          <p class="section-dek">
+            මෙම පාඩමෙහි ඔබ උගත් මූලාශ්‍රය 10, සාහිත්‍ය මූලාශ්‍රය ද නැතහොත් පුරාවිද්‍යාත්මක මූලාශ්‍රය ද යන්න සහ ඉතිහාසය ගොඩනැගීමට ඉන් ලැබෙන ප්‍රයෝජනය තෝරා පරීක්ෂා කරන්න. ඔබේ ප්‍රගතිය ස්වයංක්‍රීයව සුරැකේ.
+          </p>
+        </div>
+
+        <div class="newsprint-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md); border-bottom: var(--rule-ink); padding-bottom: var(--space-md);">
+            <div>
+              <div class="stat-label">ඔබේ ප්‍රගතිය සහ ලකුණු</div>
+              <div class="stat-value" id="activity-score-display">00 / 10 නිවැරදි ය</div>
+              <div class="progress-bar-track" style="max-width: 320px;">
+                <div class="progress-bar-fill" id="activity-progress-fill"></div>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" onclick="checkAllActivityAnswers()">පිළිතුරු පරීක්ෂා කරන්න</button>
+              <button type="button" class="btn" id="reset-activity-btn" onclick="resetActivity(this)">නැවත අරඹන්න</button>
+            </div>
+          </div>
+
+          <div id="activity-status-banner" style="padding-top: var(--space-sm); font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">
+            පළමු පියවර: එක් එක් මූලාශ්‍රය සඳහා නිවැරදි වර්ගය සහ ප්‍රයෝජනය තෝරන්න.
+          </div>
+
+          <div id="activity-list" style="margin-top: var(--space-sm);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- KEY TAKEAWAYS SUMMARY -->
+        <div style="border-top: var(--rule-ink); padding-top: var(--space-lg);">
+          <span class="tag-claret">වැදගත් කරුණු</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">ඒකකයේ ප්‍රධාන සාරාංශ කරුණු 05</h3>
+          <ol class="numbered-list">
+            <li><span class="list-idx">01</span><span>ඉතිහාසය හැදෑරීමට ඉවහල් වන දෑ <strong>මූලාශ්‍රය</strong> යනුවෙන් හැඳින්වේ.</span></li>
+            <li><span class="list-idx">02</span><span>මූලාශ්‍රය <strong>සාහිත්‍ය</strong> සහ <strong>පුරාවිද්‍යාත්මක</strong> යනුවෙන් කොටස් දෙකකට බෙදිය හැකි ය.</span></li>
+            <li><span class="list-idx">03</span><span>පැරණි කාලයේ රචනා කරන ලද පොත්පත් ආදිය සාහිත්‍ය මූලාශ්‍රය ගණයට අයත් වන අතර, නටබුන් වී ඇති ගොඩනැගිලි, කාසි, සෙල්ලිපි හා නොයෙකුත් පුරාවස්තු පුරාවිද්‍යාත්මක මූලාශ්‍රය වේ.</span></li>
+            <li><span class="list-idx">04</span><span>ඉතිහාසය ඉගෙන ගැනීමෙන් පැරණි කාලයේ ජීවත් වූ අපේ මුතුන්මිත්තන් විවිධ අත්දැකීම්වලට මුහුණ දුන් ආකාරය වටහා ගෙන වර්තමාන ගැටලුවලට මුහුණ දීමේ දැනුම ලබා ගත හැකි ය.</span></li>
+            <li><span class="list-idx">05</span><span>රටක ඉතිහාසය එම රටේ ජීවත් වන පුරවැසියන්ගේ <strong>අනන්‍යතාව</strong> පිළිබිඹු කරයි.</span></li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <span>මූලාශ්‍රය: 10 ශ්‍රේණිය ඉතිහාසය — 01 වන ඒකකය (ඉතිහාසය හැදෑරීමේ මූලාශ්‍රය)</span>
+      <span>අන්තර්ක්‍රියාකාරී අධ්‍යයන සටහන</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const TIMELINE_ERAS = [
+      {
+        title: `ක්‍රි.පූ. 2 වන සියවස – ක්‍රි.ව. 2 වන සියවස`,
+        literary: `පැරණි ග්‍රීක (ඇරිස්ටෝටල්, මෙගස්තීනිස්, ඔනෙසික්‍රිටස්) හා රෝම (ප්ලිනී, ටොලමි) ලේඛකයන් ලංකාව ගැන අසා ලියූ වාර්තා මෙන්ම දේශීය අටුවා සම්ප්‍රදායේ ආරම්භය.`,
+        archaeology: `මෙරට පැරණිතම ශිලාලේඛන වන බ්‍රාහ්මීය ලෙන් ලිපි (භික්ෂූන්ට ලෙන් පිදීම) හා කහපණ (පුරාණ / ධරණ) කාසි භාවිතය.`
+      },
+      {
+        title: `ක්‍රි.ව. 4 – 6 සියවස් (වංසකතා යුගය)`,
+        literary: `දීපවංසය (ක්‍රි.ව. 4 සියවස) සහ මහානාම හිමියන්ගේ මහාවංසයේ මුල් කොටස (ක්‍රි.ව. 5–6 සියවස්) රචනා වීම; පාහියන් හිමි අභයගිරියේ දෙවසරක් වැඩ සිට වාර්තා තැබීම.`,
+        archaeology: `ක්‍රි.ව. 2 වන සියවසෙන් පසු විහාරාරාමවලට ගම්බිම් පිදීම, රජයේ නීති හා බදු පිළිබඳ ගිරි ලිපි හා පුවරු ලිපි; වල්ලිපුරම් රන්පත.`
+      },
+      {
+        title: `ක්‍රි.ව. 7 – 12 සියවස් (අනුරාධපුර අග හා පොළොන්නරු සමය)`,
+        literary: `හියුං සිඇං භික්ෂුවගේ 7 වන සියවසේ වාර්තා, වංසත්ථප්පකාසිනී මහාවංස ටීකාව, රජරට ශිෂ්ටාචාරයේ බෝධිවංශය, ථූපවංශය වැනි ධර්ම ග්‍රන්ථ.`,
+        archaeology: `ඉසුරුමුණියේ අශ්ව හිස හා මිනිසා මූර්තිය (7 සි.), සීගිරි ගී, විජයබාහු රජුගේ පනාකඩුව තඹ සන්නස, නිශ්ශංකමල්ල රජුගේ ගල්පොත ලිපිය, තඹ මස්ස කාසි.`
+      },
+      {
+        title: `ගම්පොළ – කෝට්ටේ සමය (14 – 16 සියවස්)`,
+        literary: `නිකාය සංග්‍රහය, රාජාවලිය, සන්දේශ කාව්‍ය (මයුර, තිසර, සැළලිහිණි) සහ පැරකුම්බා සිරිත ප්‍රශස්ති කාව්‍යය; 16 සියවසේ පෘතුගීසි පැමිණීමෙන් පසු විදේශීය ග්‍රන්ථ වර්ධනය වීම.`,
+        archaeology: `අඛණ්ඩ සෙල්ලිපි හා විහාරාරාම සන්නස් සම්ප්‍රදාය, පුස්කොළ පොත් සංරක්ෂණය හා ගොඩනැගිලි නටබුන්.`
+      },
+      {
+        title: `17 – 18 සියවස් (මහනුවර රාජ්‍ය සමය)`,
+        literary: `සීතාවක, කොන්ස්තන්තිනූ හා ඉංග්‍රීසි හටන් කාව්‍ය; රිබෙයිරෝ, බැල්දියස් හා රොබට් නොක්ස්ගේ (එදා හෙළදිව - 1681) ඇසින් දුටු වාර්තා සහ ක්වේරෝස් පියතුමාගේ ග්‍රන්ථය (1688).`,
+        archaeology: `ඇම්බැක්කේ දේවාලයේ දැව කණුවල ලියූ ලේඛන, මහනුවර සමය දක්වා පැවති සෙල්ලිපි, ලන්දේසි (වී.ඕ.සී.) කාසි.`
+      }
+    ];
+
+    const CRITIC_SOURCES = [
+      {
+        name: `දීපවංසය`,
+        period: `ක්‍රිස්තු වර්ෂ 4 වන සියවසේ පමණ රචනා කරන ලදී.`,
+        author: `දේශීය භික්ෂු පරම්පරාව (පැරණිතම දේශීය සාහිත්‍ය කෘතිය).`,
+        purpose: `බුදුදහම මෙරට ස්ථාපිත වීම හා මහසෙන් රාජ්‍ය සමය අවසානය දක්වා ශාසන හා ඓතිහාසික පුවත් සටහන් කිරීම.`,
+        method: `ඊට පෙර පැවති සීහළට්ඨකතා මහාවංසය, උත්තර විහාරට්ඨකතා වැනි මුල් අටුවා ග්‍රන්ථවල ආභාසයෙන් කරුණු ගැනීම.`,
+        verdict: `ඉතා කෙටියෙන් කරුණු දැක්වීම හා පුනරුක්ති දෝෂ තිබීම නිසා පසුව මහාවංසය රචනා කිරීමට හේතු විය.`
+      },
+      {
+        name: `මහාවංසය (මුල් කොටස)`,
+        period: `ක්‍රිස්තු වර්ෂ 5 හෝ 6 වන සියවසේ දී රචනා කරන ලදී.`,
+        author: `අනුරාධපුර දික්සඳ සෙනෙවියා පිරිවෙනේ විසූ මහානාම හිමියන් (පසුව වෙනත් කතුවරුන් විසින් අඛණ්ඩව දීර්ඝ කරන ලදී).`,
+        purpose: `දීපවංසයේ පැවති අඩුපාඩු අවම කරමින් බුදුන් වහන්සේගේ ලංකාගමනයේ සිට මහසෙන් රාජ්‍ය සමය දක්වා ඉතිහාසය විධිමත්ව ගොඩනැගීම.`,
+        method: `සීහළට්ඨකතා මහාවංසය, උත්තර විහාරට්ඨකතා හා විනයට්ඨකතා යන පැරණි මූලාශ්‍රය ඇසුරෙන් තොරතුරු සපයා ගැනීම.`,
+        verdict: `මෙහි සඳහන් බොහෝ ඓතිහාසික සිදුවීම් ශිලාලිපි හා වෙනත් මූලාශ්‍රය මගින් තහවුරු වන බැවින් වඩා විශ්වාසදායී මූලාශ්‍රයක් ලෙස සැලකේ.`
+      },
+      {
+        name: `එදා හෙළදිව (An Historical Relation of the Island of Ceylon)`,
+        period: `ක්‍රිස්තු වර්ෂ 1681 දී ප්‍රකාශයට පත් විය (17 වන සියවස).`,
+        author: `රොබට් නොක්ස් (ක්‍රි.ව. 1641–1720) — ඉංග්‍රීසි ජාතික නැව් කපිතාන්වරයෙකි.`,
+        purpose: `1659 සිට වසර 19ක් දෙවන රාජසිංහ රජු යටතේ ලංකාවේ සිරකරුවෙකු ලෙස ගත කළ කාලයේ දුටු සමාජ තොරතුරු වාර්තා කිරීම.`,
+        method: `අරිප්පු හරහා බතාවියට ගොස් එංගලන්තයට ළඟා වන අතරතුර ලංකාවේ දී සියැසින් දැක ලබා ගත් සෘජු අත්දැකීම් පදනම් කර ගැනීම.`,
+        verdict: `17 වන සියවසේ මහනුවර රාජ්‍ය සමයේ ශ්‍රී ලංකාවේ පැවති සමාජ ජීවිතය, සිරිත් විරිත් හා විස්තර හැදෑරීමට ඉතා ප්‍රයෝජනවත් සමකාලීන විදේශීය මූලාශ්‍රයකි.`
+      },
+      {
+        name: `Temporal and Spiritual Conquest of Ceylon`,
+        period: `ක්‍රිස්තු වර්ෂ 1688 වසරේ දී රචනා කරන ලදී.`,
+        author: `ෆර්නාඕ ද ක්වේරෝස් පියතුමා — පෘතුගීසි ජාතික කතෝලික ජේසුයිට් නිකායික පූජකවරයෙකි.`,
+        purpose: `පෘතුගීසි යුගයේ ලංකාවේ දේශපාලන හා ආගමික ඉතිහාසය පෘතුගීසි දෘෂ්ටිකෝණයෙන් වාර්තා කිරීම.`,
+        method: `ශ්‍රී ලංකාවට නොපැමිණ ඉන්දියාවේ ගත කළ කාලයේ දී වෙනත් අය පැවසූ තොරතුරු හා ලේඛන මත පිහිටා රචනා කිරීම.`,
+        verdict: `ලංකාවට නොපැමිණ අන් අයගේ තොරතුරු මත රචිත බැවින් දේශීය මූලාශ්‍රය හා පුරාවිද්‍යා සාක්ෂි සමඟ සසඳා විචාරශීලීව භාවිත කළ යුතු ය.`
+      }
+    ];
+
+    const FOREIGN_SOURCES = [
+      { type: `චීන මූලාශ්‍රය`, title: `පාහියන් හිමියන්ගේ දේශාටන වාර්තාව`, category: `visited`, badge: `සියැසින් දුටු`, detail: `ක්‍රි.ව. 399–414 අතර පයින්ම ඉන්දියාවට පැමිණ, 5 වන සියවසේ ලංකාවේ අභයගිරි විහාරයේ දෙවසරක් වැඩ සිට බෞද්ධ රාජධානි හා එවකට පැවති තතු වාර්තා කළේ ය.` },
+      { type: `අරාබි මූලාශ්‍රය`, title: `ඉබන් බතූතාගේ දේශාටන වාර්තාව`, category: `visited`, badge: `සියැසින් දුටු`, detail: `ශ්‍රී ලංකාවට පැමිණ මෙහි පැවති තත්ත්වය සියැසින් දැකබලා තබන ලද වාර්තාවකි.` },
+      { type: `පෘතුගීසි මූලාශ්‍රය`, title: `ජොආඕ රිබෙයිරෝ — රිබෙයිරෝගේ ලංකා ඉතිහාසය`, category: `visited`, badge: `සියැසින් දුටු`, detail: `1640 මාර්තු මස පැමිණ වසර 18ක් ලංකාවේ සේවය කර කපිතාන්වරයෙකු වී, පසුව ලිස්බන් නුවර දී ලියූ කෘතිය 17 වන සියවසේ ඉතිහාසයට වැදගත් වේ.` },
+      { type: `ඕලන්ද මූලාශ්‍රය`, title: `පිලිප්පස් බැල්දියස් — බැල්දියස්ගේ ලංකා පුරාවෘත්තය`, category: `visited`, badge: `සියැසින් දුටු`, detail: `ලන්දේසි දේවගැතිවරයෙකු ලෙස (1632–1672) ලංකාවට පැමිණ, එවකට පැවති සමාජ ජීවිතය, භාෂාව හා සංස්කෘතිය ලන්දේසි හා ජර්මානු බසින් වාර්තා කළේ ය.` },
+      { type: `ඉංග්‍රීසි මූලාශ්‍රය`, title: `රොබට් නොක්ස් — එදා හෙළදිව (1681)`, category: `visited`, badge: `සියැසින් දුටු`, detail: `1659 නොවැම්බර් 19 ලංකාවට ගොඩබැස වසර 19ක් දෙවන රාජසිංහ රජු යටතේ සිරභාරයේ සිට 17 වන සියවසේ සමාජය පිළිබඳ චිත්‍ර හා විස්තර සහිතව රචනා කළේ ය.` },
+      { type: `ග්‍රීක මූලාශ්‍රය`, title: `ඇරිස්ටෝටල් (ඩිමුන්ඩෝ), මෙගස්තීනිස් (ඉන්ඩිකා), ඔනෙසික්‍රිටස්`, category: `indirect`, badge: `අසා ලියූ`, detail: `ලංකාවට නොපැමිණිය ද ඉන්දියානු සාගරයේ වෙළෙඳ තොරතුරු ඇසුරෙන් ලංකාව පිළිබඳ පැරණි ග්‍රීක වාර්තා තැබූහ.` },
+      { type: `රෝම මූලාශ්‍රය`, title: `ප්ලිනී (නැචුරලිස් හිස්ටෝරියා), ටොලමි (භූගෝල ශාස්ත්‍ර ප්‍රවේශය හා ලංකා සිතියම)`, category: `indirect`, badge: `අසා ලියූ`, detail: `ක්‍රි.ව. 90–168 අතර ඇලෙක්සැන්ඩ්‍රියාවේ ජීවත් වූ භූගෝල විද්‍යාඥ ක්ලෝඩියස් ටොලමි විසින් ශ්‍රී ලංකාවේ පැරණි සිතියමක් ඇඳ තිබේ.` },
+      { type: `චීන මූලාශ්‍රය`, title: `හියුං සිඇං භික්ෂුවගේ දේශාටන වාර්තා කෘතිය`, category: `indirect`, badge: `අසා ලියූ`, detail: `ක්‍රි.ව. 602–664 කාලයේ විසූ උන්වහන්සේ ලංකාවට නොපැමිණිය ද ඉන්දියාවේ දී අසන්නට ලැබුණු තොරතුරු ලියා තැබූ අතර 7 වන සියවසේ ඉතිහාසයට වැදගත් වේ.` },
+      { type: `පෘතුගීසි මූලාශ්‍රය`, title: `ෆර්නාඕ ද ක්වේරෝස් පියතුමාගේ ලංකාව පිළිබඳ ග්‍රන්ථය (1688)`, category: `indirect`, badge: `අසා ලියූ`, detail: `ලංකාවට නොපැමිණ ඉන්දියාවේ ගත කළ කාලයේ දී ලංකාව පිළිබඳ Temporal and Spiritual Conquest of Ceylon කෘතිය රචනා කළේ ය.` }
+    ];
+
+    const INSCRIPTION_TYPES = [
+      { name: `ලෙන් ලිපි`, desc: `ගල්ලෙන්වල කටාරම අසල ලියූ ලිපි වේ. පැරණිතම බ්‍රාහ්මීය ලිපි බොහොමයක් භික්ෂූන් වහන්සේලාට ලෙන් පිදීම වාර්තා කිරීමට මෙසේ ලියා ඇත.` },
+      { name: `ගිරි ලිපි`, desc: `ස්වාභාවික ගල් තලාවල හෝ ගල්කුළු මත කොටා ඇති ලිපි ගිරි ලිපි ලෙස හැඳින්වේ.` },
+      { name: `ටැම් ලිපි`, desc: `සකස් කර ගත් ගල් කණු (ටැම්) මත ලියූ ලිපි වේ. රජයේ නීති, සමාව දීම හා ගම්බිම් ප්‍රදාන වැනි කරුණු සඳහා බහුලව යොදා ගැනිණි.` },
+      { name: `පුවරු ලිපි`, desc: `සකස් කර ගත් ගල් පුවරු මත ලියූ ලිපි වේ. නිශ්ශංකමල්ල රජුගේ ගල්පොත ලිපිය මීට ප්‍රකට නිදසුනකි.` },
+      { name: `ආසන ලිපි`, desc: `මල් ආසන මෙන් පිළියෙල කර තැබූ ගල් පුවරු මත ලියූ ලිපි ආසන ලිපි නම් වේ.` }
+    ];
+
+    const VERIFICATION_CASES = [
+      {
+        title: `රාජ්‍ය පරපුර සහ පළමු වන විජයබාහු රජුගේ කාලය`,
+        literary: `මහාවංසයේ කොටස්වල පළමු වන විජයබාහු රජුගේ රාජ්‍යත්වය හා රාජ්‍ය පාලනය පිළිබඳ විස්තර සඳහන් වේ. එහෙත් සමහර සාහිත්‍ය වාර්තා සිදුවීම්වලින් පසුකාලීනව ලියැවී ඇත.`,
+        archaeology: `පනාකඩුව තඹ සන්නස (ක්‍රි.ව. 12 සි.) විජයබාහු රජු විසින්ම සිත්නාරුබිම් බුදල්නාට ප්‍රදානය කළ සමකාලීන ලේඛනයකි. එහි “සිරිසඟබෝ විජයබාහු රජපා වහන්සේ” යන පාඨය රාජ්‍ය පරපුර හා සේවය ඇගයීම සෘජුවම සනාථ කරයි.`
+      },
+      {
+        title: `පැරණි විදේශීය වෙළෙඳ සබඳතා සහ ආර්ථිකය`,
+        literary: `පැරණි ග්‍රීක, රෝම හා චීන සාහිත්‍ය මූලාශ්‍රයවල ශ්‍රී ලංකාව ඉන්දියානු සාගරයේ වෙළෙඳ කටයුතුවල නිරත වූ බව සඳහන් වේ.`,
+        archaeology: `දේශීය කහපණ හා තඹ මස්ස කාසි සමඟ කැණීම්වලින් රෝම, චීන හා ඉන්දියානු කාසි මෙන්ම කාසි අච්චු හමු වීමෙන් එම විදේශීය වෙළෙඳ සබඳතා හා දේශීය ලෝහ තාක්ෂණය ප්‍රත්‍යක්ෂව තහවුරු වේ.`
+      },
+      {
+        title: `විහාරාරාම පාලනය, බදු හා රාජ්‍ය නීති`,
+        literary: `දීපවංසය, මහාවංසය හා නිකාය සංග්‍රහය වැනි කෘතිවල ප්‍රධාන වශයෙන් රාජ්‍ය ඉතිහාසය හා ශාසන පුවත් කෙරෙහි අවධානය යොමු කර ඇති අතර එදිනෙදා පරිපාලන නීති සීමිත ය.`,
+        archaeology: `ක්‍රි.ව. 2 වන සියවසෙන් පසු සෙල්ලිපි මගින් විහාරාරාමවලට ගම්බිම් පිදීම, විහාර පාලනය, බදු අයකිරීම, වෙළෙඳාම හා වැරදිකරුවන්ට සමාව දීම වැනි සාහිත්‍යයේ නොමැති නව තොරතුරු අනාවරණය වේ.`
+      }
+    ];
+
+    const ACTIVITY_ITEMS = [
+      {
+        id: `act_1`,
+        name: `01. දීපවංසය`,
+        correctType: `literary`,
+        correctBenefit: `chronology`,
+        typeLabel: `සාහිත්‍ය මූලාශ්‍රය (දේශීය)`,
+        explain: `ක්‍රි.ව. 4 සියවසේ රචිත මෙරට පැරණිතම දේශීය සාහිත්‍ය කෘතියයි. මහසෙන් රජු දක්වා ඓතිහාසික කාල අනුපිළිවෙළ හා ශාසන පුවත් සකසා ගැනීමට උපකාරී වේ.`
+      },
+      {
+        id: `act_2`,
+        name: `02. මහාවංසය`,
+        correctType: `literary`,
+        correctBenefit: `chronology`,
+        typeLabel: `සාහිත්‍ය මූලාශ්‍රය (දේශීය)`,
+        explain: `මහානාම හිමියන් මුල් කොටස ලියූ අඛණ්ඩ දේශීය වංසකතාවයි. රාජ්‍ය කාල අනුපිළිවෙළ, දේශපාලන හා ආගමික තොරතුරු ලබා ගැනීමට මූලික වේ.`
+      },
+      {
+        id: `act_3`,
+        name: `03. එදා හෙළදිව`,
+        correctType: `literary`,
+        correctBenefit: `society`,
+        typeLabel: `සාහිත්‍ය මූලාශ්‍රය (විදේශීය)`,
+        explain: `රොබට් නොක්ස් විසින් 1681 දී පළ කළ විදේශීය සාහිත්‍ය මූලාශ්‍රයකි. 17 වන සියවසේ මහනුවර යුගයේ සමාජ ජීවිතය හා විදේශීය සබඳතා හැදෑරීමට ඉවහල් වේ.`
+      },
+      {
+        id: `act_4`,
+        name: `04. පැරකුම්බා සිරිත`,
+        correctType: `literary`,
+        correctBenefit: `society`,
+        typeLabel: `සාහිත්‍ය මූලාශ්‍රය (දේශීය ප්‍රශස්ති කාව්‍ය)`,
+        explain: `කෝට්ටේ සමයේ දේශපාලන හා සංස්කෘතික තොරතුරු අධ්‍යයනය කිරීමට වැදගත් වන දේශීය ප්‍රශස්ති කාව්‍යයකි.`
+      },
+      {
+        id: `act_5`,
+        name: `05. සීගිරිය`,
+        correctType: `archaeological`,
+        correctBenefit: `art_tech`,
+        typeLabel: `පුරාවිද්‍යාත්මක මූලාශ්‍රය (නටබුන්, චිත්‍ර හා බිත්ති ලේඛන)`,
+        explain: `නටබුන්, සීගිරි චිත්‍ර (ඇඳුම් පැළඳුම්, ආභරණ, රූපලාවණ්‍ය) සහ සීගිරි ගී (බිත්ති අභිලේඛන) මගින් පැරණි වාස්තු විද්‍යාව, ජල පාලනය හා කලා කුසලතා හෙළි කරයි.`
+      },
+      {
+        id: `act_6`,
+        name: `06. සීතාවක හටන`,
+        correctType: `literary`,
+        correctBenefit: `society`,
+        typeLabel: `සාහිත්‍ය මූලාශ්‍රය (දේශීය හටන් කාව්‍ය)`,
+        explain: `කෝට්ටේ සිට මහනුවර යුගය දක්වා යුදමය හා දේශපාලන සිදුවීම් අධ්‍යයනය කිරීමට වැදගත් වන දේශීය හටන් කාව්‍යයකි.`
+      },
+      {
+        id: `act_7`,
+        name: `07. පනාකඩුව තඹ සන්නස`,
+        correctType: `archaeological`,
+        correctBenefit: `corroboration`,
+        typeLabel: `පුරාවිද්‍යාත්මක මූලාශ්‍රය (තඹ තහඩු අභිලේඛනය)`,
+        explain: `පළමු වන විජයබාහු රජුගේ සමකාලීන අභිලේඛනයකි. 12 වන සියවසේ ඉතිහාසය, රාජ්‍ය පරපුර හා සේවය ඇගයීම සනාථ කර ගැනීමට උපකාරී වේ.`
+      },
+      {
+        id: `act_8`,
+        name: `08. ටොලමිගේ ලංකා සිතියම`,
+        correctType: `literary`,
+        correctBenefit: `foreign`,
+        typeLabel: `සාහිත්‍ය මූලාශ්‍රය (විදේශීය — රෝම)`,
+        explain: `රෝම භූගෝල විද්‍යාඥ ක්ලෝඩියස් ටොලමිගේ කෘතියට අයත් විදේශීය මූලාශ්‍රයකි. පැරණි ලෝකය ශ්‍රී ලංකාව පිළිබඳ දැන සිටි භූගෝලීය හා වෙළෙඳ සබඳතා හෙළි කරයි.`
+      },
+      {
+        id: `act_9`,
+        name: `09. වල්ලිපුරම් රන් සන්නස`,
+        correctType: `archaeological`,
+        correctBenefit: `corroboration`,
+        typeLabel: `පුරාවිද්‍යාත්මක මූලාශ්‍රය (රන් තහඩු අභිලේඛනය)`,
+        explain: `රන් තහඩුවක ලියූ පැරණි අභිලේඛනයකි. සාහිත්‍ය මූලාශ්‍රයවල සඳහන් නොවන ප්‍රාදේශීය පාලන හා ආගමික තොරතුරු සනාථ කර ගැනීමට වැදගත් වේ.`
+      },
+      {
+        id: `act_10`,
+        name: `10. වී.ඕ.සී. කාසි`,
+        correctType: `archaeological`,
+        correctBenefit: `economy`,
+        typeLabel: `පුරාවිද්‍යාත්මක මූලාශ්‍රය (කාසි)`,
+        explain: `ලන්දේසි යුගයේ ආර්ථික තත්ත්වය, වෙළෙඳාම, ලෝහ භාවිතය හා විදේශීය පාලන සබඳතා අධ්‍යයනය කිරීමට ඉවහල් වන නාණක විද්‍යා මූලාශ්‍රයකි.`
+      }
+    ];
+
+    const BENEFIT_OPTIONS = [
+      { value: ``, label: `ප්‍රයෝජනය තෝරන්න…` },
+      { value: `chronology`, label: `ඓතිහාසික කාල අනුපිළිවෙළ සකස් කිරීම` },
+      { value: `society`, label: `දේශපාලන, සමාජ හා සංස්කෘතික තොරතුරු ලබා ගැනීම` },
+      { value: `foreign`, label: `විදේශීය සබඳතා හා භූගෝලීය දැනුම හැදෑරීම` },
+      { value: `corroboration`, label: `සමකාලීන රාජ්‍ය හා පාලන තොරතුරු සනාථ කිරීම` },
+      { value: `art_tech`, label: `වාස්තු විද්‍යාව, කලා කුසලතා හා තාක්ෂණය හැදෑරීම` },
+      { value: `economy`, label: `ආර්ථිකය, වෙළෙඳාම හා ලෝහ භාවිතය හැදෑරීම` }
+    ];
+
+    let appState = {
+      selectedEra: 0,
+      selectedCritic: 0,
+      foreignFilter: `all`,
+      selectedInscription: 0,
+      selectedCase: 0,
+      activityChecked: false,
+      activityAnswers: {}
+    };
+
+    function selectTimelineEra(idx) {
+      appState.selectedEra = idx;
+      const era = TIMELINE_ERAS[idx];
+      if (!era) return;
+
+      for (let i = 0; i < TIMELINE_ERAS.length; i++) {
+        const btn = document.getElementById(`era-btn-` + i);
+        if (btn) {
+          if (i === idx) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      }
+      const label = document.getElementById(`timeline-active-era`);
+      if (label) label.textContent = era.title;
+
+      const box = document.getElementById(`timeline-detail-box`);
+      if (box) {
+        box.innerHTML = `
+          <div style="font-weight: 700; color: var(--primary); margin-bottom: var(--space-xs);">${era.title}</div>
+          <div class="columns-2" style="padding: 0;">
+            <div style="padding-left: 0; border-left: 0;">
+              <div class="stat-label">සාහිත්‍ය මූලාශ්‍රය</div>
+              <p style="font-size: 0.95rem;">${era.literary}</p>
+            </div>
+            <div>
+              <div class="stat-label">පුරාවිද්‍යාත්මක සාක්ෂි</div>
+              <p style="font-size: 0.95rem;">${era.archaeology}</p>
+            </div>
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    function selectCriticSource(idx) {
+      appState.selectedCritic = idx;
+      const item = CRITIC_SOURCES[idx];
+      if (!item) return;
+
+      for (let i = 0; i < CRITIC_SOURCES.length; i++) {
+        const btn = document.getElementById(`critic-btn-` + i);
+        if (btn) {
+          if (i === idx) btn.classList.add(`is-selected`);
+          else btn.classList.remove(`is-selected`);
+        }
+      }
+
+      const panel = document.getElementById(`critic-detail-panel`);
+      if (panel) {
+        panel.innerHTML = `
+          <span class="tag-claret">විචාර වාර්තාව</span>
+          <h3 style="margin-top: var(--space-xs);">${item.name}</h3>
+          <div class="criteria-grid">
+            <div class="criteria-cell">
+              <div class="stat-label">1. මූලාශ්‍රය රචනා වූ කාලය</div>
+              <p style="font-size: 0.94rem;">${item.period}</p>
+            </div>
+            <div class="criteria-cell">
+              <div class="stat-label">2. මූලාශ්‍රයේ කතුවරයා</div>
+              <p style="font-size: 0.94rem;">${item.author}</p>
+            </div>
+            <div class="criteria-cell">
+              <div class="stat-label">3. කතුවරයාගේ අරමුණු</div>
+              <p style="font-size: 0.94rem;">${item.purpose}</p>
+            </div>
+            <div class="criteria-cell">
+              <div class="stat-label">4. කරුණු සපයා ගත් ආකාරය</div>
+              <p style="font-size: 0.94rem;">${item.method}</p>
+            </div>
+          </div>
+          <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-ink); font-size: 0.95rem;">
+            <strong style="color: var(--secondary);">විචාර නිගමනය:</strong> ${item.verdict}
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    function filterForeignSources(mode) {
+      appState.foreignFilter = mode;
+      const filters = [`all`, `visited`, `indirect`];
+      filters.forEach(function (f) {
+        const btn = document.getElementById(`foreign-filter-` + f);
+        if (btn) {
+          if (f === mode) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      });
+
+      const list = FOREIGN_SOURCES.filter(function (s) {
+        return mode === `all` || s.category === mode;
+      });
+
+      const countLabel = document.getElementById(`foreign-count-label`);
+      if (countLabel) {
+        const padded = list.length < 10 ? `0` + list.length : String(list.length);
+        countLabel.textContent = `පෙන්වන්නේ: ` + padded + ` / 09`;
+      }
+
+      const tbody = document.getElementById(`foreign-table-body`);
+      if (tbody) {
+        tbody.innerHTML = list.map(function (row) {
+          const badgeClass = row.category === `visited` ? `tag` : `tag-claret`;
+          return `
+            <tr>
+              <td><strong>${row.type}</strong></td>
+              <td>${row.title}</td>
+              <td><span class="${badgeClass}">${row.badge}</span></td>
+              <td>${row.detail}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+      persistState();
+    }
+
+    function selectInscriptionType(idx) {
+      appState.selectedInscription = idx;
+      const item = INSCRIPTION_TYPES[idx];
+      if (!item) return;
+
+      const label = document.getElementById(`inscription-type-label`);
+      if (label) label.textContent = item.name;
+
+      const detail = document.getElementById(`inscription-type-detail`);
+      if (detail) {
+        detail.innerHTML = `<strong style="color: var(--primary);">${item.name}:</strong> ${item.desc}`;
+      }
+      persistState();
+    }
+
+    function selectVerificationCase(idx) {
+      appState.selectedCase = idx;
+      const item = VERIFICATION_CASES[idx];
+      if (!item) return;
+
+      for (let i = 0; i < VERIFICATION_CASES.length; i++) {
+        const btn = document.getElementById(`case-btn-` + i);
+        if (btn) {
+          if (i === idx) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      }
+
+      const view = document.getElementById(`verification-case-view`);
+      if (view) {
+        view.innerHTML = `
+          <div>
+            <span class="tag-claret">සාහිත්‍ය සාක්ෂිය (පසුකාලීන වාර්තාව)</span>
+            <h4 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">${item.title}</h4>
+            <p style="font-size: 0.96rem;">${item.literary}</p>
+          </div>
+          <div>
+            <span class="tag">පුරාවිද්‍යා සාක්ෂිය (සමකාලීන තහවුරුව)</span>
+            <h4 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">සනාථ වන ආකාරය</h4>
+            <p style="font-size: 0.96rem;">${item.archaeology}</p>
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    function renderActivityList() {
+      const container = document.getElementById(`activity-list`);
+      if (!container) return;
+
+      const benefitOptionsHtml = BENEFIT_OPTIONS.map(function (opt) {
+        return `<option value="${opt.value}">${opt.label}</option>`;
+      }).join(``);
+
+      container.innerHTML = ACTIVITY_ITEMS.map(function (item) {
+        const saved = appState.activityAnswers[item.id] || { type: ``, benefit: `` };
+        return `
+          <div class="activity-row" id="row-${item.id}">
+            <div>
+              <div style="font-weight: 700; font-size: 1.05rem;">${item.name}</div>
+              <div class="stat-label" style="margin-top: var(--space-xs); margin-bottom: 0;">මූලාශ්‍රය වර්ගය හා ප්‍රයෝජනය තෝරන්න</div>
+            </div>
+            <div>
+              <label class="form-label" for="type-${item.id}">මූලාශ්‍රය වර්ගය</label>
+              <select class="broadsheet-select" id="type-${item.id}" onchange="updateActivityAnswer('${item.id}')">
+                <option value="">වර්ගය තෝරන්න…</option>
+                <option value="literary">සාහිත්‍ය මූලාශ්‍රය</option>
+                <option value="archaeological">පුරාවිද්‍යාත්මක මූලාශ්‍රය</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="benefit-${item.id}">ඉතිහාසය ගොඩනැගීමට ඇති ප්‍රයෝජනය</label>
+              <select class="broadsheet-select" id="benefit-${item.id}" onchange="updateActivityAnswer('${item.id}')">
+                ${benefitOptionsHtml}
+              </select>
+            </div>
+            <div class="feedback-note" id="fb-${item.id}" style="display: none;"></div>
+          </div>
+        `;
+      }).join(``);
+
+      ACTIVITY_ITEMS.forEach(function (item) {
+        const saved = appState.activityAnswers[item.id];
+        if (saved) {
+          const typeEl = document.getElementById(`type-` + item.id);
+          const benEl = document.getElementById(`benefit-` + item.id);
+          if (typeEl) typeEl.value = saved.type || ``;
+          if (benEl) benEl.value = saved.benefit || ``;
+        }
+      });
+
+      if (appState.activityChecked) {
+        evaluateActivityUI();
+      } else {
+        updateScoreBar();
+      }
+    }
+
+    function updateActivityAnswer(itemId) {
+      const typeEl = document.getElementById(`type-` + itemId);
+      const benEl = document.getElementById(`benefit-` + itemId);
+      if (!typeEl || !benEl) return;
+
+      appState.activityAnswers[itemId] = {
+        type: typeEl.value,
+        benefit: benEl.value
+      };
+
+      const resetBtn = document.getElementById(`reset-activity-btn`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `නැවත අරඹන්න`;
+      }
+
+      if (appState.activityChecked) {
+        evaluateActivityUI();
+      } else {
+        updateScoreBar();
+      }
+      persistState();
+    }
+
+    function checkAllActivityAnswers() {
+      appState.activityChecked = true;
+      evaluateActivityUI();
+      persistState();
+    }
+
+    function evaluateActivityUI() {
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      ACTIVITY_ITEMS.forEach(function (item) {
+        const ans = appState.activityAnswers[item.id] || { type: ``, benefit: `` };
+        if (ans.type && ans.benefit) answeredCount++;
+
+        const isTypeCorrect = ans.type === item.correctType;
+        const isBenefitCorrect = ans.benefit === item.correctBenefit;
+        const isFullyCorrect = isTypeCorrect && isBenefitCorrect;
+        if (isFullyCorrect) correctCount++;
+
+        const fb = document.getElementById(`fb-` + item.id);
+        if (fb) {
+          fb.style.display = `block`;
+          if (!ans.type || !ans.benefit) {
+            fb.className = `feedback-note is-wrong`;
+            fb.innerHTML = `<strong>සම්පූර්ණ නැත:</strong> කරුණාකර වර්ගය සහ ප්‍රයෝජනය යන දෙකම තෝරන්න.`;
+          } else if (isFullyCorrect) {
+            fb.className = `feedback-note is-correct`;
+            fb.innerHTML = `<strong>නිවැරදි ය (${item.typeLabel}):</strong> ${item.explain}`;
+          } else if (isTypeCorrect && !isBenefitCorrect) {
+            fb.className = `feedback-note is-wrong`;
+            fb.innerHTML = `<strong>වර්ගය නිවැරදි ය, නමුත් ප්‍රයෝජනය නැවත පරීක්ෂා කරන්න:</strong> ${item.explain}`;
+          } else {
+            fb.className = `feedback-note is-wrong`;
+            fb.innerHTML = `<strong>නිවැරදි පිළිතුර — ${item.typeLabel}:</strong> ${item.explain}`;
+          }
+        }
+      });
+
+      const scoreEl = document.getElementById(`activity-score-display`);
+      const fillEl = document.getElementById(`activity-progress-fill`);
+      const statusEl = document.getElementById(`activity-status-banner`);
+      const padded = correctCount < 10 ? `0` + correctCount : String(correctCount);
+
+      if (scoreEl) scoreEl.textContent = padded + ` / 10 නිවැරදි ය`;
+      if (fillEl) fillEl.style.width = (correctCount * 10) + `%`;
+      if (statusEl) {
+        if (correctCount === 10) {
+          statusEl.textContent = `විශිෂ්ටයි! මූලාශ්‍රය 10 ම නිවැරදිව වර්ගීකරණය කර ඇත.`;
+          statusEl.style.color = `var(--secondary)`;
+        } else {
+          statusEl.textContent = `සම්පූර්ණ කළ අයිතම: ${answeredCount} / 10 · නිවැරදි පිළිතුරු: ${correctCount} / 10`;
+          statusEl.style.color = `var(--on-surface-variant)`;
+        }
+      }
+    }
+
+    function updateScoreBar() {
+      let answered = 0;
+      ACTIVITY_ITEMS.forEach(function (item) {
+        const ans = appState.activityAnswers[item.id];
+        if (ans && ans.type && ans.benefit) answered++;
+      });
+      const scoreEl = document.getElementById(`activity-score-display`);
+      const fillEl = document.getElementById(`activity-progress-fill`);
+      const statusEl = document.getElementById(`activity-status-banner`);
+      const padded = answered < 10 ? `0` + answered : String(answered);
+      if (scoreEl) scoreEl.textContent = padded + ` / 10 සම්පූර්ණ ය`;
+      if (fillEl) fillEl.style.width = (answered * 10) + `%`;
+      if (statusEl) {
+        statusEl.textContent = answered === 0
+          ? `පළමු පියවර: එක් එක් මූලාශ්‍රය සඳහා නිවැරදි වර්ගය සහ ප්‍රයෝජනය තෝරන්න.`
+          : `තෝරා ඇති අයිතම ${answered} / 10 — පරීක්ෂා කිරීමට “පිළිතුරු පරීක්ෂා කරන්න” ඔබන්න.`;
+        statusEl.style.color = `var(--on-surface-variant)`;
+      }
+    }
+
+    function resetActivity(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `තහවුරු කිරීමට නැවත ඔබන්න`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `නැවත අරඹන්න`;
+      appState.activityChecked = false;
+      appState.activityAnswers = {};
+      renderActivityList();
+      persistState();
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore state save errors gracefully
+      }
+    }
+
+    function setupScrollReveal() {
+      const reveals = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        reveals.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      reveals.forEach(function (el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      selectTimelineEra(typeof appState.selectedEra === `number` ? appState.selectedEra : 0);
+      selectCriticSource(typeof appState.selectedCritic === `number` ? appState.selectedCritic : 0);
+      filterForeignSources(appState.foreignFilter || `all`);
+      selectInscriptionType(typeof appState.selectedInscription === `number` ? appState.selectedInscription : 0);
+      selectVerificationCase(typeof appState.selectedCase === `number` ? appState.selectedCase : 0);
+      renderActivityList();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
