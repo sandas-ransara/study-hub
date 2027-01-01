@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>ව්‍යාපාර පරිසරය — 10 ශ්‍රේණිය වාණිජ්‍යය</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style block */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e8f0f2;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fceceb;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Non-Latin Sinhala fonts listed first */
+      --font-headline: 'Noto Serif Sinhala', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Sinhala', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared foundation tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #785008;
+      --warning-soft: #f5e6c4;
+      --focus: #1f4e5f;
+
+      /* Narrative Type Scale */
+      --display-size:  clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size:  clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size:     clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size:    clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--on-surface);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .latin-code {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subtitle-en {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin-top: var(--space-xs);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .subhead {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0 0;
+      max-width: 65ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Navigation TOC strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .summary-grid {
+      margin-top: var(--space-lg);
+    }
+
+    .summary-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: var(--space-sm) 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .summary-card-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Progress indicator */
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary.is-active,
+    .btn-filter.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Tag badge */
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .tag-secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .tag-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .tag-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Section 01: Ecosystem Explorer */
+    .ecosystem-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .ecosystem-stage {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .ecosystem-svg-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .ecosystem-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    .svg-ring-external {
+      fill: var(--surface-container);
+      stroke: var(--border-subtle);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-ring-external.is-highlighted {
+      fill: var(--secondary-soft);
+      stroke: var(--secondary);
+      stroke-width: 2;
+      stroke-dasharray: none;
+    }
+
+    .svg-ring-internal {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 2;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-ring-internal.is-highlighted {
+      fill: var(--tag-bg);
+      stroke: var(--tertiary);
+      stroke-width: 2.5;
+    }
+
+    .svg-core {
+      fill: var(--primary);
+    }
+    .svg-core-text {
+      fill: var(--on-primary);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .svg-ring-label {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .svg-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .svg-node circle {
+      fill: var(--surface-container-low);
+      stroke: var(--secondary);
+      stroke-width: 2;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-node.is-internal circle {
+      stroke: var(--tertiary);
+    }
+    .svg-node.is-selected circle {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .svg-node text {
+      fill: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 11px;
+      pointer-events: none;
+    }
+
+    .factor-groups {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .factor-group-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .factor-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .detail-panel {
+      position: relative;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .detail-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .detail-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.375rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .detail-points {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Section 02: Policy & Legal */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0 var(--space-md);
+    }
+
+    .legal-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .legal-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .legal-card-type {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .legal-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .legal-card-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 03: Tech Table & Toggle */
+    .tech-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tech-pillar-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+
+    table.briefing-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.9375rem;
+    }
+
+    table.briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-hidden {
+      display: none;
+    }
+
+    .highlight-cell {
+      background: var(--secondary-soft);
+      font-weight: 500;
+    }
+
+    /* Section 04: Economic Factors & Globalization */
+    .econ-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .econ-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .econ-item-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .econ-item-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .econ-item-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .econ-item-btn.is-active .index-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .scenario-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0;
+    }
+
+    .impact-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9375rem;
+    }
+
+    .global-card-positive {
+      border-top: 3px solid var(--positive);
+    }
+
+    .global-card-negative {
+      border-top: 3px solid var(--error);
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Section 05: SWOT Matrix, Quiz & Builder */
+    .cycle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .swot-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .swot-quadrant {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .swot-s { border-top: 4px solid var(--data-3); }
+    .swot-w { border-top: 4px solid var(--data-2); }
+    .swot-o { border-top: 4px solid var(--data-1); }
+    .swot-t { border-top: 4px solid var(--data-4); }
+
+    .swot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .swot-letter {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--on-surface);
+    }
+
+    .swot-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0;
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .quiz-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .quiz-prompt-box {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--primary-container);
+    }
+
+    .quiz-prompt-text {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    .quiz-feedback.is-correct {
+      background: var(--positive-soft);
+      color: var(--on-surface);
+      border-left: 4px solid var(--positive);
+    }
+
+    .quiz-feedback.is-wrong {
+      background: var(--error-soft);
+      color: var(--on-surface);
+      border-left: 4px solid var(--error);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Personal SWOT Scratchpad */
+    .scratchpad-form {
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .input-control,
+    .select-control {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    .form-message {
+      font-size: var(--label-size);
+      color: var(--error);
+      font-weight: 600;
+      min-height: 1.2em;
+      margin-bottom: var(--space-sm);
+    }
+
+    .custom-swot-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .custom-note-item {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .empty-state {
+      background: var(--surface-container);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Container queries for component cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile layout breakpoint */
+    @media (max-width: 760px) {
+      .ecosystem-layout,
+      .split-grid,
+      .econ-layout,
+      .swot-matrix,
+      .scratchpad-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / OPENING DOSSIER -->
+    <header id="sec-intro">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">10 ශ්‍රේණිය · වාණිජ්‍යය</span>
+          <span class="dossier-meta">02 වන පරිච්ඡේදය · අන්තර්ක්‍රියාකාරී පාඩම් සටහන</span>
+        </div>
+        <div class="progress-pill" id="study-progress-pill" aria-live="polite">
+          අධ්‍යයන ප්‍රගතිය: 0 / 5 කොටස්
+        </div>
+      </div>
+
+      <h1 class="title">ව්‍යාපාර පරිසරය</h1>
+      <div class="subtitle-en">Business Environment</div>
+
+      <p class="standfirst">
+        ව්‍යාපාරයක පැවැත්ම, ක්‍රියාකාරීත්වය සහ වර්ධනය කෙරෙහි <strong>සෘජුව හෝ වක්‍රව බලපාන</strong> ව්‍යාපාරය අවට ඇති සියලුම සාධක සහ බලවේගයන්ගේ එකතුව ව්‍යාපාර පරිසරය ලෙස හැඳින්වේ.
+      </p>
+
+      <nav class="chapter-nav" aria-label="පරිච්ඡේද කොටස්">
+        <a class="nav-chip" href="#sec-ecosystem"><span class="latin-code">01</span> අභ්‍යන්තර හා බාහිර පරිසරය</a>
+        <a class="nav-chip" href="#sec-legal"><span class="latin-code">02</span> රාජ්‍ය ප්‍රතිපත්ති හා නීතිරීති</a>
+        <a class="nav-chip" href="#sec-tech"><span class="latin-code">03</span> තාක්ෂණික පරිවර්තනය</a>
+        <a class="nav-chip" href="#sec-econ"><span class="latin-code">04</span> ආර්ථික හා ගෝලීය බලපෑම්</a>
+        <a class="nav-chip" href="#sec-swot"><span class="latin-code">05</span> SWOT විශ්ලේෂණය හා පුහුණුව</a>
+      </nav>
+
+      <div class="card-grid summary-grid">
+        <article class="figure-card">
+          <span class="index-num">01</span>
+          <h2 class="summary-card-title">ප්‍රධාන පරිසර කොටස් දෙක</h2>
+          <p class="summary-card-desc">ව්‍යාපාරයේ පාලනයට නතු <strong>අභ්‍යන්තර පරිසරය</strong> සහ ව්‍යාපාරයෙන් පිටත ක්‍රියාත්මක වන <strong>බාහිර පරිසරය</strong>.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">02</span>
+          <h2 class="summary-card-title">බාහිර බලවේග හා සාධක</h2>
+          <p class="summary-card-desc">ගනුදෙනුකරුවන්, තරගකරුවන්, සැපයුම්කරුවන්, රාජ්‍ය නීතිරීති, තාක්ෂණය, ආර්ථිකය සහ ගෝලීයකරණය.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">03</span>
+          <h2 class="summary-card-title">SWOT උපායමාර්ගික විශ්ලේෂණය</h2>
+          <p class="summary-card-desc">ශක්ති, දුර්වලතා, අවස්ථා සහ තර්ජන හඳුනාගෙන ව්‍යාපාරයේ වර්ධනය හා සුරක්ෂිතතාව තහවුරු කිරීම.</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: INTERNAL VS EXTERNAL ECOSYSTEM -->
+    <section id="sec-ecosystem" aria-labelledby="heading-ecosystem">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">01 · පරිසර ව්‍යුහය</span>
+          <span class="dossier-meta">අභ්‍යන්තර සහ බාහිර පාර්ශ්ව</span>
+        </div>
+        <span class="index-num">01 / 05</span>
+      </div>
+
+      <h2 class="section-heading" id="heading-ecosystem">පාලනය කළ හැකි අභ්‍යන්තර සාධක සහ පිටතින් බලපෑම් කරන බාහිර බලවේග</h2>
+      <p class="prose">
+        ව්‍යාපාර පරිසරය ප්‍රධාන කොටස් <strong>දෙකකට</strong> බෙදා දැක්විය හැකිය. පහත රූපසටහනේ හෝ බොත්තම්වල ඕනෑම පාර්ශ්වයක් තෝරා එය ව්‍යාපාරයට බලපාන ආකාරය පරීක්ෂා කරන්න.
+      </p>
+
+      <div class="ecosystem-layout">
+        <div class="ecosystem-stage">
+          <div class="ecosystem-svg-wrap">
+            <svg class="ecosystem-svg" viewBox="0 0 420 420" role="img" aria-label="අභ්‍යන්තර හා බාහිර ව්‍යාපාර පරිසර ව්‍යුහ සටහන">
+              <!-- External Ring -->
+              <circle id="svg-ring-ext" class="svg-ring-external" cx="210" cy="210" r="192" />
+              <text class="svg-ring-label" x="210" y="34" text-anchor="middle">බාහිර පරිසරය (පාලනයෙන් බැහැර)</text>
+
+              <!-- Internal Ring -->
+              <circle id="svg-ring-int" class="svg-ring-internal is-highlighted" cx="210" cy="210" r="118" />
+              <text class="svg-ring-label" x="210" y="108" text-anchor="middle">අභ්‍යන්තර පරිසරය (පාලනයට නතු)</text>
+
+              <!-- Business Core -->
+              <circle class="svg-core" cx="210" cy="210" r="46" />
+              <text class="svg-core-text" x="210" y="215" text-anchor="middle">ව්‍යාපාරය</text>
+
+              <!-- Internal Nodes (3) -->
+              <g id="svg-node-owners" class="svg-node is-internal is-selected" onclick="selectEcosystemNode('owners')" tabindex="0" role="button" aria-label="අයිතිකරුවන් සහ කොටස්කරුවන්">
+                <circle cx="136" cy="175" r="22" />
+                <text x="136" y="179" text-anchor="middle">S-1</text>
+              </g>
+              <g id="svg-node-managers" class="svg-node is-internal" onclick="selectEcosystemNode('managers')" tabindex="0" role="button" aria-label="කළමනාකරුවන්">
+                <circle cx="284" cy="175" r="22" />
+                <text x="284" y="179" text-anchor="middle">S-2</text>
+              </g>
+              <g id="svg-node-employees" class="svg-node is-internal" onclick="selectEcosystemNode('employees')" tabindex="0" role="button" aria-label="සේවකයින්">
+                <circle cx="210" cy="296" r="22" />
+                <text x="210" y="300" text-anchor="middle">S-3</text>
+              </g>
+
+              <!-- External Nodes (5) -->
+              <g id="svg-node-customers" class="svg-node" onclick="selectEcosystemNode('customers')" tabindex="0" role="button" aria-label="ගනුදෙනුකරුවන්">
+                <circle cx="62" cy="122" r="22" />
+                <text x="62" y="126" text-anchor="middle">E-1</text>
+              </g>
+              <g id="svg-node-competitors" class="svg-node" onclick="selectEcosystemNode('competitors')" tabindex="0" role="button" aria-label="තරගකරුවන්">
+                <circle cx="358" cy="122" r="22" />
+                <text x="358" y="126" text-anchor="middle">E-2</text>
+              </g>
+              <g id="svg-node-suppliers" class="svg-node" onclick="selectEcosystemNode('suppliers')" tabindex="0" role="button" aria-label="සැපයුම්කරුවන්">
+                <circle cx="52" cy="272" r="22" />
+                <text x="52" y="276" text-anchor="middle">E-3</text>
+              </g>
+              <g id="svg-node-government" class="svg-node" onclick="selectEcosystemNode('government')" tabindex="0" role="button" aria-label="රජයේ ප්‍රතිපත්ති හා නීතිරීති">
+                <circle cx="368" cy="272" r="22" />
+                <text x="368" y="276" text-anchor="middle">E-4</text>
+              </g>
+              <g id="svg-node-macro" class="svg-node" onclick="selectEcosystemNode('macro')" tabindex="0" role="button" aria-label="තාක්ෂණික, ආර්ථික හා ගෝලීය බලවේග">
+                <circle cx="210" cy="376" r="22" />
+                <text x="210" y="380" text-anchor="middle">E-5</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="factor-groups">
+            <div>
+              <span class="factor-group-label">1. අභ්‍යන්තර පරිසරය (Internal Environment)</span>
+              <div class="factor-btn-row">
+                <button type="button" class="btn btn-secondary is-active" id="eco-btn-owners" onclick="selectEcosystemNode('owners')">S-1 අයිතිකරුවන්</button>
+                <button type="button" class="btn btn-secondary" id="eco-btn-managers" onclick="selectEcosystemNode('managers')">S-2 කළමනාකරුවන්</button>
+                <button type="button" class="btn btn-secondary" id="eco-btn-employees" onclick="selectEcosystemNode('employees')">S-3 සේවකයින්</button>
+              </div>
+            </div>
+            <div>
+              <span class="factor-group-label">2. බාහිර පරිසරය (External Environment)</span>
+              <div class="factor-btn-row">
+                <button type="button" class="btn btn-secondary" id="eco-btn-customers" onclick="selectEcosystemNode('customers')">E-1 ගනුදෙනුකරුවන්</button>
+                <button type="button" class="btn btn-secondary" id="eco-btn-competitors" onclick="selectEcosystemNode('competitors')">E-2 තරගකරුවන්</button>
+                <button type="button" class="btn btn-secondary" id="eco-btn-suppliers" onclick="selectEcosystemNode('suppliers')">E-3 සැපයුම්කරුවන්</button>
+                <button type="button" class="btn btn-secondary" id="eco-btn-government" onclick="selectEcosystemNode('government')">E-4 රජය හා නීති</button>
+                <button type="button" class="btn btn-secondary" id="eco-btn-macro" onclick="selectEcosystemNode('macro')">E-5 සාර්ව බලවේග</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="figure-card detail-panel" id="eco-detail-panel" aria-live="polite">
+          <div class="detail-meta-row">
+            <span class="tag" id="eco-detail-zone">අභ්‍යන්තර පරිසරය</span>
+            <span class="tag tag-secondary" id="eco-detail-control">පාලනය කළ හැකිය</span>
+          </div>
+          <h3 class="detail-title" id="eco-detail-title">අයිතිකරුවන් / කොටස්කරුවන්</h3>
+          <p class="prose" id="eco-detail-summary">ව්‍යාපාරයට ප්‍රාග්ධනය සපයන සහ තීරණ ගන්නා පාර්ශ්වයයි.</p>
+          <ul class="detail-points" id="eco-detail-points">
+            <li>ව්‍යාපාරය ආරම්භ කිරීමට හා පවත්වාගෙන යාමට අවශ්‍ය මූල්‍ය ප්‍රාග්ධනය යොදවයි.</li>
+            <li>ප්‍රධාන ප්‍රතිපත්තිමය හා ආයෝජන තීරණ ගනු ලබයි.</li>
+          </ul>
+          <div class="aside-box">
+            <strong>SWOT සබැඳිය:</strong>
+            <span id="eco-detail-swot">අභ්‍යන්තර පරිසර සාධකයක් බැවින් ව්‍යාපාරයේ ශක්තීන් (Strengths) හෝ දුර්වලතා (Weaknesses) තීරණය කරයි.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 02: GOVERNMENT POLICY & LEGAL FRAMEWORK -->
+    <section id="sec-legal" aria-labelledby="heading-legal">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">02 · රාජ්‍ය මැදිහත්වීම</span>
+          <span class="dossier-meta">ආර්ථික ප්‍රතිපත්ති, අණපනත් සහ නියාමන ආයතන</span>
+        </div>
+        <span class="index-num">02 / 05</span>
+      </div>
+
+      <h2 class="section-heading" id="heading-legal">ආර්ථික ප්‍රතිපත්ති හරහා දිශානතිය සහ අණපනත් මඟින් ආරක්ෂාව</h2>
+      <p class="prose">
+        රජය විසින් ආර්ථිකය මෙහෙයවීමේදී අනුගමනය කරන ප්‍රතිපත්ති මෙන්ම පාරිභෝගිකයන්, දේශීය නිෂ්පාදකයන්, ව්‍යාපාරික තරගකාරීත්වය සහ පරිසරය ආරක්ෂා කිරීම සඳහා පනවා ඇති නීතිරීති ව්‍යාපාරවලට සෘජුවම බලපායි.
+      </p>
+
+      <div class="split-grid">
+        <article class="figure-card">
+          <span class="tag tag-secondary">ආර්ථික මෙහෙයවීම</span>
+          <h3 class="summary-card-title">රජයේ ආර්ථික ප්‍රතිපත්ති</h3>
+          <p class="prose">රජය විසින් ආර්ථිකය මෙහෙයවීමේදී අනුගමනය කරන ප්‍රතිපත්ති මගින් ව්‍යාපාරවලට සිදුවන බලපෑමයි.</p>
+          <ul class="clean-list">
+            <li><strong>යටිතල පහසුකම් සංවර්ධන ප්‍රතිපත්ති:</strong> මාර්ග, විදුලිය, ප්‍රවාහන පහසුකම් වැඩිදියුණු කිරීම හරහා ව්‍යාපාරික අවස්ථා පුළුල් වීම.</li>
+            <li><strong>අයවැය ප්‍රතිපත්ති:</strong> බදු ප්‍රතිපත්ති, සහනාධාර සහ රාජ්‍ය වියදම් මගින් ව්‍යාපාරික පිරිවැය හා ඉල්ලුමට බලපෑම් කිරීම.</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <span class="tag">නීතිමය ආරක්ෂාව</span>
+          <h3 class="summary-card-title">නීතිරීති පැනවීමේ ප්‍රධාන අරමුණු</h3>
+          <p class="prose">මෙම නීතිරීති ක්‍රියාත්මක කිරීම සඳහා රජය මගින් ආයතන, මණ්ඩල, කොමිෂන් සභා හා නිලධාරීන් පත් කරනු ලබයි.</p>
+          <ul class="clean-list">
+            <li>පාරිභෝගිකයන් ආරක්ෂා කිරීම</li>
+            <li>දේශීය නිෂ්පාදකයන් ආරක්ෂා කිරීම</li>
+            <li>සාධාරණ ව්‍යාපාරික තරගකාරීත්වය ආරක්ෂා කිරීම</li>
+            <li>ස්වාභාවික පරිසරය ආරක්ෂා කිරීම</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="අණපනත් සහ ආයතන පෙරහන">
+        <button type="button" class="btn btn-secondary btn-filter is-active" id="legal-filter-all" onclick="filterLegalItems('all')">සියල්ල (8)</button>
+        <button type="button" class="btn btn-secondary btn-filter" id="legal-filter-acts" onclick="filterLegalItems('act')">ප්‍රධාන අණපනත් (3)</button>
+        <button type="button" class="btn btn-secondary btn-filter" id="legal-filter-bodies" onclick="filterLegalItems('body')">තනතුරු සහ ආයතන (5)</button>
+      </div>
+
+      <div class="legal-card-grid" id="legal-card-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- SECTION 03: TECHNOLOGICAL ENVIRONMENT -->
+    <section id="sec-tech" aria-labelledby="heading-tech">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">03 · තාක්ෂණික පරිසරය</span>
+          <span class="dossier-meta">Technological Environment</span>
+        </div>
+        <span class="index-num">03 / 05</span>
+      </div>
+
+      <h2 class="section-heading" id="heading-tech">නව සොයාගැනීම් හමුවේ අතීත ක්‍රමවේද වර්තමාන ඩිජිටල් යුගයට පරිවර්තනය වූ අයුරු</h2>
+      <p class="prose">
+        නව සොයාගැනීම් හා නව නිර්මාණ නිසා තාක්ෂණික පරිසරය ශීඝ්‍රයෙන් වර්ධනය වන අතර, එමඟින් ව්‍යාපාර කටයුතු මෙන්ම පුද්ගල ජීවන රටාව ද විශාල වෙනස්කම්වලට භාජනය වී ඇත.
+      </p>
+
+      <div class="tech-pillars">
+        <div class="tech-pillar-card">
+          <span class="index-num">01</span>
+          <div>
+            <strong>පරිගණක තාක්ෂණයේ දියුණුව</strong>
+            <div class="legal-card-desc">දත්ත සැකසීම සහ ස්වයංක්‍රීය නිෂ්පාදන පාලනය.</div>
+          </div>
+        </div>
+        <div class="tech-pillar-card">
+          <span class="index-num">02</span>
+          <div>
+            <strong>අන්තර්ජාලය හා සන්නිවේදන තාක්ෂණය</strong>
+            <div class="legal-card-desc">වේගවත් ගෝලීය සම්බන්ධතා හා ඩිජිටල් වෙළඳපොළ.</div>
+          </div>
+        </div>
+        <div class="tech-pillar-card">
+          <span class="index-num">03</span>
+          <div>
+            <strong>නැනෝ හා ඩිජිටල් තාක්ෂණය</strong>
+            <div class="legal-card-desc">නවීන නිෂ්පාදන ක්‍රම හා උසස් ගුණාත්මකභාවය.</div>
+          </div>
+        </div>
+        <div class="tech-pillar-card">
+          <span class="index-num">04</span>
+          <div>
+            <strong>ප්‍රවාහන තාක්ෂණයේ දියුණුව</strong>
+            <div class="legal-card-desc">භාණ්ඩ හා සේවා බෙදාහැරීමේ කාර්යක්ෂමතාව.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="තාක්ෂණික සංසන්දන ප්‍රකාරය">
+        <button type="button" class="btn btn-secondary is-active" id="tech-mode-both" onclick="setTechView('both')">අතීතය සහ වර්තමානය සංසන්දනය</button>
+        <button type="button" class="btn btn-secondary" id="tech-mode-past" onclick="setTechView('past')">අතීත තත්ත්වය පමණක්</button>
+        <button type="button" class="btn btn-secondary" id="tech-mode-present" onclick="setTechView('present')">වර්තමාන තත්ත්වය පමණක්</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="briefing-table" id="tech-comparison-table">
+          <thead>
+            <tr>
+              <th>ක්ෂේත්‍රය</th>
+              <th id="th-past">අතීත තත්ත්වය</th>
+              <th id="th-present">වර්තමාන තත්ත්වය</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>නිෂ්පාදන ක්‍රියාවලිය</strong></td>
+              <td class="td-past">සරල අත් යන්ත්‍ර සහ මිනිස් ශ්‍රමය පමණක් භාවිත කිරීම.</td>
+              <td class="td-present highlight-cell">පරිගණකගත අති නවීන යන්ත්‍ර භාවිතයෙන් අඩු පිරිවැයකින්, කෙටි කාලයකින් සහ උසස් ගුණාත්මකභාවයකින් නිෂ්පාදනය කිරීම.</td>
+            </tr>
+            <tr>
+              <td><strong>සන්නිවේදනය</strong></td>
+              <td class="td-past">සාමාන්‍ය තැපැල් සේවය භාවිත කිරීම.</td>
+              <td class="td-present highlight-cell">විද්‍යුත් තැපෑල (<span class="latin-code">E-mail</span>) සහ දුරකථන තාක්ෂණය භාවිත කිරීම.</td>
+            </tr>
+            <tr>
+              <td><strong>වෙළඳ දැන්වීම්</strong></td>
+              <td class="td-past">තැපැල් ලිපිනය පමණක් ඉදිරිපත් කිරීම.</td>
+              <td class="td-present highlight-cell">දුරකථන අංක, විද්‍යුත් තැපැල් ලිපිනය සහ වෙබ් අඩවි (<span class="latin-code">Websites</span>) වෙත යොමු කිරීම.</td>
+            </tr>
+            <tr>
+              <td><strong>ගිණුම්කරණය</strong></td>
+              <td class="td-past">පොත්පත්වල අතින් ලියා ගිණුම් තැබීම.</td>
+              <td class="td-present highlight-cell">පරිගණක හා තොරතුරු පද්ධති (<span class="latin-code">Information Systems</span>) භාවිතයෙන් ගිණුම් පවත්වාගෙන යාම.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04: ECONOMIC ENVIRONMENT & GLOBALIZATION -->
+    <section id="sec-econ" aria-labelledby="heading-econ">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">04 · ආර්ථික හා ගෝලීය බලපෑම්</span>
+          <span class="dossier-meta">ආර්ථික සාධක 07 සහ ගෝලීයකරණය</span>
+        </div>
+        <span class="index-num">04 / 05</span>
+      </div>
+
+      <h2 class="section-heading" id="heading-econ">රාජ්‍ය නියාමනයට යටත් ආර්ථික සාධක හත සහ ගෝලීයකරණයේ දෙපැත්ත</h2>
+      <p class="prose">
+        ව්‍යාපාර ක්‍රියාකාරකම් කෙරෙහි බලපෑම් එල්ල කරන ආර්ථික සාධක සමූහය ආර්ථික පරිසරය වන අතර, එහි ප්‍රධාන ප්‍රතිපත්ති තීරණය කිරීම සහ නියාමනය රජය මගින් සිදුවේ.
+      </p>
+
+      <div class="econ-layout">
+        <div class="econ-list" role="tablist" aria-label="ආර්ථික සාධක 7">
+          <button type="button" class="econ-item-btn is-active" id="econ-btn-0" onclick="selectEconFactor(0)">
+            <span>පොලී අනුපාතය</span><span class="index-num">01</span>
+          </button>
+          <button type="button" class="econ-item-btn" id="econ-btn-1" onclick="selectEconFactor(1)">
+            <span>උද්ධමනය</span><span class="index-num">02</span>
+          </button>
+          <button type="button" class="econ-item-btn" id="econ-btn-2" onclick="selectEconFactor(2)">
+            <span>ආදායම් ව්‍යාප්තිය</span><span class="index-num">03</span>
+          </button>
+          <button type="button" class="econ-item-btn" id="econ-btn-3" onclick="selectEconFactor(3)">
+            <span>රැකියා නියුක්තිය</span><span class="index-num">04</span>
+          </button>
+          <button type="button" class="econ-item-btn" id="econ-btn-4" onclick="selectEconFactor(4)">
+            <span>ජාත්‍යන්තර සබඳතා</span><span class="index-num">05</span>
+          </button>
+          <button type="button" class="econ-item-btn" id="econ-btn-5" onclick="selectEconFactor(5)">
+            <span>විදේශ විනිමය අනුපාතය</span><span class="index-num">06</span>
+          </button>
+          <button type="button" class="econ-item-btn" id="econ-btn-6" onclick="selectEconFactor(6)">
+            <span>ඉතුරුම්</span><span class="index-num">07</span>
+          </button>
+        </div>
+
+        <article class="figure-card detail-panel" id="econ-detail-card" aria-live="polite">
+          <div class="detail-meta-row">
+            <span class="tag tag-secondary">ආර්ථික පරිසර සාධකය</span>
+            <span class="index-num" id="econ-detail-num">01 / 07</span>
+          </div>
+          <h3 class="detail-title" id="econ-detail-title">පොලී අනුපාතය</h3>
+          <p class="prose" id="econ-detail-def">බැංකු තැන්පතු සඳහා ගෙවන සහ ලබාගන්නා ණය සඳහා අයකරන පොලී ප්‍රතිශතය.</p>
+
+          <div>
+            <span class="factor-group-label">ව්‍යාපාරික බලපෑම් පරීක්ෂකය (අවස්ථාව තෝරන්න):</span>
+            <div class="scenario-toggle">
+              <button type="button" class="btn btn-secondary is-active" id="econ-dir-high" onclick="setEconDirection('high')">ඉහළ යාම / පුළුල් වීම</button>
+              <button type="button" class="btn btn-secondary" id="econ-dir-low" onclick="setEconDirection('low')">පහළ යාම / සීමා වීම</button>
+            </div>
+            <div class="impact-box" id="econ-impact-text">
+              ණය පොලී අනුපාත ඉහළ යන විට ව්‍යාපාරවල ණය පිරිවැය වැඩි වන අතර, තැන්පතු පොලිය ඉහළ යාම නිසා ජනතාව පරිභෝජනයට වඩා බැංකු ඉතුරුම් කෙරෙහි යොමු වේ.
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top: var(--space-xl);">
+        <div class="aside-box" style="margin-bottom: var(--space-lg);">
+          <span class="tag">ගෝලීයකරණය (Globalization)</span>
+          <p class="standfirst" style="margin-top: var(--space-sm);">
+            ලෝකයේ රටවල් අතර ආර්ථික, සාමාජීය හා සංස්කෘතික වශයෙන් ඇති අන්‍යෝන්‍ය බැඳීම ගෝලීයකරණයයි.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <article class="figure-card global-card-positive">
+            <div class="detail-meta-row" style="margin-bottom: var(--space-sm);">
+              <span class="tag tag-positive">හිතකර බලපෑම් (03)</span>
+            </div>
+            <h3 class="summary-card-title">දේශීය ව්‍යාපාර සඳහා ලැබෙන වාසි</h3>
+            <ul class="clean-list">
+              <li>නවීන තාක්ෂණය, කාර්යක්ෂම යන්ත්‍ර සූත්‍ර සහ ගුණාත්මක විදේශීය අමුද්‍රව්‍ය ලබා ගැනීමට හැකි වීම.</li>
+              <li>විදේශීය ප්‍රාග්ධනය රට තුළට ගලා ඒම.</li>
+              <li>දේශීය භාණ්ඩ හා සේවා සඳහා විදේශ වෙළඳපොළ ලබා ගැනීමට හැකි වීම.</li>
+            </ul>
+          </article>
+
+          <article class="figure-card global-card-negative">
+            <div class="detail-meta-row" style="margin-bottom: var(--space-sm);">
+              <span class="tag tag-error">අහිතකර බලපෑම් (04)</span>
+            </div>
+            <h3 class="summary-card-title">දේශීය ව්‍යාපාර මුහුණ දෙන අභියෝග</h3>
+            <ul class="clean-list">
+              <li>දැඩි තරගකාරීත්වයකට මුහුණ දීමට සිදු වීම.</li>
+              <li>දේශීය පුහුණු ශ්‍රමය විදේශීය රටවලට ඇදී යාම.</li>
+              <li>දේශීය ව්‍යාපාරවල පැවැත්ම අස්ථාවර වීම.</li>
+              <li>දේශීය සංස්කෘතියේ අයහපත් වෙනස්කම් ඇති වීම.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: SWOT ANALYSIS, QUIZ & SCRATCHPAD -->
+    <section id="sec-swot" aria-labelledby="heading-swot">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">05 · SWOT විශ්ලේෂණය</span>
+          <span class="dossier-meta">පරිසර අධ්‍යයනය සහ උපායමාර්ගික සැලසුම්</span>
+        </div>
+        <span class="index-num">05 / 05</span>
+      </div>
+
+      <h2 class="section-heading" id="heading-swot">ශක්ති, දුර්වලතා, අවස්ථා සහ තර්ජන හඳුනාගෙන ව්‍යාපාරයේ අනාගතය සුරක්ෂිත කිරීම</h2>
+      <p class="prose">
+        අභ්‍යන්තර පරිසරය අධ්‍යයනය කිරීමෙන් <strong>ශක්ති (Strengths)</strong> හා <strong>දුර්වලතා (Weaknesses)</strong> ද, බාහිර පරිසරය අධ්‍යයනය කිරීමෙන් <strong>අවස්ථා (Opportunities)</strong> හා <strong>තර්ජන (Threats)</strong> ද හඳුනාගැනීමට <strong>SWOT විශ්ලේෂණය</strong> භාවිත කෙරේ.
+      </p>
+
+      <div class="cycle-grid">
+        <article class="figure-card">
+          <span class="index-num">01 · නිරීක්ෂණය</span>
+          <h3 class="summary-card-title">නිරන්තර අවධානය</h3>
+          <p class="summary-card-desc">දක්ෂ ව්‍යාපාරිකයන් තම ව්‍යාපාරයේ අභ්‍යන්තර හා බාහිර පරිසරය පිළිබඳව නිරන්තරයෙන් අවධානයෙන් පසුවේ.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">02 · වර්ධනය</span>
+          <h3 class="summary-card-title">ශක්තීන් හා අවස්ථා භාවිතය</h3>
+          <p class="summary-card-desc">පරිසර වෙනස්කම් හමුවේ මතුවන <strong>ශක්තීන්</strong> හා <strong>අවස්ථා</strong> ව්‍යාපාරයේ දියුණුව උදෙසා භාවිත කරයි.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">03 · සුරක්ෂිතතාව</span>
+          <h3 class="summary-card-title">අභියෝගවලට මුහුණ දීම</h3>
+          <p class="summary-card-desc">හඳුනාගත් <strong>දුර්වලතා</strong> හා <strong>තර්ජන</strong>වලට සාර්ථකව මුහුණ දෙමින් හෝ ඒවා මඟහරිමින් ඉදිරි ගමන සුරක්ෂිත කරගනී.</p>
+        </article>
+      </div>
+
+      <!-- 2x2 SWOT Matrix from Textbook -->
+      <div class="swot-matrix">
+        <article class="swot-quadrant swot-s">
+          <div class="swot-header">
+            <span class="tag tag-positive">අභ්‍යන්තර · වාසිදායක</span>
+            <span class="swot-letter">S</span>
+          </div>
+          <h3 class="swot-title">ශක්තීන් (Strengths)</h3>
+          <ul class="clean-list">
+            <li>ප්‍රමාණවත් ප්‍රාග්ධනයක් තිබීම</li>
+            <li>කළමනාකරුවන්ගේ අත්දැකීම්</li>
+            <li>සේවකයන්ගේ විශේෂිත දැනුම හා කැපවීම</li>
+            <li>සුවිශේෂී නිෂ්පාදන ක්‍රම</li>
+            <li>පිළිගත් සන්නාම නාමයක් තිබීම</li>
+          </ul>
+        </article>
+
+        <article class="swot-quadrant swot-w">
+          <div class="swot-header">
+            <span class="tag">අභ්‍යන්තර · අවාසිදායක</span>
+            <span class="swot-letter">W</span>
+          </div>
+          <h3 class="swot-title">දුර්වලතා (Weaknesses)</h3>
+          <ul class="clean-list">
+            <li>අයිතිකරුවන්ගේ මූල්‍ය ශක්තිය ප්‍රමාණවත් නොවීම</li>
+            <li>පුහුණු සේවකයන්ගේ හිඟය</li>
+            <li>තාක්ෂණ දැනුම යාවත්කාලීන නොවීම</li>
+            <li>සේවකයන්ගේ අයහපත් ආකල්ප</li>
+            <li>ව්‍යාපාරයේ භූගෝලීය පිහිටීම නුසුදුසු වීම</li>
+          </ul>
+        </article>
+
+        <article class="swot-quadrant swot-o">
+          <div class="swot-header">
+            <span class="tag tag-secondary">බාහිර · වාසිදායක</span>
+            <span class="swot-letter">O</span>
+          </div>
+          <h3 class="swot-title">අවස්ථා (Opportunities)</h3>
+          <ul class="clean-list">
+            <li>පාරිභෝගික ජීවන රටාවන් වෙනස් වීම</li>
+            <li>රජය මඟින් අඩු පොලී ණය සහ බදු සහන ලබා දීම</li>
+            <li>නව නගර නිර්මාණය වීම සහ අධිවේගී මාර්ග ඉදිවීම</li>
+          </ul>
+        </article>
+
+        <article class="swot-quadrant swot-t">
+          <div class="swot-header">
+            <span class="tag tag-error">බාහිර · අවාසිදායක</span>
+            <span class="swot-letter">T</span>
+          </div>
+          <h3 class="swot-title">තර්ජන (Threats)</h3>
+          <ul class="clean-list">
+            <li>ජාත්‍යන්තර වෙළඳ සම්බාධක පැනවීම</li>
+            <li>ක්ෂේත්‍රයට නව තරගකරුවන් පැමිණීම</li>
+            <li>ස්වභාවික ආපදා ඇතිවීම</li>
+            <li>නව තාක්ෂණික ක්‍රමවේදයන්ට අනුගත වීමේ දුෂ්කරතා</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Interactive Quiz: SWOT Classifier -->
+      <div class="card-wrapper">
+        <article class="figure-card quiz-card" aria-labelledby="quiz-heading">
+          <div class="quiz-header-row">
+            <div>
+              <span class="tag">දැනුම පරීක්ෂාව</span>
+              <h3 class="summary-card-title" id="quiz-heading" style="margin-bottom: 0;">SWOT වර්ගීකරණ අභ්‍යාසය</h3>
+            </div>
+            <div class="progress-pill" id="quiz-score-pill" aria-live="polite">
+              ප්‍රශ්නය 1 / 10 · ලකුණු: 0
+            </div>
+          </div>
+
+          <div class="quiz-prompt-box">
+            <p class="quiz-prompt-text" id="quiz-question-text">ප්‍රමාණවත් ප්‍රාග්ධනයක් තිබීම</p>
+          </div>
+
+          <div class="quiz-options-grid">
+            <button type="button" class="btn btn-secondary" id="quiz-opt-S" onclick="submitQuizAnswer('S')"><span class="latin-code">S</span> — ශක්තිය (Strength)</button>
+            <button type="button" class="btn btn-secondary" id="quiz-opt-W" onclick="submitQuizAnswer('W')"><span class="latin-code">W</span> — දුර්වලතාව (Weakness)</button>
+            <button type="button" class="btn btn-secondary" id="quiz-opt-O" onclick="submitQuizAnswer('O')"><span class="latin-code">O</span> — අවස්ථාව (Opportunity)</button>
+            <button type="button" class="btn btn-secondary" id="quiz-opt-T" onclick="submitQuizAnswer('T')"><span class="latin-code">T</span> — තර්ජනය (Threat)</button>
+          </div>
+
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+
+          <div class="quiz-actions">
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuizProgress(this)">අභ්‍යාසය මුල සිට අරඹන්න</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>ඊළඟ ප්‍රශ්නය</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Personal SWOT Scratchpad (State Persisted) -->
+      <article class="figure-card" aria-labelledby="scratchpad-heading">
+        <div class="quiz-header-row" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="tag tag-secondary">ප්‍රායෝගික ක්‍රියාකාරකම</span>
+            <h3 class="summary-card-title" id="scratchpad-heading" style="margin-bottom: 0;">මගේ ව්‍යාපාරික SWOT සටහන</h3>
+          </div>
+          <button type="button" class="btn btn-secondary" id="export-swot-btn" onclick="exportSwotNotes()">සටහන් බාගත කරන්න (.txt)</button>
+        </div>
+
+        <p class="prose">
+          ඔබ හඳුනන ප්‍රදේශයේ ව්‍යාපාරයක් (උදා: බේකරියක්, රෙදිපිළි අලෙවිසැලක්, පරිගණක මධ්‍යස්ථානයක්) සිතට ගෙන එහි ශක්ති, දුර්වලතා, අවස්ථා සහ තර්ජන සටහන් කරන්න. ඔබේ සටහන් ස්වයංක්‍රීයව සුරැකේ.
+        </p>
+
+        <form class="scratchpad-form" onsubmit="addCustomSwotNote(event)">
+          <div class="field-group">
+            <label class="field-label" for="swot-cat-select">SWOT කාණ්ඩය</label>
+            <select class="select-control" id="swot-cat-select">
+              <option value="S">S — ශක්තිය (Strength)</option>
+              <option value="W">W — දුර්වලතාව (Weakness)</option>
+              <option value="O">O — අවස්ථාව (Opportunity)</option>
+              <option value="T">T — තර්ජනය (Threat)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="swot-note-input">ව්‍යාපාරික කරුණ</label>
+            <input class="input-control" id="swot-note-input" type="text" maxlength="140" placeholder="උදා: පළපුරුදු සේවක පිරිසක් සිටීම">
+          </div>
+          <button type="submit" class="btn btn-primary">සටහන එක් කරන්න</button>
+        </form>
+
+        <div class="form-message" id="swot-form-msg" aria-live="polite"></div>
+
+        <div id="custom-swot-container">
+          <div class="empty-state">
+            තවමත් පුද්ගලික SWOT සටහන් එක් කර නැත. ඉහත පෝරමය භාවිතයෙන් ඔබේ පළමු උදාහරණය එක් කරන්න.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SOURCE ATTRIBUTION FOOTER -->
+    <footer class="aside-box">
+      <strong>මූලාශ්‍රය:</strong> 10 ශ්‍රේණිය වාණිජ්‍යය — 02 වන පරිච්ඡේදය: ව්‍යාපාර පරිසරය (G10 Commerce Chapter 02).
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const ECOSYSTEM_DATA = {
+      owners: {
+        zone: `අභ්‍යන්තර පරිසරය`,
+        control: `පාලනය කළ හැකිය`,
+        title: `අයිතිකරුවන් / කොටස්කරුවන්`,
+        summary: `ව්‍යාපාරයට ප්‍රාග්ධනය සපයන සහ තීරණ ගන්නා පාර්ශ්වයයි.`,
+        points: [
+          `ව්‍යාපාරය ආරම්භ කිරීමට හා පවත්වාගෙන යාමට අවශ්‍ය මූල්‍ය ප්‍රාග්ධනය සපයයි.`,
+          `ව්‍යාපාරයේ දිශානතිය පිළිබඳ ප්‍රධාන තීරණ ගනු ලබයි.`
+        ],
+        swot: `අභ්‍යන්තර පරිසර සාධකයක් බැවින් මූල්‍ය ශක්තිය ප්‍රමාණවත් වීම ශක්තියක් ලෙසත්, ප්‍රාග්ධනය මදිවීම දුර්වලතාවක් ලෙසත් බලපායි.`
+      },
+      managers: {
+        zone: `අභ්‍යන්තර පරිසරය`,
+        control: `පාලනය කළ හැකිය`,
+        title: `කළමනාකරුවන්`,
+        summary: `ව්‍යාපාරයේ සැලසුම් සකස් කරන සහ මෙහෙයවන පිරිසයි.`,
+        points: [
+          `ව්‍යාපාරික අරමුණු ළඟා කර ගැනීම සඳහා සැලසුම් සකස් කරයි.`,
+          `සම්පත් හා සේවක කටයුතු මෙහෙයවීම සිදු කරයි.`
+        ],
+        swot: `කළමනාකරුවන්ගේ අත්දැකීම් හා තීරණ ගැනීමේ හැකියාව ව්‍යාපාරයක ප්‍රධාන ශක්තියකි.`
+      },
+      employees: {
+        zone: `අභ්‍යන්තර පරිසරය`,
+        control: `පාලනය කළ හැකිය`,
+        title: `සේවකයින්`,
+        summary: `ව්‍යාපාරයේ එදිනෙදා වැඩකටයුතු සිදුකරන ශ්‍රමිකයින් වේ.`,
+        points: [
+          `නිෂ්පාදන හා සේවා සැපයීමේ දෛනික කටයුතු ඉටු කරයි.`,
+          `සේවක කැපවීම හා දැනුම භාණ්ඩ හා සේවාවල ගුණාත්මකභාවයට සෘජුව බලපායි.`
+        ],
+        swot: `විශේෂිත දැනුම හා කැපවීම ශක්තියක් වන අතර, පුහුණු සේවක හිඟය හා අයහපත් ආකල්ප දුර්වලතා ලෙස හඳුනාගනී.`
+      },
+      customers: {
+        zone: `බාහිර පරිසරය`,
+        control: `සෘජු පාලනයෙන් බැහැරය`,
+        title: `ගනුදෙනුකරුවන්`,
+        summary: `ව්‍යාපාරයේ භාණ්ඩ හා සේවා මිලදී ගන්නා පාර්ශ්වයයි.`,
+        points: [
+          `ව්‍යාපාරයේ පැවැත්ම මොවුන් මත රඳා පවතී.`,
+          `ඔවුන්ගේ අවශ්‍යතා සහ මිලදී ගැනීමේ රටාවල වෙනස්වීම් ව්‍යාපාරයට සෘජුව බලපායි.`
+        ],
+        swot: `පාරිභෝගික ජීවන රටාවන් වෙනස් වීම ව්‍යාපාරයට නව අවස්ථා (Opportunities) නිර්මාණය කරයි.`
+      },
+      competitors: {
+        zone: `බාහිර පරිසරය`,
+        control: `සෘජු පාලනයෙන් බැහැරය`,
+        title: `තරගකරුවන්`,
+        summary: `ව්‍යාපාරයේ නිෂ්පාදනවලට සමාන භාණ්ඩ හෝ සේවා සපයන වෙනත් ආයතන වේ.`,
+        points: [
+          `ඔවුන්ගේ ක්‍රියාකාරකම්, නිෂ්පාදනවල මිල සහ ගුණාත්මකභාවය ආසන්නතම බලපෑමක් ඇති කරයි.`,
+          `තරගකරුවන්ගේ අලෙවි උපක්‍රමවලට අනුව ව්‍යාපාරයට තම උපක්‍රම සකස් කිරීමට සිදුවේ.`
+        ],
+        swot: `ක්ෂේත්‍රයට නව තරගකරුවන් පැමිණීම බාහිර පරිසරයෙන් එල්ල වන තර්ජනයක් (Threat) ලෙස සැලකේ.`
+      },
+      suppliers: {
+        zone: `බාහිර පරිසරය`,
+        control: `සෘජු පාලනයෙන් බැහැරය`,
+        title: `සැපයුම්කරුවන්`,
+        summary: `ව්‍යාපාරයකට අවශ්‍ය අමුද්‍රව්‍ය හා ප්‍රවාහන ආදී සේවාවන් සපයන පාර්ශ්වයන් වේ.`,
+        points: [
+          `ව්‍යාපාර කටයුතු අඛණ්ඩව පවත්වාගෙන යාමට මොවුන් නිසි කලට සැපයුම් ලබා දිය යුතුය.`,
+          `ගුණාත්මකව හා අඛණ්ඩව සැපයුම් ලැබීම නිෂ්පාදනයේ සාර්ථකත්වයට අත්‍යවශ්‍ය වේ.`
+        ],
+        swot: `ගුණාත්මක විදේශීය හා දේශීය අමුද්‍රව්‍ය සැපයුම ව්‍යාපාරයේ කාර්යක්ෂමතාව ඉහළ නංවයි.`
+      },
+      government: {
+        zone: `බාහිර පරිසරය`,
+        control: `සෘජු පාලනයෙන් බැහැරය`,
+        title: `රජයේ ආර්ථික ප්‍රතිපත්ති හා නීතිරීති`,
+        summary: `රජය ආර්ථිකය මෙහෙයවීමට ගන්නා ප්‍රතිපත්ති සහ පනවන අණපනත් හා නීතිරීති මීට අයත් වේ.`,
+        points: [
+          `යටිතල පහසුකම් සංවර්ධන ප්‍රතිපත්ති සහ අයවැය ප්‍රතිපත්ති ව්‍යාපාරවලට බලපායි.`,
+          `පාරිභෝගිකයන්, දේශීය නිෂ්පාදකයන්, තරගකාරීත්වය හා පරිසරය ආරක්ෂා කිරීමට නීති පනවයි.`
+        ],
+        swot: `අඩු පොලී ණය හා බදු සහන ලැබීම අවස්ථාවක් වන අතර, වෙළඳ සම්බාධක තර්ජනයක් විය හැකිය.`
+      },
+      macro: {
+        zone: `බාහිර පරිසරය`,
+        control: `සෘජු පාලනයෙන් බැහැරය`,
+        title: `තාක්ෂණික, ආර්ථික හා ගෝලීය බලවේග`,
+        summary: `තාක්ෂණයේ දියුණුව, ආර්ථික විචල්‍යයන් සහ ලෝක රටවල් අතර අන්‍යෝන්‍ය බැඳීමයි.`,
+        points: [
+          `නව සොයාගැනීම් නිසා නිෂ්පාදන, සන්නිවේදන, ප්‍රචාරණ හා ගිණුම්කරණ ක්‍රම වෙනස් වේ.`,
+          `පොලී අනුපාත, උද්ධමනය, විනිමය අනුපාත සහ ගෝලීයකරණය ව්‍යාපාර පැවැත්මට බලපායි.`
+        ],
+        swot: `නව තාක්ෂණය අවස්ථාවක් වුවත්, නව ක්‍රමවේදයන්ට අනුගත වීමේ දුෂ්කරතා තර්ජනයක් වේ.`
+      }
+    };
+
+    const LEGAL_ITEMS = [
+      {
+        type: `act`,
+        badge: `අණපනත`,
+        title: `2007 අංක 07 දරන සමාගම් පනත`,
+        desc: `සමාගම් ලියාපදිංචි කිරීම, පාලනය සහ සමාගම් ක්‍රියාකාරීත්වය නියාමනය කිරීම සඳහා පනවා ඇති ප්‍රධාන නීතියයි.`
+      },
+      {
+        type: `act`,
+        badge: `අණපනත`,
+        title: `2003 අංක 09 දරන පාරිභෝගික කටයුතු පිළිබඳ අධිකාරී පනත`,
+        desc: `පාරිභෝගිකයන් ආරක්ෂා කිරීම සහ වෙළඳපොළේ අසාධාරණ වෙළඳ ක්‍රියා වැළැක්වීම සඳහා ක්‍රියාත්මක වේ.`
+      },
+      {
+        type: `act`,
+        badge: `අණපනත`,
+        title: `1954 අංක 14 දරන සාප්පු හා කාර්යාල සේවක පනත`,
+        desc: `සාප්පු හා කාර්යාලවල සේවය කරන සේවකයින්ගේ සේවා කොන්දේසි, වැඩ කරන වේලාවන් හා අයිතිවාසිකම් ආරක්ෂා කරයි.`
+      },
+      {
+        type: `body`,
+        badge: `නිලධාරී තනතුර`,
+        title: `සමාගම් රෙජිස්ට්‍රාර්වරයා`,
+        desc: `සමාගම් පනත යටතේ සමාගම් ලියාපදිංචි කිරීම සහ නීතිමය ලේඛන පවත්වාගෙන යාම අධීක්ෂණය කරයි.`
+      },
+      {
+        type: `body`,
+        badge: `ආයතනය`,
+        title: `පාරිභෝගික කටයුතු පිළිබඳ අධිකාරිය`,
+        desc: `පාරිභෝගික අයිතීන් සුරැකීම, මිල පාලනය හා භාණ්ඩ ප්‍රමිතීන් පිළිබඳ නීති ක්‍රියාත්මක කරයි.`
+      },
+      {
+        type: `body`,
+        badge: `ආයතනය`,
+        title: `කම්කරු විනිශ්චය සභා`,
+        desc: `සේවකයින් සහ සේවායෝජකයන් අතර ඇතිවන කම්කරු ආරවුල් විභාග කර සාධාරණ විසඳුම් ලබා දෙයි.`
+      },
+      {
+        type: `body`,
+        badge: `ආයතනය`,
+        title: `මධ්‍යම පරිසර අධිකාරිය`,
+        desc: `ව්‍යාපාරික ක්‍රියාකාරකම්වලින් ස්වාභාවික පරිසරයට සිදුවන හානි වැළැක්වීම සහ පරිසර නීති ක්‍රියාත්මක කිරීම සිදු කරයි.`
+      },
+      {
+        type: `body`,
+        badge: `නිලධාරී තනතුර`,
+        title: `මහජන සෞඛ්‍ය පරීක්ෂක`,
+        desc: `ආහාරපාන හා ව්‍යාපාරික ස්ථානවල සෞඛ්‍යාරක්ෂිතභාවය සහ මහජන සෞඛ්‍ය නීතිරීති පරීක්ෂා කරයි.`
+      }
+    ];
+
+    const ECON_FACTORS = [
+      {
+        title: `පොලී අනුපාතය`,
+        def: `බැංකු තැන්පතු සඳහා ගෙවන සහ ලබාගන්නා ණය සඳහා අයකරන පොලී ප්‍රතිශතය.`,
+        high: `ණය පොලී අනුපාත ඉහළ යන විට ව්‍යාපාරවල ණය පිරිවැය වැඩි වන අතර, තැන්පතු පොලිය ඉහළ යාම නිසා ජනතාව පරිභෝජනයට වඩා බැංකු ඉතුරුම් කෙරෙහි යොමු වේ.`,
+        low: `ණය පොලී අනුපාත පහළ යන විට ව්‍යාපාරවලට අඩු පිරිවැයකින් ණය ලබාගෙන නව ආයෝජන හා ව්‍යාප්ති කටයුතු පුළුල් කිරීම පහසු වේ.`
+      },
+      {
+        title: `උද්ධමනය`,
+        def: `වෙළඳපොළේ භාණ්ඩ හා සේවාවල පොදු මිල මට්ටම අඛණ්ඩව ඉහළ යාම.`,
+        high: `අමුද්‍රව්‍ය හා නිෂ්පාදන පිරිවැය ඉහළ යන අතර පාරිභෝගිකයන්ගේ මිලදී ගැනීමේ ශක්තිය අඩු වීම නිසා ව්‍යාපාර විකුණුම්වලට බලපෑම් එල්ල වේ.`,
+        low: `මිල මට්ටම් ස්ථාවරව පවතින විට ව්‍යාපාරවලට නිෂ්පාදන පිරිවැය පුරෝකථනය කිරීම සහ දිගුකාලීන සැලසුම් සැකසීම පහසු වේ.`
+      },
+      {
+        title: `ආදායම් ව්‍යාප්තිය`,
+        def: `රටේ ජාතික ආදායම ජනගහනය අතර බෙදී ගොස් ඇති ආකාරය.`,
+        high: `ආදායම පුළුල් ජන කොටස් අතර සාධාරණව බෙදී යන විට බොහෝ භාණ්ඩ හා සේවා සඳහා වෙළඳපොළ ඉල්ලුම පුළුල් වේ.`,
+        low: `ආදායම් විෂමතාව වැඩි වන විට පාරිභෝගික කණ්ඩායම්වල මිලදී ගැනීමේ හැකියාව වෙනස් වන බැවින් ඉලක්කගත වෙළඳපොළ අනුව නිෂ්පාදන සැලසුම් කිරීමට සිදුවේ.`
+      },
+      {
+        title: `රැකියා නියුක්තිය`,
+        def: `රැකියා අපේක්ෂිත සියලු දෙනාට සුදුසු රැකියා ලැබී ඇති තත්ත්වය (පූර්ණ රැකියා නියුක්තිය).`,
+        high: `රැකියා නියුක්තිය ඉහළ මට්ටමක පවතින විට ජනතාවගේ ආදායම වැඩි වී ව්‍යාපාර නිෂ්පාදන සඳහා ඉල්ලුම ඉහළ යයි.`,
+        low: `විරැකියාව වැඩි වන විට පාරිභෝගික වියදම් අඩු වන අතර වෙළඳපොළේ ඉල්ලුම පහළ බැසීමට හේතු වේ.`
+      },
+      {
+        title: `ජාත්‍යන්තර සබඳතා`,
+        def: `වෙළඳ ගිවිසුම් හා වෙළඳ කලාප හරහා වෙනත් රටවල් සමඟ පවත්වාගෙන යන සබඳතා.`,
+        high: `ශක්තිමත් වෙළඳ ගිවිසුම් හරහා දේශීය ව්‍යාපාරවලට විදේශ වෙළඳපොළට පිවිසීමට සහ අමුද්‍රව්‍ය පහසුවෙන් ආනයනය කිරීමට ඉඩ සැලසේ.`,
+        low: `රාජ්‍ය තාන්ත්‍රික හෝ වෙළඳ සබඳතා දුර්වල වීම හා සම්බාධක පැනවීම අපනයන හා ආනයන ව්‍යාපාරවලට බාධා ඇති කරයි.`
+      },
+      {
+        title: `විදේශ විනිමය අනුපාතය`,
+        def: `එක් රටක මුදල් ඒකකයක් තවත් රටක මුදල් ඒකකයක් සමඟ හුවමාරු වන අනුපාතිකය.`,
+        high: `දේශීය මුදල් අගය අවප්‍රමාණය වන විට ආනයනික අමුද්‍රව්‍ය මිල ඉහළ යන අතර අපනයනකරුවන්ට වැඩි ආදායමක් ලැබිය හැකිය.`,
+        low: `විනිමය අනුපාතය ස්ථාවර හෝ ශක්තිමත් වන විට විදේශීය යන්ත්‍ර සූත්‍ර හා අමුද්‍රව්‍ය ආනයනය කිරීමේ පිරිවැය පාලනය කරගත හැකිය.`
+      },
+      {
+        title: `ඉතුරුම්`,
+        def: `ආදායමෙන් පරිභෝජනය සඳහා වැය නොකොට තබා ගන්නා කොටස (ඉතුරුම් වැඩිවීම ආයෝජන ඉහළ යාමට හේතුවේ).`,
+        high: `ඉතුරුම් වැඩිවීම බැංකු හා මූල්‍ය පද්ධතියේ ප්‍රාග්ධනය වර්ධනය කරන අතර එය නව ව්‍යාපාරික ආයෝජන ඉහළ යාමට සෘජුවම හේතු වේ.`,
+        low: `ඉතුරුම් අඩු වන විට ආයෝජන සඳහා යෙදවිය හැකි ප්‍රාග්ධනය සීමා වන බැවින් නව ව්‍යාපාර ව්‍යාප්තිය මන්දගාමී වේ.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        text: `ප්‍රමාණවත් ප්‍රාග්ධනයක් තිබීම`,
+        answer: `S`,
+        reason: `ප්‍රාග්ධනය ව්‍යාපාරය තුළම පවතින වාසිදායක තත්ත්වයක් බැවින් එය ශක්තියකි (Strength).`
+      },
+      {
+        text: `පුහුණු සේවකයන්ගේ හිඟය`,
+        answer: `W`,
+        reason: `සේවකයින් අභ්‍යන්තර පරිසරයට අයත් වන අතර හිඟය අවාසිදායක තත්ත්වයක් බැවින් එය දුර්වලතාවකි (Weakness).`
+      },
+      {
+        text: `රජය මඟින් අඩු පොලී ණය සහ බදු සහන ලබා දීම`,
+        answer: `O`,
+        reason: `රජයේ සහන බාහිර පරිසරයෙන් ලැබෙන වාසිදායක තත්ත්වයක් බැවින් එය අවස්ථාවකි (Opportunity).`
+      },
+      {
+        text: `ක්ෂේත්‍රයට නව තරගකරුවන් පැමිණීම`,
+        answer: `T`,
+        reason: `තරගකරුවන් බාහිර පරිසරයට අයත් වන අතර එය අවාසිදායක බලපෑමක් බැවින් තර්ජනයකි (Threat).`
+      },
+      {
+        text: `පිළිගත් සන්නාම නාමයක් තිබීම`,
+        answer: `S`,
+        reason: `සන්නාම නාමය ව්‍යාපාරය සතු අභ්‍යන්තර වාසිදායක තත්ත්වයක් බැවින් ශක්තියකි (Strength).`
+      },
+      {
+        text: `ව්‍යාපාරයේ භූගෝලීය පිහිටීම නුසුදුසු වීම`,
+        answer: `W`,
+        reason: `ව්‍යාපාරයේ පිහිටීම අභ්‍යන්තර අවාසිදායක තත්ත්වයක් වන බැවින් දුර්වලතාවකි (Weakness).`
+      },
+      {
+        text: `නව නගර නිර්මාණය වීම සහ අධිවේගී මාර්ග ඉදිවීම`,
+        answer: `O`,
+        reason: `යටිතල පහසුකම් දියුණුව බාහිර පරිසරයෙන් ලැබෙන වාසිදායක තත්ත්වයක් බැවින් අවස්ථාවකි (Opportunity).`
+      },
+      {
+        text: `ස්වභාවික ආපදා ඇතිවීම`,
+        answer: `T`,
+        reason: `ස්වභාවික ආපදා බාහිර පරිසරයෙන් එල්ල වන අවාසිදායක තත්ත්වයක් බැවින් තර්ජනයකි (Threat).`
+      },
+      {
+        text: `තාක්ෂණ දැනුම යාවත්කාලීන නොවීම`,
+        answer: `W`,
+        reason: `ආයතනය තුළ තාක්ෂණ දැනුම යාවත්කාලීන නොවීම අභ්‍යන්තර අවාසිදායක තත්ත්වයකි (Weakness).`
+      },
+      {
+        text: `පාරිභෝගික ජීවන රටාවන් වෙනස් වීම`,
+        answer: `O`,
+        reason: `පාරිභෝගික රටාවන්හි වෙනස්වීම් බාහිර පරිසරයෙන් නව වෙළඳපොළ අවස්ථා ගෙන එයි (Opportunity).`
+      }
+    ];
+
+    const appState = {
+      selectedEco: `owners`,
+      legalFilter: `all`,
+      techView: `both`,
+      selectedEcon: 0,
+      econDir: `high`,
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+      customSwot: [],
+      exploredSections: [`sec-ecosystem`]
+    };
+
+    function markSectionExplored(secId) {
+      if (appState.exploredSections.indexOf(secId) === -1) {
+        appState.exploredSections.push(secId);
+        updateStudyProgress();
+        persistAppState();
+      }
+    }
+
+    function updateStudyProgress() {
+      const pill = document.getElementById(`study-progress-pill`);
+      if (pill) {
+        pill.textContent = `අධ්‍යයන ප්‍රගතිය: ` + appState.exploredSections.length + ` / 5 කොටස්`;
+      }
+    }
+
+    function selectEcosystemNode(nodeId) {
+      const data = ECOSYSTEM_DATA[nodeId];
+      if (!data) return;
+      appState.selectedEco = nodeId;
+      markSectionExplored(`sec-ecosystem`);
+
+      const isInternal = nodeId === `owners` || nodeId === `managers` || nodeId === `employees`;
+
+      const ringInt = document.getElementById(`svg-ring-int`);
+      const ringExt = document.getElementById(`svg-ring-ext`);
+      if (ringInt && ringExt) {
+        ringInt.classList.toggle(`is-highlighted`, isInternal);
+        ringExt.classList.toggle(`is-highlighted`, !isInternal);
+      }
+
+      const allKeys = Object.keys(ECOSYSTEM_DATA);
+      for (let i = 0; i < allKeys.length; i++) {
+        const key = allKeys[i];
+        const svgNode = document.getElementById(`svg-node-` + key);
+        const btnNode = document.getElementById(`eco-btn-` + key);
+        if (svgNode) svgNode.classList.toggle(`is-selected`, key === nodeId);
+        if (btnNode) btnNode.classList.toggle(`is-active`, key === nodeId);
+      }
+
+      const zoneEl = document.getElementById(`eco-detail-zone`);
+      const ctrlEl = document.getElementById(`eco-detail-control`);
+      const titleEl = document.getElementById(`eco-detail-title`);
+      const sumEl = document.getElementById(`eco-detail-summary`);
+      const ptsEl = document.getElementById(`eco-detail-points`);
+      const swotEl = document.getElementById(`eco-detail-swot`);
+
+      if (zoneEl) {
+        zoneEl.textContent = data.zone;
+        zoneEl.className = isInternal ? `tag` : `tag tag-secondary`;
+      }
+      if (ctrlEl) {
+        ctrlEl.textContent = data.control;
+        ctrlEl.className = isInternal ? `tag tag-positive` : `tag tag-error`;
+      }
+      if (titleEl) titleEl.textContent = data.title;
+      if (sumEl) sumEl.textContent = data.summary;
+      if (ptsEl) {
+        ptsEl.innerHTML = ``;
+        for (let i = 0; i < data.points.length; i++) {
+          const li = document.createElement(`li`);
+          li.textContent = data.points[i];
+          ptsEl.appendChild(li);
+        }
+      }
+      if (swotEl) swotEl.textContent = data.swot;
+
+      persistAppState();
+    }
+
+    function filterLegalItems(filterType) {
+      appState.legalFilter = filterType;
+      markSectionExplored(`sec-legal`);
+
+      const btnAll = document.getElementById(`legal-filter-all`);
+      const btnActs = document.getElementById(`legal-filter-acts`);
+      const btnBodies = document.getElementById(`legal-filter-bodies`);
+      if (btnAll) btnAll.classList.toggle(`is-active`, filterType === `all`);
+      if (btnActs) btnActs.classList.toggle(`is-active`, filterType === `act`);
+      if (btnBodies) btnBodies.classList.toggle(`is-active`, filterType === `body`);
+
+      const grid = document.getElementById(`legal-card-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      for (let i = 0; i < LEGAL_ITEMS.length; i++) {
+        const item = LEGAL_ITEMS[i];
+        if (filterType !== `all` && item.type !== filterType) continue;
+
+        const card = document.createElement(`article`);
+        card.className = `legal-card`;
+
+        const badge = document.createElement(`span`);
+        badge.className = item.type === `act` ? `tag` : `tag tag-secondary`;
+        badge.textContent = item.badge;
+
+        const h4 = document.createElement(`h4`);
+        h4.className = `legal-card-title`;
+        h4.textContent = item.title;
+
+        const p = document.createElement(`p`);
+        p.className = `legal-card-desc`;
+        p.textContent = item.desc;
+
+        card.appendChild(badge);
+        card.appendChild(h4);
+        card.appendChild(p);
+        grid.appendChild(card);
+      }
+
+      persistAppState();
+    }
+
+    function setTechView(mode) {
+      appState.techView = mode;
+      markSectionExplored(`sec-tech`);
+
+      const btnBoth = document.getElementById(`tech-mode-both`);
+      const btnPast = document.getElementById(`tech-mode-past`);
+      const btnPresent = document.getElementById(`tech-mode-present`);
+      if (btnBoth) btnBoth.classList.toggle(`is-active`, mode === `both`);
+      if (btnPast) btnPast.classList.toggle(`is-active`, mode === `past`);
+      if (btnPresent) btnPresent.classList.toggle(`is-active`, mode === `present`);
+
+      const thPast = document.getElementById(`th-past`);
+      const thPresent = document.getElementById(`th-present`);
+      if (thPast) thPast.classList.toggle(`col-hidden`, mode === `present`);
+      if (thPresent) thPresent.classList.toggle(`col-hidden`, mode === `past`);
+
+      const pastCells = document.querySelectorAll(`.td-past`);
+      const presentCells = document.querySelectorAll(`.td-present`);
+      for (let i = 0; i < pastCells.length; i++) {
+        pastCells[i].classList.toggle(`col-hidden`, mode === `present`);
+      }
+      for (let i = 0; i < presentCells.length; i++) {
+        presentCells[i].classList.toggle(`col-hidden`, mode === `past`);
+      }
+
+      persistAppState();
+    }
+
+    function selectEconFactor(index) {
+      if (index < 0 || index >= ECON_FACTORS.length) return;
+      appState.selectedEcon = index;
+      markSectionExplored(`sec-econ`);
+
+      for (let i = 0; i < ECON_FACTORS.length; i++) {
+        const btn = document.getElementById(`econ-btn-` + i);
+        if (btn) btn.classList.toggle(`is-active`, i === index);
+      }
+
+      renderEconDetail();
+      persistAppState();
+    }
+
+    function setEconDirection(dir) {
+      appState.econDir = dir;
+      markSectionExplored(`sec-econ`);
+      renderEconDetail();
+      persistAppState();
+    }
+
+    function renderEconDetail() {
+      const factor = ECON_FACTORS[appState.selectedEcon];
+      if (!factor) return;
+
+      const numEl = document.getElementById(`econ-detail-num`);
+      const titleEl = document.getElementById(`econ-detail-title`);
+      const defEl = document.getElementById(`econ-detail-def`);
+      const impactEl = document.getElementById(`econ-impact-text`);
+      const btnHigh = document.getElementById(`econ-dir-high`);
+      const btnLow = document.getElementById(`econ-dir-low`);
+
+      if (numEl) numEl.textContent = `0` + (appState.selectedEcon + 1) + ` / 07`;
+      if (titleEl) titleEl.textContent = factor.title;
+      if (defEl) defEl.textContent = factor.def;
+      if (impactEl) {
+        impactEl.textContent = appState.econDir === `high` ? factor.high : factor.low;
+      }
+      if (btnHigh) btnHigh.classList.toggle(`is-active`, appState.econDir === `high`);
+      if (btnLow) btnLow.classList.toggle(`is-active`, appState.econDir === `low`);
+    }
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[appState.quizIndex];
+      const qText = document.getElementById(`quiz-question-text`);
+      const scorePill = document.getElementById(`quiz-score-pill`);
+      const feedback = document.getElementById(`quiz-feedback`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      const letters = [`S`, `W`, `O`, `T`];
+      for (let i = 0; i < letters.length; i++) {
+        const optBtn = document.getElementById(`quiz-opt-` + letters[i]);
+        if (optBtn) {
+          optBtn.disabled = false;
+          optBtn.classList.remove(`is-active`);
+        }
+      }
+
+      if (scorePill) {
+        scorePill.textContent = `ප්‍රශ්නය ` + (appState.quizIndex + 1) + ` / ` + QUIZ_QUESTIONS.length + ` · ලකුණු: ` + appState.quizScore;
+      }
+
+      if (q && qText) {
+        qText.textContent = q.text;
+      }
+
+      if (feedback) {
+        feedback.className = `quiz-feedback`;
+        feedback.textContent = ``;
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = appState.quizIndex >= QUIZ_QUESTIONS.length - 1 ? `ප්‍රතිඵල බලන්න` : `ඊළඟ ප්‍රශ්නය`;
+      }
+
+      appState.quizAnswered = false;
+    }
+
+    function submitQuizAnswer(choice) {
+      if (appState.quizAnswered) return;
+      const q = QUIZ_QUESTIONS[appState.quizIndex];
+      if (!q) return;
+
+      markSectionExplored(`sec-swot`);
+      appState.quizAnswered = true;
+      const isCorrect = choice === q.answer;
+      if (isCorrect) {
+        appState.quizScore += 1;
+      }
+
+      const letters = [`S`, `W`, `O`, `T`];
+      for (let i = 0; i < letters.length; i++) {
+        const optBtn = document.getElementById(`quiz-opt-` + letters[i]);
+        if (optBtn) {
+          optBtn.disabled = true;
+          if (letters[i] === choice) {
+            optBtn.classList.add(`is-active`);
+          }
+        }
+      }
+
+      const scorePill = document.getElementById(`quiz-score-pill`);
+      if (scorePill) {
+        scorePill.textContent = `ප්‍රශ්නය ` + (appState.quizIndex + 1) + ` / ` + QUIZ_QUESTIONS.length + ` · ලකුණු: ` + appState.quizScore;
+      }
+
+      const feedback = document.getElementById(`quiz-feedback`);
+      if (feedback) {
+        feedback.className = `quiz-feedback is-visible ` + (isCorrect ? `is-correct` : `is-wrong`);
+        feedback.textContent = (isCorrect ? `නිවැරදියි! ` : `නිවැරදි පිළිතුර ` + q.answer + ` වේ. `) + q.reason;
+      }
+
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      if (nextBtn) {
+        nextBtn.disabled = false;
+      }
+
+      persistAppState();
+    }
+
+    function nextQuizQuestion() {
+      if (!appState.quizAnswered) return;
+
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex += 1;
+        renderQuizQuestion();
+      } else {
+        const qText = document.getElementById(`quiz-question-text`);
+        const feedback = document.getElementById(`quiz-feedback`);
+        const nextBtn = document.getElementById(`quiz-next-btn`);
+        if (qText) {
+          qText.textContent = `අභ්‍යාසය අවසන්! ඔබේ මුළු ලකුණු: ` + appState.quizScore + ` / ` + QUIZ_QUESTIONS.length;
+        }
+        if (feedback) {
+          feedback.className = `quiz-feedback is-visible is-correct`;
+          feedback.textContent = `SWOT වර්ගීකරණ අභ්‍යාසය සම්පූර්ණයි. නැවත පුහුණු වීමට පහත බොත්තම භාවිත කරන්න.`;
+        }
+        if (nextBtn) {
+          nextBtn.disabled = true;
+        }
+      }
+      persistAppState();
+    }
+
+    function resetQuizProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `තහවුරු කිරීමට නැවත ක්ලික් කරන්න`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `අභ්‍යාසය මුල සිට අරඹන්න`;
+      }
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      renderQuizQuestion();
+      persistAppState();
+    }
+
+    function addCustomSwotNote(event) {
+      if (event) event.preventDefault();
+      markSectionExplored(`sec-swot`);
+
+      const catEl = document.getElementById(`swot-cat-select`);
+      const inputEl = document.getElementById(`swot-note-input`);
+      const msgEl = document.getElementById(`swot-form-msg`);
+
+      if (!catEl || !inputEl) return;
+      const text = inputEl.value.trim();
+      if (text.length < 3) {
+        if (msgEl) msgEl.textContent = `කරුණාකර අවම වශයෙන් අකුරු 3ක්වත් ඇතුළත් කරන්න.`;
+        return;
+      }
+
+      if (msgEl) msgEl.textContent = ``;
+      appState.customSwot.push({
+        id: Date.now(),
+        cat: catEl.value,
+        text: text
+      });
+      inputEl.value = ``;
+      renderCustomSwotList();
+      persistAppState();
+    }
+
+    function removeCustomSwotNote(noteId) {
+      const nextList = [];
+      for (let i = 0; i < appState.customSwot.length; i++) {
+        if (appState.customSwot[i].id !== noteId) {
+          nextList.push(appState.customSwot[i]);
+        }
+      }
+      appState.customSwot = nextList;
+      renderCustomSwotList();
+      persistAppState();
+    }
+
+    function renderCustomSwotList() {
+      const container = document.getElementById(`custom-swot-container`);
+      if (!container) return;
+
+      if (!appState.customSwot || appState.customSwot.length === 0) {
+        container.innerHTML = `<div class="empty-state">තවමත් පුද්ගලික SWOT සටහන් එක් කර නැත. ඉහත පෝරමය භාවිතයෙන් ඔබේ පළමු උදාහරණය එක් කරන්න.</div>`;
+        return;
+      }
+
+      const listWrap = document.createElement(`div`);
+      listWrap.className = `custom-swot-list`;
+
+      const catNames = {
+        S: `S · ශක්තිය`,
+        W: `W · දුර්වලතාව`,
+        O: `O · අවස්ථාව`,
+        T: `T · තර්ජනය`
+      };
+
+      const catTags = {
+        S: `tag tag-positive`,
+        W: `tag`,
+        O: `tag tag-secondary`,
+        T: `tag tag-error`
+      };
+
+      for (let i = 0; i < appState.customSwot.length; i++) {
+        const item = appState.customSwot[i];
+        const card = document.createElement(`div`);
+        card.className = `custom-note-item`;
+
+        const body = document.createElement(`div`);
+        const badge = document.createElement(`span`);
+        badge.className = catTags[item.cat] || `tag`;
+        badge.textContent = catNames[item.cat] || item.cat;
+
+        const txt = document.createElement(`p`);
+        txt.style.margin = `var(--space-xs) 0 0 0`;
+        txt.textContent = item.text;
+
+        body.appendChild(badge);
+        body.appendChild(txt);
+
+        const delBtn = document.createElement(`button`);
+        delBtn.type = `button`;
+        delBtn.className = `icon-btn`;
+        delBtn.setAttribute(`aria-label`, `සටහන ඉවත් කරන්න`);
+        delBtn.textContent = `ඉවත් කරන්න`;
+        delBtn.onclick = (function(idToRemove) {
+          return function() { removeCustomSwotNote(idToRemove); };
+        })(item.id);
+
+        card.appendChild(body);
+        card.appendChild(delBtn);
+        listWrap.appendChild(card);
+      }
+
+      container.innerHTML = ``;
+      container.appendChild(listWrap);
+    }
+
+    function exportSwotNotes() {
+      const msgEl = document.getElementById(`swot-form-msg`);
+      if (!appState.customSwot || appState.customSwot.length === 0) {
+        if (msgEl) msgEl.textContent = `බාගත කිරීමට පෙර අවම වශයෙන් එක් SWOT සටහනක්වත් එක් කරන්න.`;
+        return;
+      }
+      if (msgEl) msgEl.textContent = ``;
+
+      const lines = [`10 ශ්‍රේණිය වාණිජ්‍යය — මගේ SWOT සටහන`, `========================================`];
+      for (let i = 0; i < appState.customSwot.length; i++) {
+        const item = appState.customSwot[i];
+        lines.push(`[` + item.cat + `] ` + item.text);
+      }
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `swot_notes_si.txt`
+        });
+      }
+    }
+
+    function setupScrollObserver() {
+      if (!(`IntersectionObserver` in window)) return;
+      const sectionIds = [`sec-ecosystem`, `sec-legal`, `sec-tech`, `sec-econ`, `sec-swot`];
+      const observer = new IntersectionObserver(function(entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            markSectionExplored(entries[i].target.id);
+          }
+        }
+      }, { threshold: 0.2 });
+
+      for (let i = 0; i < sectionIds.length; i++) {
+        const el = document.getElementById(sectionIds[i]);
+        if (el) observer.observe(el);
+      }
+    }
+
+    function setupSvgKeyboardSupport() {
+      const svgNodes = document.querySelectorAll(`.svg-node`);
+      for (let i = 0; i < svgNodes.length; i++) {
+        svgNodes[i].addEventListener(`keydown`, function(e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            const idPart = this.id.replace(`svg-node-`, ``);
+            selectEcosystemNode(idPart);
+          }
+        });
+      }
+    }
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedEco: appState.selectedEco,
+            legalFilter: appState.legalFilter,
+            techView: appState.techView,
+            selectedEcon: appState.selectedEcon,
+            econDir: appState.econDir,
+            quizIndex: appState.quizIndex,
+            quizScore: appState.quizScore,
+            customSwot: appState.customSwot,
+            exploredSections: appState.exploredSections
+          });
+        } catch (err) {
+          // Ignore persistence error in standalone mode
+        }
+      }
+    }
+
+    function applySavedState(saved) {
+      if (typeof saved.selectedEco === `string` && ECOSYSTEM_DATA[saved.selectedEco]) {
+        appState.selectedEco = saved.selectedEco;
+      }
+      if (typeof saved.legalFilter === `string`) {
+        appState.legalFilter = saved.legalFilter;
+      }
+      if (typeof saved.techView === `string`) {
+        appState.techView = saved.techView;
+      }
+      if (typeof saved.selectedEcon === `number`) {
+        appState.selectedEcon = saved.selectedEcon;
+      }
+      if (typeof saved.econDir === `string`) {
+        appState.econDir = saved.econDir;
+      }
+      if (typeof saved.quizIndex === `number` && saved.quizIndex >= 0 && saved.quizIndex < QUIZ_QUESTIONS.length) {
+        appState.quizIndex = saved.quizIndex;
+      }
+      if (typeof saved.quizScore === `number`) {
+        appState.quizScore = saved.quizScore;
+      }
+      if (Array.isArray(saved.customSwot)) {
+        appState.customSwot = saved.customSwot;
+      }
+      if (Array.isArray(saved.exploredSections)) {
+        appState.exploredSections = saved.exploredSections;
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            applySavedState(saved);
+          }
+        } catch (err) {
+          // Continue with default state
+        }
+      }
+
+      selectEcosystemNode(appState.selectedEco);
+      filterLegalItems(appState.legalFilter);
+      setTechView(appState.techView);
+      selectEconFactor(appState.selectedEcon);
+      renderQuizQuestion();
+      renderCustomSwotList();
+      updateStudyProgress();
+      setupSvgKeyboardSupport();
+      setupScrollObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>
