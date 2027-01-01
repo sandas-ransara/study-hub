@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>04 — ගිණුම්කරණය හැඳින්වීම | 10 ශ්‍රේණිය වාණිජ්‍යය</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter style tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-wash: #e5efe9;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --error-wash: #f8e8e8;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* 2. Non-Latin Sinhala adaptation preserving Charter voice */
+      --font-headline: 'Noto Serif Sinhala', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans Sinhala', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Sinhala', 'Inter', sans-serif;
+      --font-num: 'Libre Caslon Text', 'Noto Serif Sinhala', serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --brass-thin: 1px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared design foundation tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg) var(--space-3xl);
+    }
+
+    .page-shell * { min-width: 0; }
+
+    /* 1. Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      margin-bottom: var(--space-sm);
+      letter-spacing: 0;
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      line-height: 1.22;
+      margin: 0 0 var(--space-md);
+      color: var(--on-primary);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--brass-thin);
+    }
+
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: color-mix(in srgb, var(--on-primary) 84%, var(--primary));
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Quick chapter index strip (non-sticky, flush left) */
+    .chapter-nav {
+      border-bottom: var(--hairline);
+      background: var(--surface-container-low);
+    }
+
+    .chapter-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-lg);
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      border-bottom-color: var(--outline);
+    }
+
+    /* Anchor Figures Strip */
+    .anchor-figures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-xl) 0 var(--space-2xl);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-num);
+      font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.35rem);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .figure-delta {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    .figure-delta.positive { color: var(--secondary); }
+    .figure-delta.negative { color: var(--error); }
+
+    /* Narrative Sections */
+    .narrative-section {
+      margin-top: var(--space-2xl);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      line-height: 1.28;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 68ch;
+      font-size: 0.96875rem;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    /* Asymmetric Editorial Grid */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Charter Panel / Leaf Box */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .cream-note {
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin: var(--space-md) 0;
+    }
+
+    /* Tags / Stamps */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+
+    .stamp-tag.green {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-wash);
+    }
+
+    .stamp-tag.red {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-wash);
+    }
+
+    .stamp-tag.navy {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    /* Charter Buttons */
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-secondary:hover, .btn-secondary.active {
+      background: var(--primary-container);
+    }
+
+    .btn-secondary.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Stakeholder Selector */
+    .stakeholder-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .stakeholder-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .stakeholder-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .stakeholder-btn.active {
+      background: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .purpose-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .purpose-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--outline);
+      border-bottom: var(--hairline);
+    }
+
+    /* Transaction Litmus Checker */
+    .tx-controls {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tx-scenario-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .tx-scenario-item:hover {
+      background: var(--surface-container);
+    }
+
+    .tx-scenario-item.active {
+      background: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .tx-criteria-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .criterion-box {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    .feedback-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      border-left: 3px solid var(--outline);
+      background: var(--surface-container);
+    }
+
+    .feedback-banner.correct {
+      background: var(--secondary-wash);
+      border-left-color: var(--secondary);
+      color: var(--on-surface);
+    }
+
+    .feedback-banner.incorrect {
+      background: var(--error-wash);
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* 5 Accounting Elements Explorer */
+    .elements-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .element-tab {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .element-tab:hover {
+      background: var(--surface-container);
+    }
+
+    .element-tab.active {
+      background: var(--primary-container);
+      border-top: 3px solid var(--primary);
+    }
+
+    .element-tab-title {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .element-tab-en {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Tables (Charter style: no vertical lines, container-high header, tabular nums) */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--brass-rule);
+      border-bottom: var(--brass-rule);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    td {
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+
+    .total-row td {
+      border-top: var(--brass-rule);
+      font-weight: 700;
+      background: var(--surface-container);
+    }
+
+    /* SVG Equation & Equity Flow Schematic */
+    .schematic-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Simulator / Calculator Inputs */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .input-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 130px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    input[type="number"], select {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.65rem;
+      min-height: 44px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    select {
+      padding-right: 2rem;
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    .chart-box {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+
+    /* Self-Assessment Practice Deck */
+    .quiz-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      background: var(--surface-container-low);
+    }
+
+    .quiz-row:last-child { border-bottom: none; }
+
+    .quiz-status {
+      min-width: 110px;
+      text-align: right;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .quiz-status.ok { color: var(--secondary); }
+    .quiz-status.bad { color: var(--error); }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--brass-rule);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .editorial-split, .sim-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-row {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+      .quiz-status { text-align: left; }
+    }
+
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .title-band-inner, .chapter-nav-inner, .page-shell {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+      .stakeholder-tabs, .tx-criteria-grid {
+        grid-template-columns: 1fr;
+      }
+      .input-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Charter Navy Title Band -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="kicker">10 ශ්‍රේණිය • වාණිජ්‍යය හා ගිණුම්කරණය • 04 වන පරිච්ඡේදය</div>
+      <h1>ගිණුම්කරණය හැඳින්වීම</h1>
+      <p class="lede">ව්‍යාපාරික තීරණ ගැනීම සඳහා මූල්‍යමය තොරතුරු සපයන ක්‍රියාවලිය, ව්‍යාපාරික ගනුදෙනුවල ස්වභාවය සහ වත්කම්, වගකීම්, හිමිකම්, ආදායම් හා වියදම් යන මූලික අංග පහ අන්තර්ක්‍රියාකාරීව හඳුනා ගනිමු.</p>
+    </div>
+  </header>
+
+  <!-- Chapter Navigation -->
+  <nav class="chapter-nav" aria-label="පරිච්ඡේදයේ කොටස්">
+    <div class="chapter-nav-inner">
+      <a class="nav-link active" href="#sec-intro">01. අරමුණු හා ඇල්මැති පාර්ශව</a>
+      <a class="nav-link" href="#sec-transactions">02. ව්‍යාපාරික ගනුදෙනු</a>
+      <a class="nav-link" href="#sec-elements">03. මූලික අංග පහ</a>
+      <a class="nav-link" href="#sec-simulator">04. ලාභය හා හිමිකම</a>
+      <a class="nav-link" href="#sec-practice">05. වර්ගීකරණ අභ්‍යාසය</a>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+
+    <!-- Anchor Metrics Strip -->
+    <section class="anchor-figures" aria-label="පරිච්ඡේදයේ මූලික සංඛ්‍යාත්මක සාරාංශය">
+      <div class="figure-card">
+        <div class="figure-label">ද්විත්ව සටහන් පද්ධතියේ ආරම්භය</div>
+        <div class="figure-value">1494</div>
+        <div class="figure-delta">ලූකා පැසියෝලි — ගිණුම්කරණයේ පියා</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">ජංගම වර්ගීකරණ කාල සීමාව</div>
+        <div class="figure-value">මාස 12</div>
+        <div class="figure-delta">කෙටිකාලීන හා දිගුකාලීන බෙදුම් සීමාව</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">ගිණුම්කරණයේ මූලික අංග</div>
+        <div class="figure-value">05</div>
+        <div class="figure-delta positive">වත්කම් • වගකීම් • හිමිකම් • ආදායම් • වියදම්</div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Origins, Definition, Purposes & Stakeholders -->
+    <section id="sec-intro" class="narrative-section reveal">
+      <div class="section-head">
+        <span class="section-index">01 වන කොටස — ගිණුම්කරණයේ අර්ථය සහ පරමාර්ථය</span>
+        <h2>ගිණුම්කරණය යනු ඇල්මැති පාර්ශවයන්ට නිවැරදි තීරණ ගැනීමට මූල්‍ය තොරතුරු සපයන ක්‍රියාවලියයි</h2>
+        <p class="section-sub">1494 වර්ෂයේදී ලූකා පැසියෝලි (Luca Pacioli) මහතා විසින් ද්විත්ව සටහන් පද්ධතිය (Double Entry System) හඳුන්වා දීමෙන් නූතන ගිණුම්කරණයේ විශාල විප්ලවයක් සිදු විය.</p>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>ව්‍යාපාරයක් දෛනිකව සිදු කරන ගනුදෙනු පදනම් කරගනිමින් <strong>මූල්‍ය ප්‍රකාශන (Financial Statements)</strong> සකස් කෙරේ. මෙම වාර්තා හරහා ව්‍යාපාරය සමඟ සම්බන්ධ විවිධ ඇල්මැති පාර්ශවවලට වැදගත් ආර්ථික තීරණ ගැනීමට අවශ්‍ය මූල්‍යමය තොරතුරු සැපයීම ගිණුම්කරණයේ <strong>ප්‍රධාන අරමුණ</strong> වේ.</p>
+
+          <h3>අනෙකුත් අරමුණු හතර</h3>
+          <ul class="purpose-list">
+            <li><strong>ලාභදායීත්වය මැනීම:</strong> ව්‍යාපාරය ප්‍රමාණවත් ලාභයක් උපයා තිබේ ද යන්න දැන ගැනීම.</li>
+            <li><strong>මූල්‍ය ස්ථාවරත්වය පරීක්ෂා කිරීම:</strong> ව්‍යාපාරයේ මූල්‍ය තත්ත්වය සතුටුදායක ද යන්න දැන ගැනීම.</li>
+            <li><strong>නීතිමය අවශ්‍යතා ඉටුකිරීම:</strong> සමහර ව්‍යාපාර සඳහා ගිණුම් වාර්තා ඉදිරිපත් කිරීම නීතියෙන් අනිවාර්ය කර තිබීම.</li>
+            <li><strong>අතපසුවීම් වැළැක්වීම:</strong> ගනුදෙනු අමතක වීම හා අතපසු වීම තුළින් සිදුවිය හැකි අවාසි අවම කර මූල්‍ය කටයුතු ක්‍රමවත් කිරීම.</li>
+          </ul>
+        </div>
+
+        <aside class="leaf-panel" aria-label="ඇල්මැති පාර්ශව තීරණ ගවේෂකය">
+          <div class="figure-label">මූල්‍ය ප්‍රකාශන භාවිත කරන්නන්</div>
+          <h3>ඇල්මැති පාර්ශව තීරණ ගන්නේ කෙසේද?</h3>
+          <p class="section-sub" style="margin-bottom: var(--space-md);">පාර්ශවයක් තෝරා ඔවුන් මූල්‍ය ප්‍රකාශනවලින් සොයන තොරතුරු බලන්න.</p>
+
+          <div class="stakeholder-tabs" role="tablist" aria-label="ඇල්මැති පාර්ශව">
+            <button type="button" class="stakeholder-btn active" role="tab" aria-selected="true" onclick="selectStakeholder('owners', this)">
+              <span>හිමිකරුවන්</span>
+              <i data-lucide="user-check" aria-hidden="true" style="width:16px;height:16px;"></i>
+            </button>
+            <button type="button" class="stakeholder-btn" role="tab" aria-selected="false" onclick="selectStakeholder('creditors', this)">
+              <span>ණයහිමියන්</span>
+              <i data-lucide="landmark" aria-hidden="true" style="width:16px;height:16px;"></i>
+            </button>
+            <button type="button" class="stakeholder-btn" role="tab" aria-selected="false" onclick="selectStakeholder('customers', this)">
+              <span>ගනුදෙනුකරුවන්</span>
+              <i data-lucide="shopping-bag" aria-hidden="true" style="width:16px;height:16px;"></i>
+            </button>
+            <button type="button" class="stakeholder-btn" role="tab" aria-selected="false" onclick="selectStakeholder('government', this)">
+              <span>රජය</span>
+              <i data-lucide="building-2" aria-hidden="true" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+
+          <div id="stakeholder-detail" class="cream-note" aria-live="polite">
+            <div class="stamp-tag navy" style="margin-bottom: var(--space-sm);">හිමිකරුවන් (Owners)</div>
+            <p style="margin-bottom: var(--space-xs);"><strong>ප්‍රධාන ප්‍රශ්නය:</strong> ව්‍යාපාරය ප්‍රමාණවත් ලාභයක් උපයා තිබේ ද? ආයෝජනය කළ ප්‍රාග්ධනය සුරක්ෂිත ද?</p>
+            <p style="margin-bottom: 0; color: var(--on-surface-variant);">මූල්‍ය ප්‍රකාශන මගින් ව්‍යාපාරයේ ලාභය, වත්කම් වර්ධනය සහ ව්‍යාපාරය තවදුරටත් පුළුල් කළ යුතු ද යන්න තීරණය කිරීමට උපකාරී වේ.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Business Transactions -->
+    <section id="sec-transactions" class="narrative-section reveal">
+      <div class="section-head">
+        <span class="section-index">02 වන කොටස — ව්‍යාපාරික ගනුදෙනු (Business Transactions)</span>
+        <h2>ගිණුම්කරණයේ පදනම වන්නේ මුදලින් මැනිය හැකි සම්පත් හුවමාරුවීම් ය</h2>
+        <p class="section-sub">ව්‍යාපාරයක් සහ බාහිර පාර්ශවයන් අතර සිදුවන සම්පත් හුවමාරුවීම් හෝ මුදලින් මැනිය හැකි සිදුවීම් ව්‍යාපාරික ගනුදෙනු ලෙස හැඳින්වේ.</p>
+      </div>
+
+      <div class="card-grid" style="margin-bottom: var(--space-xl);">
+        <div class="figure-card">
+          <div class="figure-label">ප්‍රධාන ලක්ෂණ දෙක</div>
+          <h3>ගනුදෙනුවක් හඳුනාගන්නා ආකාරය</h3>
+          <p style="margin-bottom: var(--space-xs);">1. <strong>මුදලින් මැනිය හැකි වීම</strong> (රුපියල් හා ශත වලින් අගය කළ හැකි වීම).</p>
+          <p style="margin-bottom: 0;">2. <strong>සම්පත් හුවමාරුව සිදුවීම</strong> (ව්‍යාපාරය සහ බාහිර පාර්ශව අතර වටිනාකම් හුවමාරු වීම).</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-label">මුදල් පියවීම අනුව වර්ගීකරණය</div>
+          <h3>අත්පිට සහ ණයට ගනුදෙනු</h3>
+          <p style="margin-bottom: var(--space-xs);"><strong>අත්පිට ගනුදෙනු:</strong> ගනුදෙනුව සිදුවන අවස්ථාවේදීම ඒ සඳහා වන මුදල ගෙවීම හෝ ලැබීම.</p>
+          <p style="margin-bottom: 0;"><strong>ණයට සිදුවන ගනුදෙනු:</strong> එම අවස්ථාවේ මුදල් හුවමාරු නොවී, අනාගතයේ යම් දිනයකදී මුදල් ගෙවීමට හෝ ලබා ගැනීමට එකඟතාවයකට පැමිණීම.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Transaction Litmus Tester -->
+      <div class="leaf-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div>
+            <div class="figure-label">අන්තර්ක්‍රියාකාරී ගනුදෙනු පරීක්ෂකය</div>
+            <h3 style="margin-bottom: 0;">පහත සිදුවීම ව්‍යාපාරික ගනුදෙනුවක් දැයි පරීක්ෂා කරන්න</h3>
+          </div>
+          <div class="stamp-tag navy" id="tx-score-badge">පරීක්ෂා කළ ප්‍රමාණය: 0 / 5</div>
+        </div>
+
+        <div class="editorial-split">
+          <div>
+            <div class="tx-controls" id="tx-scenario-list" role="list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="cream-note" style="margin: 0;" id="tx-workbench">
+            <div class="figure-label">තෝරාගත් සිදුවීම</div>
+            <h3 id="tx-current-title" style="margin-bottom: var(--space-sm);">—</h3>
+
+            <div class="tx-criteria-grid">
+              <div class="criterion-box">
+                <div class="figure-label">1. මුදලින් මැනිය හැකි ද?</div>
+                <div id="tx-crit-money" style="font-weight: 600;">—</div>
+              </div>
+              <div class="criterion-box">
+                <div class="figure-label">2. සම්පත් හුවමාරුවක් ද?</div>
+                <div id="tx-crit-exchange" style="font-weight: 600;">—</div>
+              </div>
+            </div>
+
+            <div class="figure-label" style="margin-top: var(--space-md);">ඔබේ වර්ගීකරණය තෝරන්න:</div>
+            <div class="btn-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn-secondary" onclick="answerTx('cash')">අත්පිට ගනුදෙනුවක්</button>
+              <button type="button" class="btn-secondary" onclick="answerTx('credit')">ණයට ගනුදෙනුවක්</button>
+              <button type="button" class="btn-secondary" onclick="answerTx('non')">ගනුදෙනුවක් නොවේ</button>
+            </div>
+
+            <div id="tx-feedback" class="feedback-banner" aria-live="polite" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: The 5 Core Accounting Elements -->
+    <section id="sec-elements" class="narrative-section reveal">
+      <div class="section-head">
+        <span class="section-index">03 වන කොටස — ගිණුම්කරණයේ මූලික අංග පහ</span>
+        <h2>සියලුම ව්‍යාපාරික ගනුදෙනු මූලික අංග පහක් යටතේ වර්ග කෙරේ</h2>
+        <p class="section-sub">වත්කම්, වගකීම්, හිමිකම්, ආදායම් සහ වියදම් යන අංග පහේ ලක්ෂණ, උප වර්ග සහ ප්‍රායෝගික නිදසුන් පහතින් තෝරා ගවේෂණය කරන්න.</p>
+      </div>
+
+      <div class="elements-selector" role="tablist" aria-label="ගිණුම්කරණ මූලික අංග පහ">
+        <button type="button" class="element-tab active" role="tab" aria-selected="true" onclick="selectElement('assets', this)">
+          <span class="element-tab-title">1. වත්කම්</span>
+          <span class="element-tab-en">Assets</span>
+        </button>
+        <button type="button" class="element-tab" role="tab" aria-selected="false" onclick="selectElement('liabilities', this)">
+          <span class="element-tab-title">2. වගකීම්</span>
+          <span class="element-tab-en">Liabilities</span>
+        </button>
+        <button type="button" class="element-tab" role="tab" aria-selected="false" onclick="selectElement('equity', this)">
+          <span class="element-tab-title">3. හිමිකම්</span>
+          <span class="element-tab-en">Equity</span>
+        </button>
+        <button type="button" class="element-tab" role="tab" aria-selected="false" onclick="selectElement('income', this)">
+          <span class="element-tab-title">4. ආදායම්</span>
+          <span class="element-tab-en">Income</span>
+        </button>
+        <button type="button" class="element-tab" role="tab" aria-selected="false" onclick="selectElement('expenses', this)">
+          <span class="element-tab-title">5. වියදම්</span>
+          <span class="element-tab-en">Expenses</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Element Detail Panel -->
+      <div id="element-detail-panel" class="leaf-panel" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Custom SVG Schematic: How Income, Expenses, Capital & Drawings affect Equity -->
+      <div class="schematic-card">
+        <div class="figure-label">සංකල්පීය සටහන — හිමිකමෙහි වෙනස්වීම්</div>
+        <h3>ආදායම් සහ වියදම් හිමිකමට බලපාන ආකාරය (ප්‍රාග්ධනය හා ගැනිලි වෙන් කර හඳුනාගැනීම)</h3>
+        <p class="section-sub" style="margin-bottom: var(--space-md);">පාඨමාලාවේ විශේෂයෙන් අවධාරණය කෙරෙන පරිදි, <strong>ප්‍රාග්ධනය යෙදීම</strong> හිමිකම වැඩි කළත් එය ආදායමක් නොවේ; <strong>ගැනිලි</strong> හිමිකම අඩු කළත් එය වියදමක් නොවේ.</p>
+
+        <svg class="schematic-svg" viewBox="0 0 880 270" role="img" aria-label="ආදායම්, වියදම්, ප්‍රාග්ධනය සහ ගැනිලි හිමිකමට බලපාන ආකාරය දැක්වෙන රූප සටහන">
+          <!-- Background Grid -->
+          <rect x="0" y="0" width="880" height="270" fill="var(--surface-container-low)" />
+
+          <!-- Left Box: Increases to Equity -->
+          <rect x="20" y="25" width="250" height="95" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1.5" rx="2" />
+          <text x="36" y="52" font-family="Noto Sans Sinhala, sans-serif" font-size="14" font-weight="700" fill="var(--secondary)">ආදායම් (Income) (+)</text>
+          <text x="36" y="76" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" fill="var(--on-surface)">විකුණුම්, පොලී ලැබීම, කුලී ලැබීම,</text>
+          <text x="36" y="96" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" fill="var(--on-surface)">කොටස් ලැබීම (ලාභාංශ)</text>
+
+          <rect x="20" y="150" width="250" height="95" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="5 3" rx="2" />
+          <text x="36" y="177" font-family="Noto Sans Sinhala, sans-serif" font-size="14" font-weight="700" fill="var(--tertiary)">ප්‍රාග්ධනය යෙදීම (+)</text>
+          <text x="36" y="201" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" fill="var(--on-surface)">හිමිකම වැඩි වුවද, මෙය</text>
+          <text x="36" y="221" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" font-weight="700" fill="var(--tertiary)">ආදායමක් ලෙස නොසැලකේ</text>
+
+          <!-- Arrows to Center -->
+          <line x1="270" y1="72" x2="335" y2="122" stroke="var(--secondary)" stroke-width="2" />
+          <polygon points="338,125 327,124 333,115" fill="var(--secondary)" />
+
+          <line x1="270" y1="197" x2="335" y2="148" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="4 3" />
+          <polygon points="338,145 333,155 327,146" fill="var(--tertiary)" />
+
+          <!-- Center Box: Equity -->
+          <rect x="342" y="75" width="196" height="120" fill="var(--primary)" stroke="var(--outline)" stroke-width="2.5" rx="2" />
+          <text x="440" y="114" text-anchor="middle" font-family="Noto Serif Sinhala, serif" font-size="20" font-weight="700" fill="var(--on-primary)">හිමිකම්</text>
+          <text x="440" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--outline-variant)">EQUITY</text>
+          <line x1="366" y1="152" x2="514" y2="152" stroke="var(--outline)" stroke-width="1" />
+          <text x="440" y="175" text-anchor="middle" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" fill="var(--on-primary)">හිමිකරුවන් සතු වත්කම් අයිතිය</text>
+
+          <!-- Arrows from Center to Right -->
+          <line x1="538" y1="122" x2="603" y2="72" stroke="var(--error)" stroke-width="2" />
+          <polygon points="606,70 601,80 595,71" fill="var(--error)" />
+
+          <line x1="538" y1="148" x2="603" y2="197" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="4 3" />
+          <polygon points="606,200 595,199 601,190" fill="var(--tertiary)" />
+
+          <!-- Right Box: Decreases to Equity -->
+          <rect x="610" y="25" width="250" height="95" fill="var(--error-wash)" stroke="var(--error)" stroke-width="1.5" rx="2" />
+          <text x="626" y="52" font-family="Noto Sans Sinhala, sans-serif" font-size="14" font-weight="700" fill="var(--error)">වියදම් (Expenses) (−)</text>
+          <text x="626" y="76" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" fill="var(--on-surface)">වැටුප් හා වේතන, රක්ෂණ ගාස්තු,</text>
+          <text x="626" y="96" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" fill="var(--on-surface)">විකුණු භාණ්ඩ පිරිවැය, ණය පොලී</text>
+
+          <rect x="610" y="150" width="250" height="95" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="5 3" rx="2" />
+          <text x="626" y="177" font-family="Noto Sans Sinhala, sans-serif" font-size="14" font-weight="700" fill="var(--tertiary)">හිමිකරුගේ ගැනිලි (−)</text>
+          <text x="626" y="201" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" fill="var(--on-surface)">හිමිකම අඩු වුවද, මෙය</text>
+          <text x="626" y="221" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" font-weight="700" fill="var(--tertiary)">වියදමක් ලෙස නොසැලකේ</text>
+        </svg>
+      </div>
+
+      <!-- Summary Comparison Table: Current vs Non-Current -->
+      <div style="margin-top: var(--space-xl);">
+        <h3>ජංගම සහ ජංගම නොවන අයිතම සංසන්දන වගුව</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ප්‍රධාන අංගය</th>
+                <th>ජංගම (කෙටිකාලීන — මාස 12ක් තුළ)</th>
+                <th>ජංගම නොවන (දිගුකාලීන — මාස 12ට වැඩි)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>වත්කම් (Assets)</strong></td>
+                <td>විකිණීමට තබාගෙන ඇති භාණ්ඩ, ලැබිය යුතු ණය (මුදල් බවට පත්වීම හෝ පාවිච්චිය කෙටි කාලයකින් අපේක්ෂිතයි)</td>
+                <td>ඉඩම් හා ගොඩනැගිලි, යන්ත්‍රෝපකරණ, ලී බඩු හා උපකරණ, මෝටර් රථ</td>
+              </tr>
+              <tr>
+                <td><strong>වගකීම් (Liabilities)</strong></td>
+                <td>භාණ්ඩ ණයට ගැනීමේදී බිහිවන ණය හිමියෝ, ගෙවිය යුතු විදුලිය වියදම්</td>
+                <td>ඉදිරි වර්ෂයක් තුළ ගෙවීම අවශ්‍ය යැයි වර්ග නොකෙරෙන දිගුකාලීන බැංකු ණය</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Profit & Equity Interactive Simulator -->
+    <section id="sec-simulator" class="narrative-section reveal">
+      <div class="section-head">
+        <span class="section-index">04 වන කොටස — ලාභය හා මූල්‍ය තත්ත්ව ආදර්ශකය</span>
+        <h2>ලාභය = ආදායම් − වියදම් සූත්‍රය ප්‍රායෝගිකව අත්හදා බලන්න</h2>
+        <p class="section-sub">ආදර්ශ ව්‍යාපාරයක (උදාහරණ අගයන්) ආදායම්, වියදම්, වත්කම් සහ වගකීම් වෙනස් කරමින් ලාභය සහ හිමිකම ක්ෂණිකව වෙනස් වන ආකාරය නිරීක්ෂණය කරන්න.</p>
+      </div>
+
+      <div class="btn-row" style="margin-bottom: var(--space-lg);">
+        <button type="button" class="btn-primary" onclick="loadSimPreset('profitable')">ලාභදායී වෙළඳ ව්‍යාපාරයක් (ආදර්ශ)</button>
+        <button type="button" class="btn-secondary" onclick="loadSimPreset('loss')">වියදම් අධික අලාභ අවස්ථාවක් (ආදර්ශ)</button>
+        <button type="button" class="btn-secondary" onclick="loadSimPreset('startup')">නව ආරම්භක ව්‍යාපාරයක් (ආදර්ශ)</button>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Inputs Column -->
+        <div class="leaf-panel">
+          <h3>ආදායම් සහ වියදම් (රුපියල්)</h3>
+
+          <div class="input-group">
+            <label for="num-sales">විකුණුම් ආදායම (Sales Income — රු.)</label>
+            <div class="input-pair">
+              <input type="range" id="range-sales" min="0" max="500000" step="5000" value="280000" oninput="syncSalesFromSlider(this.value)">
+              <input type="number" id="num-sales" min="0" max="1000000" step="1000" value="280000" oninput="syncSalesFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="num-other-income">වෙනත් ආදායම් — පොලී හා කුලී ලැබීම් (රු.)</label>
+            <div class="input-pair">
+              <input type="range" id="range-other-income" min="0" max="150000" step="2500" value="35000" oninput="syncOtherIncomeFromSlider(this.value)">
+              <input type="number" id="num-other-income" min="0" max="500000" step="1000" value="35000" oninput="syncOtherIncomeFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="num-cogs">විකුණු භාණ්ඩ සඳහා දරා ඇති පිරිවැය (රු.)</label>
+            <div class="input-pair">
+              <input type="range" id="range-cogs" min="0" max="400000" step="5000" value="145000" oninput="syncCogsFromSlider(this.value)">
+              <input type="number" id="num-cogs" min="0" max="1000000" step="1000" value="145000" oninput="syncCogsFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="num-opex">වැටුප්, රක්ෂණ ගාස්තු හා ණය පොලී වියදම් (රු.)</label>
+            <div class="input-pair">
+              <input type="range" id="range-opex" min="0" max="300000" step="5000" value="75000" oninput="syncOpexFromSlider(this.value)">
+              <input type="number" id="num-opex" min="0" max="1000000" step="1000" value="75000" oninput="syncOpexFromNumber(this.value)">
+            </div>
+          </div>
+
+          <hr style="border: none; border-top: var(--hairline); margin: var(--space-lg) 0;">
+
+          <h3>වත්කම් සහ වගකීම් (හිමිකම ගණනයට)</h3>
+
+          <div class="input-group">
+            <label for="num-assets">මුළු වත්කම් — ජංගම හා ජංගම නොවන (රු.)</label>
+            <div class="input-pair">
+              <input type="range" id="range-assets" min="50000" max="1500000" step="10000" value="850000" oninput="syncAssetsFromSlider(this.value)">
+              <input type="number" id="num-assets" min="0" max="5000000" step="5000" value="850000" oninput="syncAssetsFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group" style="margin-bottom: 0;">
+            <label for="num-liabilities">මුළු වගකීම් — ණය හිමියෝ හා බැංකු ණය (රු.)</label>
+            <div class="input-pair">
+              <input type="range" id="range-liabilities" min="0" max="1200000" step="10000" value="320000" oninput="syncLiabilitiesFromSlider(this.value)">
+              <input type="number" id="num-liabilities" min="0" max="5000000" step="5000" value="320000" oninput="syncLiabilitiesFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Financial Statement & Chart Column -->
+        <div>
+          <div class="card-grid" style="margin-bottom: var(--space-lg);">
+            <div class="figure-card">
+              <div class="figure-label">ශුද්ධ ප්‍රතිඵලය (ආදායම් − වියදම්)</div>
+              <div class="figure-value" id="out-profit">රු. 95,000</div>
+              <div class="figure-delta positive" id="out-profit-status">ව්‍යාපාරය ලාභයක් උපයා ඇත</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">හිමිකම (වත්කම් − වගකීම්)</div>
+              <div class="figure-value" id="out-equity">රු. 530,000</div>
+              <div class="figure-delta" id="out-equity-status">හිමිකරුවන් සතු ශුද්ධ අයිතිය</div>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom: var(--space-lg);">
+            <table>
+              <thead>
+                <tr>
+                  <th>මූල්‍ය සාරාංශ අයිතමය</th>
+                  <th class="num-col">අගය (රු.)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>මුළු ආදායම් (විකුණුම් + පොලී/කුලී)</td>
+                  <td class="num-col" id="tbl-income">315,000</td>
+                </tr>
+                <tr>
+                  <td>මුළු වියදම් (පිරිවැය + වැටුප්/රක්ෂණ/පොලී)</td>
+                  <td class="num-col" id="tbl-expenses">220,000</td>
+                </tr>
+                <tr class="total-row">
+                  <td>ශුද්ධ ලාභය / (අලාභය)</td>
+                  <td class="num-col" id="tbl-profit">95,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="leaf-panel">
+            <div class="figure-label">සංසන්දනාත්මක ප්‍රස්තාරය (රුපියල්)</div>
+            <div class="chart-box">
+              <canvas id="finance-chart" aria-label="ආදායම්, වියදම්, වත්කම් සහ වගකීම් සංසන්දන ප්‍රස්තාරය"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Interactive Classification Practice -->
+    <section id="sec-practice" class="narrative-section reveal">
+      <div class="section-head">
+        <span class="section-index">05 වන කොටස — ස්වයං ඇගයීම් වර්ගීකරණ අභ්‍යාසය</span>
+        <h2>පාඨමාලා නිදසුන් නිවැරදි ගිණුම්කරණ කාණ්ඩයට වර්ග කරන්න</h2>
+        <p class="section-sub">පහත දැක්වෙන එක් එක් අයිතමය සඳහා නිවැරදි කාණ්ඩය තෝරන්න. ඔබේ පිළිතුරු ස්වයංක්‍රීයව සුරැකේ.</p>
+      </div>
+
+      <div class="leaf-panel" style="padding: 0; overflow: hidden;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-md) var(--space-lg); background: var(--surface-container-high); border-bottom: var(--brass-rule);">
+          <div>
+            <strong>මුළු ලකුණු: <span id="quiz-score">0 / 10</span></strong>
+            <span id="quiz-msg" style="margin-left: var(--space-md); color: var(--on-surface-variant); font-size: 0.9rem;">සියලු අයිතම 10 සඳහා කාණ්ඩ තෝරන්න.</span>
+          </div>
+          <button type="button" class="btn-secondary" id="reset-quiz-btn" onclick="resetPractice(this)">අභ්‍යාසය නැවත අරඹන්න</button>
+        </div>
+
+        <div id="quiz-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <div>මූලාශ්‍රය: 10 ශ්‍රේණිය වාණිජ්‍යය / ව්‍යාපාර හා ගිණුම්කරණ අධ්‍යයනය — 04 වන පරිච්ඡේදය (ගිණුම්කරණය හැඳින්වීම)</div>
+      <div>අන්තර්ක්‍රියාකාරී අධ්‍යාපනික සටහන</div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Data Definitions (backtick literals throughout) ---
+    const STAKEHOLDERS = {
+      owners: {
+        tag: `හිමිකරුවන් (Owners)`,
+        question: `ව්‍යාපාරය ප්‍රමාණවත් ලාභයක් උපයා තිබේ ද? ආයෝජනය කළ ප්‍රාග්ධනය සුරක්ෂිත ද?`,
+        detail: `මූල්‍ය ප්‍රකාශන මගින් ව්‍යාපාරයේ ලාභය, වත්කම් වර්ධනය සහ ව්‍යාපාරය තවදුරටත් පුළුල් කළ යුතු ද යන්න තීරණය කිරීමට උපකාරී වේ.`
+      },
+      creditors: {
+        tag: `ණයහිමියන් (Creditors)`,
+        question: `ව්‍යාපාරයට ලබා දුන් ණය නියමිත කාලය තුළ ආපසු ගෙවීමට හැකියාවක් තිබේ ද?`,
+        detail: `ව්‍යාපාරයේ ජංගම වත්කම් සහ මුළු වගකීම් ප්‍රමාණය සසඳා බලා ණයට භාණ්ඩ හෝ මුදල් සැපයීම පිළිබඳ තීරණ ගනී.`
+      },
+      customers: {
+        tag: `ගනුදෙනුකරුවන් (Customers)`,
+        question: `ව්‍යාපාරය දිගු කාලීනව ස්ථාවරව පවතිනු ඇති ද? අඛණ්ඩව භාණ්ඩ හා සේවා සැපයිය හැකි ද?`,
+        detail: `විශ්වාසදායක සැපයුම් හා වගකීම් සහතික ඉටු කිරීමේ හැකියාව ව්‍යාපාරයේ මූල්‍ය තත්ත්වය මත තීරණය වේ.`
+      },
+      government: {
+        tag: `රජය (Government)`,
+        question: `ව්‍යාපාරය නීතිමය අවශ්‍යතා ඉටු කර තිබේ ද? නිවැරදි බදු මුදල් ගණනය කර තිබේ ද?`,
+        detail: `නීතියෙන් අනිවාර්ය කර ඇති ගිණුම් වාර්තා පරීක්ෂා කිරීම සහ බදු හා නියාමන කටයුතු ක්‍රමවත් කිරීම සඳහා මූල්‍ය ප්‍රකාශන භාවිත කරයි.`
+      }
+    };
+
+    const TX_SCENARIOS = [
+      {
+        id: `tx1`,
+        title: `රු. 45,000 කට අත්පිට මුදලට විකිණීම සඳහා භාණ්ඩ මිලදී ගැනීම.`,
+        money: `ඔව් — රු. 45,000 ක් ලෙස මැනිය හැක`,
+        exchange: `ඔව් — භාණ්ඩ ලැබීම සහ මුදල් ගෙවීම`,
+        correct: `cash`,
+        explanation: `ගනුදෙනුව සිදුවන අවස්ථාවේදීම මුදල් ගෙවා ඇති බැවින් මෙය අත්පිට ගනුදෙනුවකි.`
+      },
+      {
+        id: `tx2`,
+        title: `පසුව මුදල් ගෙවීමේ පොරොන්දුව මත රු. 60,000 ක භාණ්ඩ සැපයුම්කරුගෙන් ලබා ගැනීම.`,
+        money: `ඔව් — රු. 60,000 ක් ලෙස මැනිය හැක`,
+        exchange: `ඔව් — භාණ්ඩ ලැබීම සහ අනාගත ගෙවීමේ බැඳීම`,
+        correct: `credit`,
+        explanation: `මෙම අවස්ථාවේ මුදල් හුවමාරු නොවී අනාගතයේදී ගෙවීමට එකඟ වී ඇති නිසා ණයට සිදුවන ගනුදෙනුවකි (ණය හිමියන් බිහිවේ).`
+      },
+      {
+        id: `tx3`,
+        title: `දක්ෂ, අත්දැකීම් බහුල අලෙවි කළමනාකරුවෙකු සේවයට බඳවා ගැනීම.`,
+        money: `නැත — පුද්ගල දක්ෂතාවය මුදලින් මැනිය නොහැක`,
+        exchange: `නැත — මෙම අවස්ථාවේ සම්පත් හුවමාරුවක් නැත`,
+        correct: `non`,
+        explanation: `මුදලින් මැනිය නොහැකි බැවින් මෙය ගිණුම්කරණයේදී ව්‍යාපාරික ගනුදෙනුවක් ලෙස සටහන් නොකෙරේ.`
+      },
+      {
+        id: `tx4`,
+        title: `ව්‍යාපාරයේ මාසික විදුලිය බිල රු. 8,500 ක් මුදලින් ගෙවීම.`,
+        money: `ඔව් — රු. 8,500 ක් ලෙස මැනිය හැක`,
+        exchange: `ඔව් — විදුලිය සේවාවට මුදල් ගෙවීම`,
+        correct: `cash`,
+        explanation: `ගනුදෙනුව සිදුවන අවස්ථාවේදීම මුදල ගෙවා ඇති බැවින් අත්පිට ගනුදෙනුවකි.`
+      },
+      {
+        id: `tx5`,
+        title: `මාස 2කින් මුදල් ලැබෙන පරිදි ගනුදෙනුකරුවෙකුට රු. 30,000 ක භාණ්ඩ විකිණීම.`,
+        money: `ඔව් — රු. 30,000 ක් ලෙස මැනිය හැක`,
+        exchange: `ඔව් — භාණ්ඩ පිටතට යාම සහ ලැබිය යුතු අයිතිය`,
+        correct: `credit`,
+        explanation: `අනාගතයේ දිනයක මුදල් ලබා ගැනීමට එකඟ වී ඇති බැවින් මෙය ණයට සිදුවන ගනුදෙනුවකි (ලැබිය යුතු ණය ඇති වේ).`
+      }
+    ];
+
+    const ELEMENTS_DATA = {
+      assets: {
+        title: `වත්කම් (Assets)`,
+        tag: `ව්‍යාපාරයේ සම්පත්`,
+        definition: `අතීත ගනුදෙනුවක ප්‍රතිඵලයක් ලෙස ඇති වන, ව්‍යාපාරයේ පාලනයට යටත්, අනාගතයේ දී ව්‍යාපාරයට ආර්ථික ප්‍රතිලාභ ගලා එන සම්පත් වත්කම් වේ.`,
+        traits: [
+          `අතීත ගනුදෙනුවක ප්‍රතිඵලයක් ලෙස ඇති වීම.`,
+          `ව්‍යාපාරයේ පාලනයට යටත් වීම.`,
+          `අනාගතයේ දී ව්‍යාපාරයට ආර්ථික ප්‍රතිලාභ ගලා ඒම.`
+        ],
+        subtypes: [
+          {
+            name: `1. ජංගම වත්කම් (Current Assets)`,
+            desc: `සාමාන්‍ය ව්‍යාපාර කටයුතුවල දී මාස 12ක් වැනි කෙටි කාලයක් තුළ පාවිච්චි කිරීම, විකිණීම හෝ මුදල් බවට පත්වීම සිදු වන්නේ යැයි අපේක්ෂා කෙරෙන වත්කම්.`,
+            examples: `විකිණීමට තබාගෙන ඇති භාණ්ඩ, ලැබිය යුතු ණය`
+          },
+          {
+            name: `2. ජංගම නොවන වත්කම් (Non-Current Assets)`,
+            desc: `ව්‍යාපාරයක ජංගම වත්කම් ලෙස සැලකිය නොහැකි අනෙකුත් වත්කම් සියල්ල ජංගම නොවන වත්කම් ලෙස සලකනු ලැබේ.`,
+            examples: `ඉඩම් හා ගොඩනැගිලි, යන්ත්‍රෝපකරණ, ලී බඩු හා උපකරණ, මෝටර් රථ`
+          }
+        ]
+      },
+      liabilities: {
+        title: `වගකීම් (Liabilities)`,
+        tag: `ව්‍යාපාරයේ බැඳීම්`,
+        definition: `අතීත ගනුදෙනුවක හෝ සිදුවීමක ප්‍රතිඵලයක් ලෙස ඇති වන, ව්‍යාපාරය විසින් බාහිර පාර්ශවයන්ට ගෙවිය යුතු අගය වගකීම් ලෙස හැඳින්විය හැකි ය.`,
+        traits: [
+          `අතීත ගනුදෙනුවක ප්‍රතිඵලයක් වීම.`,
+          `බේරුම් කිරීමේ දී ව්‍යාපාරයේ සම්පත්වලින් කොටසක් පිටතට ගලා යාම.`,
+          `වර්තමාන බැඳීමක් තිබීම (උදා: බැංකු ණය / ණය හිමියෝ).`
+        ],
+        subtypes: [
+          {
+            name: `1. ජංගම වගකීම් — කෙටිකාලීන (Current Liabilities)`,
+            desc: `සාමාන්‍යයෙන් මාස 12ක් වැනි කෙටි කාලයක් තුළ බේරුම් කළ යුතු වගකීම් ජංගම වගකීම් වේ.`,
+            examples: `විකිණීම සඳහා භාණ්ඩ ණයට ගැනීමේදී බිහිවන ණය හිමියෝ, ගෙවිය යුතු විදුලිය වියදම්`
+          },
+          {
+            name: `2. ජංගම නොවන වගකීම් — දිගුකාලීන (Non-Current Liabilities)`,
+            desc: `ජංගම වගකීම් ලෙස සැලකිය නොහැකි අනෙකුත් වගකීම් සියල්ල ජංගම නොවන වගකීම් වේ.`,
+            examples: `ඉදිරි වර්ෂයක් තුළ ගෙවීම අවශ්‍ය යැයි වර්ග නොකෙරෙන බැංකු ණය`
+          }
+        ]
+      },
+      equity: {
+        title: `හිමිකම් (Equity)`,
+        tag: `හිමිකරුවන්ගේ අයිතිය`,
+        definition: `ව්‍යාපාරයක හිමිකරුවන් වෙනුවෙන් පවතින වත්කම් ප්‍රමාණය හිමිකම ලෙස හැඳින්විය හැකි ය. වත්කම්වලින් බාහිර වගකීම් අඩු කළ පසු ඉතිරි වන අගයයි.`,
+        traits: [
+          `හිමිකරුවන් යොදන ප්‍රාග්ධනය නිසා හිමිකම වැඩි වේ.`,
+          `ව්‍යාපාරය උපයන ලාභය හිමිකම වැඩි කරයි.`,
+          `හිමිකරුගේ ගැනිලි (Drawings) සහ අලාභ හිමිකම අඩු කරයි.`
+        ],
+        subtypes: [
+          {
+            name: `මූලික ගිණුම්කරණ සම්බන්ධතාවය`,
+            desc: `හිමිකම යනු ව්‍යාපාරයේ මුළු වත්කම් සහ මුළු වගකීම් අතර වෙනසයි (හිමිකම = වත්කම් − වගකීම්).`,
+            examples: `හිමිකරු යෙදූ ප්‍රාග්ධනය, රඳවාගත් ලාභ`
+          }
+        ]
+      },
+      income: {
+        title: `ආදායම් (Income)`,
+        tag: `හිමිකම වැඩි කරන ගලා ඒම්`,
+        definition: `අයිතිකරුවන් යොදන ප්‍රාග්ධනය නිසා හිමිකමෙහි සිදුවන වැඩිවීම් හැර, හිමිකමෙහි සිදුවන අනෙකුත් වැඩිවීම් ආදායම් ලෙස හැඳින්වේ.`,
+        traits: [
+          `ව්‍යාපාරික මෙහෙයුම් හරහා හිමිකම වැඩි කරයි.`,
+          `හිමිකරුවන් අලුතින් යොදන ප්‍රාග්ධනය ආදායමක් ලෙස ගණන් නොගැනේ.`
+        ],
+        subtypes: [
+          {
+            name: `ප්‍රධාන හා වෙනත් ආදායම්`,
+            desc: `භාණ්ඩ හා සේවා විකිණීමෙන් මෙන්ම ආයෝජන හා දේපළ මගින් ද ව්‍යාපාරයට ආදායම් ලැබේ.`,
+            examples: `විකුණුම්, පොලී ලැබීම, කුලී ලැබීම, කොටස් ලැබීම`
+          }
+        ]
+      },
+      expenses: {
+        title: `වියදම් (Expenses)`,
+        tag: `හිමිකම අඩු කරන පිරිවැය`,
+        definition: `ගැනිලි (Drawings) නිසා සිදුවන හිමිකමෙහි අඩුවීම හැරුණු විට, හිමිකමෙහි සිදුවන අනෙකුත් අඩුවීම් වියදම් ලෙස හැඳින්වේ.`,
+        traits: [
+          `ආදායම් ඉපැයීමේ ක්‍රියාවලියේදී දරනු ලබන පිරිවැය වේ.`,
+          `හිමිකරු පෞද්ගලික ප්‍රයෝජනයට ගන්නා ගැනිලි වියදමක් ලෙස නොසැලකේ.`
+        ],
+        subtypes: [
+          {
+            name: `ව්‍යාපාරික වියදම් නිදසුන්`,
+            desc: `භාණ්ඩ මිලදී ගැනීමේ පිරිවැය මෙන්ම පරිපාලන, අලෙවි හා මූල්‍ය වියදම් මෙයට ඇතුළත් වේ.`,
+            examples: `වැටුප් හා වේතන, රක්ෂණ ගාස්තු, විකුණු භාණ්ඩ සඳහා දරා ඇති පිරිවැය, ණය පොලී`
+          }
+        ]
+      }
+    };
+
+    const QUIZ_ITEMS = [
+      { id: `q1`, label: `ඉඩම් හා ගොඩනැගිලි`, answer: `non_current_asset`, hint: `මාස 12කට වඩා භාවිත කරන වත්කමකි.` },
+      { id: `q2`, label: `විකිණීමට තබාගෙන ඇති භාණ්ඩ (තොග)`, answer: `current_asset`, hint: `කෙටි කාලයක් තුළ විකිණී මුදල් බවට පත්වේ.` },
+      { id: `q3`, label: `භාණ්ඩ ණයට ගැනීමේදී බිහිවන ණය හිමියෝ`, answer: `current_liability`, hint: `මාස 12ක් තුළ බේරුම් කළ යුතු කෙටිකාලීන වගකීමකි.` },
+      { id: `q4`, label: `ගෙවිය යුතු විදුලිය වියදම්`, answer: `current_liability`, hint: `ගෙවීමට නියමිත කෙටිකාලීන බැඳීමකි.` },
+      { id: `q5`, label: `ඉදිරි වර්ෂය තුළ ගෙවීම අවශ්‍ය නොවන දිගුකාලීන බැංකු ණය`, answer: `non_current_liability`, hint: `වසරකට වඩා දිගු කාලයකින් ගෙවන වගකීමකි.` },
+      { id: `q6`, label: `ලැබිය යුතු ණය (ණයගැතියෝ)`, answer: `current_asset`, hint: `මාස 12ක් තුළ මුදල් ලැබීමට අපේක්ෂිත වත්කමකි.` },
+      { id: `q7`, label: `පොලී ලැබීම හා කුලී ලැබීම`, answer: `income`, hint: `ප්‍රාග්ධනය හැර හිමිකම වැඩි කරන ගලා ඒමකි.` },
+      { id: `q8`, label: `වැටුප් හා වේතන`, answer: `expense`, hint: `ගැනිලි හැර හිමිකම අඩු කරන මෙහෙයුම් වියදමකි.` },
+      { id: `q9`, label: `හිමිකරුවන් ව්‍යාපාරයට යෙදූ ප්‍රාග්ධනය`, answer: `equity`, hint: `හිමිකරුවන් වෙනුවෙන් පවතින වත්කම් අයිතියයි.` },
+      { id: `q10`, label: `රක්ෂණ ගාස්තු හා ණය පොලී`, answer: `expense`, hint: `ව්‍යාපාර කටයුතු පවත්වාගෙන යාමේදී දරන වියදමකි.` }
+    ];
+
+    const CATEGORY_OPTIONS = [
+      { value: ``, label: `— කාණ්ඩය තෝරන්න —` },
+      { value: `current_asset`, label: `ජංගම වත්කම් (Current Asset)` },
+      { value: `non_current_asset`, label: `ජංගම නොවන වත්කම් (Non-Current Asset)` },
+      { value: `current_liability`, label: `ජංගම වගකීම් (Current Liability)` },
+      { value: `non_current_liability`, label: `ජංගම නොවන වගකීම් (Non-Current Liability)` },
+      { value: `equity`, label: `හිමිකම් (Equity)` },
+      { value: `income`, label: `ආදායම් (Income)` },
+      { value: `expense`, label: `වියදම් (Expenses)` }
+    ];
+
+    // --- Mutable Application State ---
+    let appState = {
+      selectedStakeholder: `owners`,
+      activeTxId: `tx1`,
+      txAnswers: {},
+      activeElement: `assets`,
+      sim: {
+        sales: 280000,
+        otherIncome: 35000,
+        cogs: 145000,
+        opex: 75000,
+        assets: 850000,
+        liabilities: 320000
+      },
+      quizAnswers: {}
+    };
+
+    let financeChart = null;
+
+    // --- Persistence Helper ---
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Non-blocking fallback if host API is unavailable
+      }
+    }
+
+    // --- Stakeholder Explorer ---
+    function selectStakeholder(key, btnEl) {
+      if (!STAKEHOLDERS[key]) return;
+      appState.selectedStakeholder = key;
+      const buttons = document.querySelectorAll(`.stakeholder-btn`);
+      buttons.forEach(function (b) {
+        b.classList.remove(`active`);
+        b.setAttribute(`aria-selected`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`active`);
+        btnEl.setAttribute(`aria-selected`, `true`);
+      }
+      renderStakeholderDetail(key);
+      saveAppState();
+    }
+
+    function renderStakeholderDetail(key) {
+      const box = document.getElementById(`stakeholder-detail`);
+      const data = STAKEHOLDERS[key];
+      if (!box || !data) return;
+      box.innerHTML = `
+        <div class="stamp-tag navy" style="margin-bottom: var(--space-sm);">${data.tag}</div>
+        <p style="margin-bottom: var(--space-xs);"><strong>ප්‍රධාන ප්‍රශ්නය:</strong> ${data.question}</p>
+        <p style="margin-bottom: 0; color: var(--on-surface-variant);">${data.detail}</p>
+      `;
+    }
+
+    // --- Transaction Litmus Checker ---
+    function renderTxScenarios() {
+      const list = document.getElementById(`tx-scenario-list`);
+      if (!list) return;
+      let html = ``;
+      TX_SCENARIOS.forEach(function (item, idx) {
+        const isActive = item.id === appState.activeTxId;
+        const userAns = appState.txAnswers[item.id];
+        let badge = ``;
+        if (userAns) {
+          const isOk = userAns === item.correct;
+          badge = `<span class="stamp-tag ${isOk ? `green` : `red`}">${isOk ? `නිවැරදියි` : `නැවත බලන්න`}</span>`;
+        }
+        html += `
+          <button type="button" class="tx-scenario-item ${isActive ? `active` : ``}" onclick="selectTx('${item.id}')">
+            <span><strong>0${idx + 1}.</strong> ${item.title}</span>
+            ${badge}
+          </button>
+        `;
+      });
+      list.innerHTML = html;
+
+      const answeredCount = Object.keys(appState.txAnswers).length;
+      const badgeEl = document.getElementById(`tx-score-badge`);
+      if (badgeEl) {
+        badgeEl.textContent = `පරීක්ෂා කළ ප්‍රමාණය: ${answeredCount} / ${TX_SCENARIOS.length}`;
+      }
+      renderActiveTx();
+    }
+
+    function selectTx(id) {
+      appState.activeTxId = id;
+      renderTxScenarios();
+      saveAppState();
+    }
+
+    function renderActiveTx() {
+      const tx = TX_SCENARIOS.find(function (t) { return t.id === appState.activeTxId; });
+      if (!tx) return;
+      const titleEl = document.getElementById(`tx-current-title`);
+      const moneyEl = document.getElementById(`tx-crit-money`);
+      const exchEl = document.getElementById(`tx-crit-exchange`);
+      const fbEl = document.getElementById(`tx-feedback`);
+
+      if (titleEl) titleEl.textContent = tx.title;
+      if (moneyEl) moneyEl.textContent = tx.money;
+      if (exchEl) exchEl.textContent = tx.exchange;
+
+      const userAns = appState.txAnswers[tx.id];
+      if (fbEl) {
+        if (userAns) {
+          const isOk = userAns === tx.correct;
+          fbEl.style.display = `block`;
+          fbEl.className = `feedback-banner ${isOk ? `correct` : `incorrect`}`;
+          fbEl.innerHTML = `<strong>${isOk ? `නිවැරදි හඳුනාගැනීමකි.` : `නිවැරදි පිළිතුර මෙය නොවේ.`}</strong> ${tx.explanation}`;
+        } else {
+          fbEl.style.display = `none`;
+        }
+      }
+    }
+
+    function answerTx(choice) {
+      appState.txAnswers[appState.activeTxId] = choice;
+      renderTxScenarios();
+      saveAppState();
+    }
+
+    // --- 5 Elements Explorer ---
+    function selectElement(key, btnEl) {
+      if (!ELEMENTS_DATA[key]) return;
+      appState.activeElement = key;
+      const tabs = document.querySelectorAll(`.element-tab`);
+      tabs.forEach(function (t) {
+        t.classList.remove(`active`);
+        t.setAttribute(`aria-selected`, `false`);
+      });
+      if (btnEl) {
+        btnEl.classList.add(`active`);
+        btnEl.setAttribute(`aria-selected`, `true`);
+      }
+      renderElementPanel(key);
+      saveAppState();
+    }
+
+    function renderElementPanel(key) {
+      const panel = document.getElementById(`element-detail-panel`);
+      const data = ELEMENTS_DATA[key];
+      if (!panel || !data) return;
+
+      const traitsHtml = data.traits.map(function (tr) {
+        return `<li>${tr}</li>`;
+      }).join(``);
+
+      const subtypesHtml = data.subtypes.map(function (st) {
+        return `
+          <div class="cream-note" style="margin: 0;">
+            <h3 style="margin-bottom: var(--space-xs);">${st.name}</h3>
+            <p style="margin-bottom: var(--space-sm);">${st.desc}</p>
+            <div><span class="stamp-tag navy">නිදසුන්: ${st.examples}</span></div>
+          </div>
+        `;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <h3 style="margin: 0; font-size: 1.45rem;">${data.title}</h3>
+          <span class="stamp-tag">${data.tag}</span>
+        </div>
+        <p style="font-size: 1.05rem;">${data.definition}</p>
+        <div class="editorial-split" style="margin-top: var(--space-md);">
+          <div>
+            <div class="figure-label">මූලික ලක්ෂණ</div>
+            <ul class="purpose-list">${traitsHtml}</ul>
+          </div>
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="figure-label">වර්ගීකරණය සහ නිදසුන්</div>
+            ${subtypesHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Simulator: Dedicated Dual-Input Sync Handlers ---
+    function clampNum(val, maxVal) {
+      const parsed = Number(val);
+      if (Number.isNaN(parsed) || parsed < 0) return 0;
+      return Math.min(parsed, maxVal || 5000000);
+    }
+
+    function syncSalesFromSlider(val) {
+      const v = clampNum(val, 1000000);
+      const numEl = document.getElementById(`num-sales`);
+      if (numEl) numEl.value = v;
+      appState.sim.sales = v;
+      updateSimulator();
+    }
+    function syncSalesFromNumber(val) {
+      const v = clampNum(val, 1000000);
+      const rngEl = document.getElementById(`range-sales`);
+      if (rngEl) rngEl.value = Math.min(v, 500000);
+      appState.sim.sales = v;
+      updateSimulator();
+    }
+
+    function syncOtherIncomeFromSlider(val) {
+      const v = clampNum(val, 500000);
+      const numEl = document.getElementById(`num-other-income`);
+      if (numEl) numEl.value = v;
+      appState.sim.otherIncome = v;
+      updateSimulator();
+    }
+    function syncOtherIncomeFromNumber(val) {
+      const v = clampNum(val, 500000);
+      const rngEl = document.getElementById(`range-other-income`);
+      if (rngEl) rngEl.value = Math.min(v, 150000);
+      appState.sim.otherIncome = v;
+      updateSimulator();
+    }
+
+    function syncCogsFromSlider(val) {
+      const v = clampNum(val, 1000000);
+      const numEl = document.getElementById(`num-cogs`);
+      if (numEl) numEl.value = v;
+      appState.sim.cogs = v;
+      updateSimulator();
+    }
+    function syncCogsFromNumber(val) {
+      const v = clampNum(val, 1000000);
+      const rngEl = document.getElementById(`range-cogs`);
+      if (rngEl) rngEl.value = Math.min(v, 400000);
+      appState.sim.cogs = v;
+      updateSimulator();
+    }
+
+    function syncOpexFromSlider(val) {
+      const v = clampNum(val, 1000000);
+      const numEl = document.getElementById(`num-opex`);
+      if (numEl) numEl.value = v;
+      appState.sim.opex = v;
+      updateSimulator();
+    }
+    function syncOpexFromNumber(val) {
+      const v = clampNum(val, 1000000);
+      const rngEl = document.getElementById(`range-opex`);
+      if (rngEl) rngEl.value = Math.min(v, 300000);
+      appState.sim.opex = v;
+      updateSimulator();
+    }
+
+    function syncAssetsFromSlider(val) {
+      const v = clampNum(val, 5000000);
+      const numEl = document.getElementById(`num-assets`);
+      if (numEl) numEl.value = v;
+      appState.sim.assets = v;
+      updateSimulator();
+    }
+    function syncAssetsFromNumber(val) {
+      const v = clampNum(val, 5000000);
+      const rngEl = document.getElementById(`range-assets`);
+      if (rngEl) rngEl.value = Math.min(v, 1500000);
+      appState.sim.assets = v;
+      updateSimulator();
+    }
+
+    function syncLiabilitiesFromSlider(val) {
+      const v = clampNum(val, 5000000);
+      const numEl = document.getElementById(`num-liabilities`);
+      if (numEl) numEl.value = v;
+      appState.sim.liabilities = v;
+      updateSimulator();
+    }
+    function syncLiabilitiesFromNumber(val) {
+      const v = clampNum(val, 5000000);
+      const rngEl = document.getElementById(`range-liabilities`);
+      if (rngEl) rngEl.value = Math.min(v, 1200000);
+      appState.sim.liabilities = v;
+      updateSimulator();
+    }
+
+    function loadSimPreset(preset) {
+      const presets = {
+        profitable: { sales: 280000, otherIncome: 35000, cogs: 145000, opex: 75000, assets: 850000, liabilities: 320000 },
+        loss: { sales: 160000, otherIncome: 10000, cogs: 120000, opex: 95000, assets: 520000, liabilities: 390000 },
+        startup: { sales: 95000, otherIncome: 5000, cogs: 50000, opex: 35000, assets: 450000, liabilities: 100000 }
+      };
+      const p = presets[preset];
+      if (!p) return;
+      appState.sim = Object.assign({}, p);
+      applySimInputsToDOM();
+      updateSimulator();
+    }
+
+    function applySimInputsToDOM() {
+      const s = appState.sim;
+      const map = [
+        [`range-sales`, `num-sales`, s.sales, 500000],
+        [`range-other-income`, `num-other-income`, s.otherIncome, 150000],
+        [`range-cogs`, `num-cogs`, s.cogs, 400000],
+        [`range-opex`, `num-opex`, s.opex, 300000],
+        [`range-assets`, `num-assets`, s.assets, 1500000],
+        [`range-liabilities`, `num-liabilities`, s.liabilities, 1200000]
+      ];
+      map.forEach(function (entry) {
+        const r = document.getElementById(entry[0]);
+        const n = document.getElementById(entry[1]);
+        if (r) r.value = Math.min(entry[2], entry[3]);
+        if (n) n.value = entry[2];
+      });
+    }
+
+    function fmtLkr(val) {
+      const abs = Math.abs(Math.round(val)).toLocaleString(`en-US`);
+      return val < 0 ? `(${abs})` : abs;
+    }
+
+    function updateSimulator() {
+      const s = appState.sim;
+      const totalIncome = s.sales + s.otherIncome;
+      const totalExpenses = s.cogs + s.opex;
+      const netProfit = totalIncome - totalExpenses;
+      const equity = s.assets - s.liabilities;
+
+      const outProfit = document.getElementById(`out-profit`);
+      const outProfitStatus = document.getElementById(`out-profit-status`);
+      const outEquity = document.getElementById(`out-equity`);
+      const outEquityStatus = document.getElementById(`out-equity-status`);
+      const tblIncome = document.getElementById(`tbl-income`);
+      const tblExpenses = document.getElementById(`tbl-expenses`);
+      const tblProfit = document.getElementById(`tbl-profit`);
+
+      if (outProfit) outProfit.textContent = `රු. ${fmtLkr(netProfit)}`;
+      if (outProfitStatus) {
+        if (netProfit > 0) {
+          outProfitStatus.textContent = `ව්‍යාපාරය ලාභයක් උපයා ඇත`;
+          outProfitStatus.className = `figure-delta positive`;
+        } else if (netProfit < 0) {
+          outProfitStatus.textContent = `වියදම් අධික වීමෙන් අලාභයක් සිදුවී ඇත`;
+          outProfitStatus.className = `figure-delta negative`;
+        } else {
+          outProfitStatus.textContent = `ආදායම් හා වියදම් සමතුලිතයි`;
+          outProfitStatus.className = `figure-delta`;
+        }
+      }
+
+      if (outEquity) outEquity.textContent = `රු. ${fmtLkr(equity)}`;
+      if (outEquityStatus) {
+        if (equity >= 0) {
+          outEquityStatus.textContent = `හිමිකරුවන් සතු ශුද්ධ අයිතිය`;
+          outEquityStatus.className = `figure-delta positive`;
+        } else {
+          outEquityStatus.textContent = `වගකීම් වත්කම් ඉක්මවා ඇත`;
+          outEquityStatus.className = `figure-delta negative`;
+        }
+      }
+
+      if (tblIncome) tblIncome.textContent = fmtLkr(totalIncome);
+      if (tblExpenses) tblExpenses.textContent = fmtLkr(totalExpenses);
+      if (tblProfit) tblProfit.textContent = fmtLkr(netProfit);
+
+      renderFinanceChart(totalIncome, totalExpenses, s.assets, s.liabilities, Math.max(0, equity));
+      saveAppState();
+    }
+
+    function renderFinanceChart(income, expenses, assets, liabilities, equity) {
+      const canvas = document.getElementById(`finance-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cs = getComputedStyle(document.documentElement);
+      const colNavy = cs.getPropertyValue(`--data-1`).trim();
+      const colBrass = cs.getPropertyValue(`--data-2`).trim();
+      const colGreen = cs.getPropertyValue(`--data-3`).trim();
+      const colError = cs.getPropertyValue(`--error`).trim();
+      const colGrid = cs.getPropertyValue(`--outline-variant`).trim();
+      const colInk = cs.getPropertyValue(`--on-surface`).trim();
+
+      const labels = [`මුළු ආදායම්`, `මුළු වියදම්`, `මුළු වත්කම්`, `මුළු වගකීම්`, `හිමිකම`];
+      const values = [income, expenses, assets, liabilities, equity];
+      const colors = [colGreen, colError, colNavy, colBrass, colNavy];
+
+      if (financeChart) {
+        financeChart.data.datasets[0].data = values;
+        financeChart.update();
+        return;
+      }
+
+      financeChart = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `අගය (රු.)`,
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 2,
+            barThickness: 28
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `රු. ${Number(ctx.raw).toLocaleString(`en-US`)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: colInk, font: { family: `'Noto Sans Sinhala', sans-serif`, size: 12 } }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: colGrid },
+              ticks: {
+                color: colInk,
+                callback: function (val) { return `රු. ` + (val / 1000) + `k`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // --- Self-Assessment Practice Deck ---
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      let html = ``;
+      let correctCount = 0;
+
+      QUIZ_ITEMS.forEach(function (item, idx) {
+        const selected = appState.quizAnswers[item.id] || ``;
+        const isAnswered = selected !== ``;
+        const isCorrect = selected === item.answer;
+        if (isAnswered && isCorrect) correctCount += 1;
+
+        const optsHtml = CATEGORY_OPTIONS.map(function (opt) {
+          return `<option value="${opt.value}" ${selected === opt.value ? `selected` : ``}>${opt.label}</option>`;
+        }).join(``);
+
+        let statusHtml = `<span class="quiz-status">තෝරා නැත</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            statusHtml = `<span class="quiz-status ok">නිවැරදියි</span>`;
+          } else {
+            statusHtml = `<span class="quiz-status bad">වැරදියි — ${item.hint}</span>`;
+          }
+        }
+
+        html += `
+          <div class="quiz-row">
+            <div>
+              <div class="figure-label">අයිතමය ${idx + 1}</div>
+              <strong>${item.label}</strong>
+            </div>
+            <div class="input-group" style="margin-bottom: 0;">
+              <label for="sel-${item.id}">ගිණුම්කරණ කාණ්ඩය</label>
+              <select id="sel-${item.id}" onchange="answerQuiz('${item.id}', this.value)">
+                ${optsHtml}
+              </select>
+            </div>
+            <div>${statusHtml}</div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      const scoreEl = document.getElementById(`quiz-score`);
+      const msgEl = document.getElementById(`quiz-msg`);
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${QUIZ_ITEMS.length}`;
+      if (msgEl) {
+        const answered = Object.keys(appState.quizAnswers).filter(function (k) { return appState.quizAnswers[k] !== ``; }).length;
+        if (answered === 0) {
+          msgEl.textContent = `සියලු අයිතම 10 සඳහා කාණ්ඩ තෝරන්න.`;
+        } else if (correctCount === QUIZ_ITEMS.length) {
+          msgEl.textContent = `විශිෂ්ටයි! ඔබ සියලුම අයිතම නිවැරදිව වර්ග කර ඇත.`;
+        } else {
+          msgEl.textContent = `පිළිතුරු සැපයූ අයිතම: ${answered} / ${QUIZ_ITEMS.length}`;
+        }
+      }
+    }
+
+    function answerQuiz(itemId, value) {
+      appState.quizAnswers[itemId] = value;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetPractice(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `තහවුරු කිරීමට නැවත ඔබන්න`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `අභ්‍යාසය නැවත අරඹන්න`;
+      appState.quizAnswers = {};
+      appState.txAnswers = {};
+      renderQuiz();
+      renderTxScenarios();
+      saveAppState();
+    }
+
+    // --- Scroll Reveal ---
+    function setupRevealObserver() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`visible`); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    // --- Initialization ---
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.selectedStakeholder && STAKEHOLDERS[saved.selectedStakeholder]) {
+              appState.selectedStakeholder = saved.selectedStakeholder;
+            }
+            if (saved.activeTxId) appState.activeTxId = saved.activeTxId;
+            if (saved.txAnswers) appState.txAnswers = saved.txAnswers;
+            if (saved.activeElement && ELEMENTS_DATA[saved.activeElement]) {
+              appState.activeElement = saved.activeElement;
+            }
+            if (saved.sim) appState.sim = Object.assign(appState.sim, saved.sim);
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults if state retrieval fails
+      }
+
+      // Sync UI from restored or default state
+      const stBtns = document.querySelectorAll(`.stakeholder-btn`);
+      const stKeys = [`owners`, `creditors`, `customers`, `government`];
+      stBtns.forEach(function (b, idx) {
+        const match = stKeys[idx] === appState.selectedStakeholder;
+        b.classList.toggle(`active`, match);
+        b.setAttribute(`aria-selected`, match ? `true` : `false`);
+      });
+      renderStakeholderDetail(appState.selectedStakeholder);
+
+      renderTxScenarios();
+
+      const elTabs = document.querySelectorAll(`.element-tab`);
+      const elKeys = [`assets`, `liabilities`, `equity`, `income`, `expenses`];
+      elTabs.forEach(function (t, idx) {
+        const match = elKeys[idx] === appState.activeElement;
+        t.classList.toggle(`active`, match);
+        t.setAttribute(`aria-selected`, match ? `true` : `false`);
+      });
+      renderElementPanel(appState.activeElement);
+
+      applySimInputsToDOM();
+      updateSimulator();
+      renderQuiz();
+      setupRevealObserver();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
