@@ -8,7 +8,7 @@
   <title>ව්‍යාපාර සංවිධාන — 10 ශ්‍රේණිය වාණිජ්‍යය (03 වන පාඩම)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Serif+Sinhala:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -894,6 +894,17 @@
         opacity: 1;
         transform: none;
       }
+    }
+
+    /* Fix mobile blank text in Section 02 */
+    .page-grid { overflow: visible !important; overflow-x: clip !important; }
+    .org-card { container-type: normal !important; }
+    @media (max-width: 700px) { .org-columns { grid-template-columns: minmax(0, 1fr) !important; } }
+    #sec-types, #sec-types .reveal, #sec-types .org-card {
+      opacity: 1 !important;
+      transform: none !important;
+      -webkit-text-fill-color: currentColor !important;
+      font-synthesis-weight: none !important;
     }
   </style>
 </head>
@@ -2139,6 +2150,16 @@
         targets.forEach((el) => el.classList.add('is-visible'));
         return;
       }
+      const showVisible = () => {
+        const h = window.innerHeight || document.documentElement.clientHeight;
+        targets.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < h * 1.15) el.classList.add('is-visible');
+        });
+      };
+      showVisible();
+      window.addEventListener('scroll', showVisible, { passive: true });
+      window.addEventListener('resize', showVisible, { passive: true });
       const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -2146,7 +2167,7 @@
             obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08 });
+      }, { threshold: 0.01 });
       targets.forEach((el) => observer.observe(el));
     }
 
