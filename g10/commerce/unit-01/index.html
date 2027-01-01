@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>01 - ව්‍යාපාර පසුබිම | 10 ශ්‍රේණිය වාණිජ්‍යය</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tag-warm-bg: #f5e6c4;
+      --error: #b42318;
+      --error-bg: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #fdf3d7;
+      --focus: #1f4e5f;
+
+      /* Fonts (Sinhala first per non-Latin rules) */
+      --font-headline: 'Noto Serif Sinhala', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Sinhala', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Type scale (Narrative) */
+      --display-size:  clamp(2.125rem, 1.4rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size:  clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size:     clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size:    clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.4;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    /* Typography */
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xl);
+      max-width: 65ch;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .muted-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Quick chapter nav strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .nav-jump-num {
+      font-family: var(--font-mono);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Figure cards & grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--secondary);
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .asymmetric-grid-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Stone callout / aside box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .aside-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* Tags & Chips */
+    .warm-tag {
+      display: inline-block;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      line-height: 1.3;
+    }
+
+    .slate-tag {
+      display: inline-block;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      line-height: 1.3;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      min-height: 44px;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-secondary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary.is-active,
+    .pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Section 01: Barter Simulator */
+    .barter-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    .flow-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      position: relative;
+    }
+
+    .flow-step.is-highlighted {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    .flow-step-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .flow-step-title {
+      font-weight: 700;
+      font-size: var(--label-size);
+      margin-top: var(--space-xs);
+    }
+
+    .villager-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .villager-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .villager-card.is-match {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    .villager-card.is-mismatch {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .feedback-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .feedback-banner.is-success {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .feedback-banner.is-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+    .feedback-banner.is-neutral {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    /* Form controls with visible label above */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .select-input {
+      height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-secondary);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Section 02: Business Objectives */
+    .obj-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .obj-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .obj-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Section 03: Classifier */
+    .char-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: var(--space-lg);
+    }
+    .char-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .classifier-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .classifier-item-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .classifier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Section 04: Factors of Production */
+    .factor-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .factor-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .factor-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .factor-btn.is-active {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+
+    .svg-box {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Section 05: Stakeholders */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .stakeholder-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .stakeholder-chip {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stakeholder-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .stakeholder-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .detail-split {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .detail-block {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--label-size);
+    }
+    table.briefing-table thead th {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    table.briefing-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Section 06: Quiz */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Container query example on card wrappers */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 500px) {
+      .container-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 499px) {
+      .container-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Footer */
+    footer.chapter-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 780px) {
+      .asymmetric-grid,
+      .asymmetric-grid-wide {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .barter-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .factor-selector-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .barter-flow {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">10 ශ්‍රේණිය · වාණිජ්‍යය</span>
+          <span class="dossier-meta">01 වන පරිච්ඡේදය · අන්තර්ක්‍රියාකාරී අධ්‍යයන සටහන</span>
+        </div>
+        <span class="index-num">CH-01</span>
+      </div>
+
+      <h1 class="title">ව්‍යාපාර පසුබිම</h1>
+      <p class="standfirst">
+        මිනිස් අවශ්‍යතා සපුරාලීම සඳහා බාටර් හුවමාරු ක්‍රමයෙන් ඇරඹී, ව්‍යාපාර, නිෂ්පාදන සාධක සහ ඇල්මැති පාර්ශවයන් දක්වා ගොඩනැගුණු මූලික ආර්ථික පදනම මෙම පාඩමෙන් ගවේෂණය කරමු.
+      </p>
+
+      <nav class="chapter-nav" aria-label="පරිච්ඡේද අංශ">
+        <button type="button" class="nav-jump" onclick="scrollToSection('sec-barter')"><span class="nav-jump-num">01</span> බාටර් ක්‍රමය</button>
+        <button type="button" class="nav-jump" onclick="scrollToSection('sec-business')"><span class="nav-jump-num">02</span> ව්‍යාපාර හා අරමුණු</button>
+        <button type="button" class="nav-jump" onclick="scrollToSection('sec-needs')"><span class="nav-jump-num">03</span> අවශ්‍යතා හා වුවමනා</button>
+        <button type="button" class="nav-jump" onclick="scrollToSection('sec-factors')"><span class="nav-jump-num">04</span> නිෂ්පාදන සාධක</button>
+        <button type="button" class="nav-jump" onclick="scrollToSection('sec-stakeholders')"><span class="nav-jump-num">05</span> ඇල්මැති පාර්ශව</button>
+        <button type="button" class="nav-jump" onclick="scrollToSection('sec-quiz')"><span class="nav-jump-num">06</span> දැනුම පරීක්ෂාව</button>
+      </nav>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="figure-label">ප්‍රධාන ව්‍යාපාර අරමුණු</div>
+          <div class="value">02</div>
+          <p class="muted-note">ලාභ ඉපැයීම හා පාරිභෝගික තෘප්තිය</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">නිෂ්පාදන සාධක</div>
+          <div class="value">04</div>
+          <p class="muted-note">භූමිය, ශ්‍රමය, ප්‍රාග්ධනය සහ ව්‍යවසාය</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">ඇල්මැති පාර්ශවයන්</div>
+          <div class="value">09</div>
+          <p class="muted-note">ව්‍යාපාරය හා සම්බන්ධ අභ්‍යන්තර හා බාහිර පාර්ශව</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: SPECIALIZATION & BARTER SYSTEM -->
+    <section id="sec-barter" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">ව්‍යාපාර පිළිබඳ මූලික පදනම</span>
+        </div>
+        <span class="warm-tag">බාටර් ක්‍රමය</span>
+      </div>
+
+      <h2 class="section-title">තනිව නිෂ්පාදනයේ සිට භාණ්ඩ හුවමාරු ක්‍රමය දක්වා</h2>
+
+      <div class="asymmetric-grid">
+        <div>
+          <p class="prose">
+            මිනිසාගේ පැවැත්ම සමාජයීය වශයෙන් දියුණු වන විට ඔහුගේ අවශ්‍යතා හා වුවමනා කෙමෙන් පුළුල් විය. එවිට ඔවුන්ට අවශ්‍ය සියලු ම දෑ තනිව නිෂ්පාදනය කර ගැනීම අපහසු කාර්යයක් බවට පත්විය.
+          </p>
+          <p class="prose">
+            මෙම ගැටලුවට විසඳුමක් ලෙස විවිධ පුද්ගලයෝ තමන්ගේ දක්ෂතාවය සහ තමන් සතු සම්පත් උපයෝගී කරගෙන තමන්ට වඩාත් හොඳින් නිපදවිය හැකි භාණ්ඩ පමණක් විශාල ප්‍රමාණයෙන් නිෂ්පාදනය කළහ. එම නිසා <strong>භාණ්ඩ අතිරික්තයක්</strong> බිහි වූ අතර එම අතිරික්තය අනෙකුත් පුද්ගලයන් සමඟ හුවමාරු කර ගනිමින් ඔවුන්ට අවශ්‍ය අනෙකුත් භාණ්ඩ ලබා ගත්හ.
+          </p>
+
+          <div class="aside-box">
+            <div class="aside-title">බාටර් ක්‍රමය (භාණ්ඩ හුවමාරු ක්‍රමය)</div>
+            <p class="prose" style="margin-bottom: 0;">
+              මුදල් භාවිතයට පෙර තමා සතු අතිරික්ත භාණ්ඩ වෙනත් අයෙකුගේ භාණ්ඩ සමඟ හුවමාරු කර ගැනීමයි.
+            </p>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-meta">අන්තර්ක්‍රියාකාරී අනුකරණය · හුවමාරු ක්‍රියාවලිය</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">අතිරික්ත භාණ්ඩ හුවමාරු කර බලන්න</h3>
+          <p class="muted-note" style="margin-bottom: var(--space-md);">
+            ඔබ සතු අතිරික්ත භාණ්ඩය තෝරා, ඔබට අවශ්‍ය භාණ්ඩය ඇති ගැමියා සමඟ මුදල් නොමැතිව හුවමාරු කරන්න.
+          </p>
+
+          <div class="control-row">
+            <div class="field-group">
+              <label for="barter-role-select" class="field-label">ඔබ නිපදවූ අතිරික්ත භාණ්ඩය හා අවශ්‍යතාව:</label>
+              <select id="barter-role-select" class="select-input" onchange="selectBarterScenario(this.value)">
+                <option value="0">සතු අතිරික්තය: සහල් — අවශ්‍ය දෙය: මැටි බඳුන්</option>
+                <option value="1">සතු අතිරික්තය: රෙදිපිළි — අවශ්‍ය දෙය: සහල්</option>
+                <option value="2">සතු අතිරික්තය: මැටි බඳුන් — අවශ්‍ය දෙය: රෙදිපිළි</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="barter-villagers" class="villager-list"></div>
+          <div id="barter-feedback" class="feedback-banner is-neutral">
+            ගැලපෙන හුවමාරු සහකරුවෙකු තෝරා "හුවමාරු කරන්න" බොත්තම ඔබන්න.
+          </div>
+        </div>
+      </div>
+
+      <div class="barter-flow" aria-label="බාටර් ක්‍රමය බිහිවීමේ පියවර">
+        <div class="flow-step" id="flow-1">
+          <div class="flow-step-num">01</div>
+          <div class="flow-step-title">දක්ෂතාව හා සම්පත් භාවිතය</div>
+        </div>
+        <div class="flow-step" id="flow-2">
+          <div class="flow-step-num">02</div>
+          <div class="flow-step-title">තෝරාගත් භාණ්ඩ විශාලව නිපදවීම</div>
+        </div>
+        <div class="flow-step" id="flow-3">
+          <div class="flow-step-num">03</div>
+          <div class="flow-step-title">භාණ්ඩ අතිරික්තයක් බිහිවීම</div>
+        </div>
+        <div class="flow-step" id="flow-4">
+          <div class="flow-step-num">04</div>
+          <div class="flow-step-title">අතිරික්තය හුවමාරු කර අවශ්‍යතා සපුරාලීම</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: WHAT IS A BUSINESS & OBJECTIVES -->
+    <section id="sec-business" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">ව්‍යාපාර අර්ථ දැක්වීම සහ අරමුණු</span>
+        </div>
+        <span class="slate-tag">ආර්ථික කටයුත්ත</span>
+      </div>
+
+      <h2 class="section-title">ව්‍යාපාරයක් යනු කුමක්ද සහ එහි අරමුණු මොනවාද?</h2>
+
+      <div class="aside-box" style="margin-bottom: var(--space-lg);">
+        <div class="aside-title">ව්‍යාපාරයක නිර්වචනය</div>
+        <p class="prose" style="margin-bottom: 0;">
+          මිනිස් අවශ්‍යතා සහ වුවමනා සපුරාලීම සඳහා භාණ්ඩ හා සේවා නිෂ්පාදනය හෝ සැපයීම ආශ්‍රිත ආර්ථික කටයුත්තකි.
+        </p>
+      </div>
+
+      <div class="asymmetric-grid-wide">
+        <div class="card-grid" style="grid-template-columns: minmax(0, 1fr);">
+          <div class="figure-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <h3 class="sub-title" style="margin: 0;">ප්‍රධාන අරමුණු</h3>
+              <span class="dossier-pill">මූලික අරමුණු</span>
+            </div>
+            <ul class="obj-list">
+              <li class="obj-item">
+                <span class="index-num">01</span>
+                <div>
+                  <strong>ලාභ ඉපැයීම</strong>
+                  <p class="muted-note">ව්‍යාපාරයේ පැවැත්ම හා වර්ධනය උදෙසා ආදායම් මඟින් ලාභ උපයා ගැනීම.</p>
+                </div>
+              </li>
+              <li class="obj-item">
+                <span class="index-num">02</span>
+                <div>
+                  <strong>පාරිභෝගික තෘප්තිය ඉහළ නැංවීම</strong>
+                  <p class="muted-note">පාරිභෝගික අවශ්‍යතා හා වුවමනා නිසි පරිදි සපුරාලමින් තෘප්තිමත් කිරීම.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <h3 class="sub-title" style="margin: 0;">උප අරමුණු / ඉලක්ක</h3>
+              <span class="warm-tag">සහායක ඉලක්ක</span>
+            </div>
+            <ul class="obj-list">
+              <li class="obj-item">
+                <span class="index-num">01</span>
+                <span><strong>භාණ්ඩ හා සේවාවල ගුණාත්මකභාවය ඉහළ නැංවීම</strong></span>
+              </li>
+              <li class="obj-item">
+                <span class="index-num">02</span>
+                <span><strong>රැකියා උත්පාදනය</strong></span>
+              </li>
+              <li class="obj-item">
+                <span class="index-num">03</span>
+                <span><strong>සේවක සුභසාධනය</strong></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-meta">ව්‍යාපාර අරමුණු අතර අන්තර් සම්බන්ධය</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">ප්‍රධාන අරමුණු හා උප අරමුණු බැඳෙන ආකාරය</h3>
+          <svg viewBox="0 0 520 330" class="svg-box" role="img" aria-label="ව්‍යාපාර අරමුණු සම්බන්ධතා සටහන">
+            <!-- Connecting lines -->
+            <line x1="145" y1="75" x2="145" y2="128" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="375" y1="75" x2="375" y2="128" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="145" y1="128" x2="375" y2="128" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="260" y1="128" x2="260" y2="182" stroke="var(--secondary)" stroke-width="2" />
+            <line x1="90" y1="225" x2="90" y2="255" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <line x1="260" y1="225" x2="260" y2="255" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <line x1="430" y1="225" x2="430" y2="255" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <line x1="90" y1="225" x2="430" y2="225" stroke="var(--outline-variant)" stroke-width="1.5" />
+
+            <!-- Primary objective 1 -->
+            <rect x="35" y="20" width="220" height="58" rx="6" fill="var(--secondary)" />
+            <text x="145" y="54" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans Sinhala, sans-serif" font-size="14" font-weight="700">ලාභ ඉපැයීම</text>
+
+            <!-- Primary objective 2 -->
+            <rect x="265" y="20" width="220" height="58" rx="6" fill="var(--data-3)" />
+            <text x="375" y="54" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans Sinhala, sans-serif" font-size="14" font-weight="700">පාරිභෝගික තෘප්තිය</text>
+
+            <!-- Core Hub -->
+            <rect x="135" y="160" width="250" height="44" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="260" y="187" text-anchor="middle" fill="var(--on-primary-container)" font-family="Noto Sans Sinhala, sans-serif" font-size="13.5" font-weight="700">ව්‍යාපාරයේ උප අරමුණු / ඉලක්ක</text>
+
+            <!-- Sub-objectives -->
+            <rect x="16" y="255" width="148" height="58" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="90" y="280" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans Sinhala, sans-serif" font-size="12" font-weight="600">ගුණාත්මකභාවය</text>
+            <text x="90" y="298" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans Sinhala, sans-serif" font-size="11">ඉහළ නැංවීම</text>
+
+            <rect x="186" y="255" width="148" height="58" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="260" y="288" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" font-weight="600">රැකියා උත්පාදනය</text>
+
+            <rect x="356" y="255" width="148" height="58" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="430" y="288" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" font-weight="600">සේවක සුභසාධනය</text>
+          </svg>
+          <p class="muted-note" style="margin-top: var(--space-sm);">
+            උප අරමුණු ඉටු කිරීමෙන් පාරිභෝගික තෘප්තිය වැඩි වන අතර එය දිගුකාලීන ලාභ ඉපැයීමට මඟ පාදයි.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: NEEDS VS WANTS & GOODS VS SERVICES -->
+    <section id="sec-needs" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">මූලික සංකල්ප සංසන්දනය</span>
+        </div>
+        <span class="warm-tag">අවශ්‍යතා · වුවමනා · භාණ්ඩ · සේවා</span>
+      </div>
+
+      <h2 class="section-title">අවශ්‍යතා සහ වුවමනා හඳුනාගෙන භාණ්ඩ හා සේවා වෙන්කරමු</h2>
+
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 class="sub-title" style="margin: 0;">අවශ්‍යතා</h3>
+            <span class="slate-tag">අනිවාර්ය දේ</span>
+          </div>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            ජීවත් වීම සඳහා අනිවාර්යයෙන්ම සපුරා ගත යුතු දේ වේ.
+          </p>
+          <p class="muted-note"><strong>උදාහරණ:</strong> ආහාර, ඇඳුම්, නිවාස, සෞඛ්‍යය</p>
+          <ul class="char-list">
+            <li>අත්‍යවශ්‍ය වීම</li>
+            <li>සැමට පොදු වීම</li>
+            <li>ව්‍යාපාරිකයන්ට නිර්මාණය කළ නොහැකි වීම</li>
+            <li>සීමිත වීම</li>
+          </ul>
+        </div>
+
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 class="sub-title" style="margin: 0;">වුවමනා</h3>
+            <span class="warm-tag">විවිධ ආකාර</span>
+          </div>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            අවශ්‍යතා සපුරා ගන්නා විවිධ ආකාර වේ.
+          </p>
+          <p class="muted-note"><strong>උදාහරණය:</strong> ආහාර අවශ්‍යතාවයට බත්, කේක් හෝ අයිස්ක්‍රීම් ගැනීම</p>
+          <ul class="char-list">
+            <li>අත්‍යවශ්‍ය නොවීම</li>
+            <li>විවිධ වීම</li>
+            <li>ව්‍යාපාරිකයන්ට නිර්මාණය කළ හැකි වීම</li>
+            <li>සංකීර්ණ හා අසීමිත වීම</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-grid" style="margin-bottom: var(--space-xl);">
+        <div class="figure-card">
+          <h3 class="sub-title">භාණ්ඩ නිෂ්පාදන ව්‍යාපාර</h3>
+          <p class="prose">
+            ස්පර්ශ කළ හැකි භෞතික පැවැත්මක් ඇති දේ නිපදවීම.
+          </p>
+          <p class="muted-note"><strong>උදාහරණ:</strong> මෝටර් රථ, ජංගම දුරකථන, ගෘහ භාණ්ඩ</p>
+        </div>
+        <div class="figure-card">
+          <h3 class="sub-title">සේවා සැපයීමේ ව්‍යාපාර</h3>
+          <p class="prose">
+            පාරිභෝගිකයන් වෙනුවෙන් ඉටුකරන ක්‍රියාවලි වේ.
+          </p>
+          <p class="muted-note"><strong>උදාහරණ:</strong> බැංකු, රක්ෂණ, අධ්‍යාපන ආයතන, රූපලාවන්‍යාගාර</p>
+        </div>
+      </div>
+
+      <!-- Interactive Concept Classifier -->
+      <div class="figure-card card-wrapper">
+        <div class="dossier-meta">අන්තර්ක්‍රියාකාරී වර්ගීකරණ අභ්‍යාසය</div>
+        <h3 class="sub-title" style="margin-top: var(--space-xs);">පහත අයිතම නිවැරදිව වර්ග කරන්න</h3>
+
+        <div class="classifier-tabs" role="tablist" aria-label="වර්ගීකරණ කාණ්ඩ">
+          <button type="button" class="btn btn-secondary is-active" id="tab-nw" onclick="setClassifierMode('nw')">
+            අවශ්‍යතා ද? වුවමනා ද?
+          </button>
+          <button type="button" class="btn btn-secondary" id="tab-gs" onclick="setClassifierMode('gs')">
+            භාණ්ඩ ද? සේවා ද?
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="resetClassifier()">
+            නැවත සකසන්න
+          </button>
+        </div>
+
+        <div id="classifier-grid" class="container-two-col"></div>
+        <div id="classifier-summary" class="feedback-banner is-neutral">
+          පහත එක් එක් අයිතමය සඳහා ගැලපෙන වර්ගය තෝරා ක්ෂණික පැහැදිලි කිරීම බලන්න.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: FACTORS OF PRODUCTION -->
+    <section id="sec-factors" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">නිෂ්පාදන ක්‍රියාවලිය</span>
+        </div>
+        <span class="slate-tag">නිෂ්පාදන සාධක</span>
+      </div>
+
+      <h2 class="section-title">නිෂ්පාදන සාධක හතර එකට ක්‍රියා කරන ආකාරය</h2>
+      <p class="prose">
+        භාණ්ඩ හා සේවා නිෂ්පාදනය සඳහා භූමිය, ශ්‍රමය, ප්‍රාග්ධනය සහ ව්‍යවසාය යන මූලික සාධක හතර අත්‍යවශ්‍ය වේ. පහත සාධකයක් තෝරා එහි කාර්යභාරය විමසන්න.
+      </p>
+
+      <div class="asymmetric-grid">
+        <div>
+          <div class="factor-selector-grid" role="group" aria-label="නිෂ්පාදන සාධක">
+            <button type="button" class="factor-btn is-active" id="fbtn-land" onclick="selectFactor('land')">
+              <span class="index-num">01</span>
+              <strong>භූමිය</strong>
+              <span class="muted-note">ස්වාභාවික සම්පත්</span>
+            </button>
+            <button type="button" class="factor-btn" id="fbtn-labour" onclick="selectFactor('labour')">
+              <span class="index-num">02</span>
+              <strong>ශ්‍රමය</strong>
+              <span class="muted-note">කායික හා මානසික දායකත්වය</span>
+            </button>
+            <button type="button" class="factor-btn" id="fbtn-capital" onclick="selectFactor('capital')">
+              <span class="index-num">03</span>
+              <strong>ප්‍රාග්ධනය</strong>
+              <span class="muted-note">මිනිසා නිපදවූ ආධාරක</span>
+            </button>
+            <button type="button" class="factor-btn" id="fbtn-enterprise" onclick="selectFactor('enterprise')">
+              <span class="index-num">04</span>
+              <strong>ව්‍යවසාය</strong>
+              <span class="muted-note">සංවිධානය හා අවදානම දැරීම</span>
+            </button>
+          </div>
+
+          <div id="factor-detail" class="figure-card" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-meta">නිෂ්පාදන සාධක සංවිධාන සටහන</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">සටහනේ කොටසක් මත ක්ලික් කරන්න</h3>
+          <svg viewBox="0 0 460 320" class="svg-box" role="img" aria-label="නිෂ්පාදන සාධක හතර අන්තර්ක්‍රියාකාරී සටහන">
+            <!-- Arrows from Enterprise to Land, Labour, Capital -->
+            <line x1="230" y1="86" x2="85" y2="178" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="230" y1="86" x2="230" y2="178" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="230" y1="86" x2="375" y2="178" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <!-- Arrows to Final Output -->
+            <line x1="85" y1="242" x2="230" y2="270" stroke="var(--secondary)" stroke-width="1.5" />
+            <line x1="230" y1="242" x2="230" y2="270" stroke="var(--secondary)" stroke-width="1.5" />
+            <line x1="375" y1="242" x2="230" y2="270" stroke="var(--secondary)" stroke-width="1.5" />
+
+            <!-- Enterprise Node (Top Organizer) -->
+            <g class="svg-node" id="svg-enterprise" onclick="selectFactor('enterprise')">
+              <rect x="115" y="20" width="230" height="66" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+              <text x="230" y="47" text-anchor="middle" fill="var(--on-primary-container)" font-family="Noto Sans Sinhala, sans-serif" font-size="14" font-weight="700">04. ව්‍යවසාය</text>
+              <text x="230" y="69" text-anchor="middle" fill="var(--on-primary-container)" font-family="Noto Sans Sinhala, sans-serif" font-size="11.5" font-weight="600">සාධක සංවිධානය හා අවදානම දැරීම</text>
+            </g>
+
+            <!-- Land Node -->
+            <g class="svg-node" id="svg-land" onclick="selectFactor('land')">
+              <rect x="16" y="178" width="136" height="64" rx="6" fill="var(--data-3)" stroke="var(--outline)" stroke-width="2" />
+              <text x="84" y="206" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans Sinhala, sans-serif" font-size="13.5" font-weight="700">01. භූමිය</text>
+              <text x="84" y="226" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans Sinhala, sans-serif" font-size="11">ස්වාභාවික සම්පත්</text>
+            </g>
+
+            <!-- Labour Node -->
+            <g class="svg-node" id="svg-labour" onclick="selectFactor('labour')">
+              <rect x="162" y="178" width="136" height="64" rx="6" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2" />
+              <text x="230" y="206" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans Sinhala, sans-serif" font-size="13.5" font-weight="700">02. ශ්‍රමය</text>
+              <text x="230" y="226" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans Sinhala, sans-serif" font-size="11">කායික හා මානසික</text>
+            </g>
+
+            <!-- Capital Node -->
+            <g class="svg-node" id="svg-capital" onclick="selectFactor('capital')">
+              <rect x="308" y="178" width="136" height="64" rx="6" fill="var(--data-4)" stroke="var(--outline)" stroke-width="2" />
+              <text x="376" y="206" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans Sinhala, sans-serif" font-size="13.5" font-weight="700">03. ප්‍රාග්ධනය</text>
+              <text x="376" y="226" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans Sinhala, sans-serif" font-size="11">යන්ත්‍ර, මුදල්, ගොඩනැගිලි</text>
+            </g>
+
+            <!-- Result Bar -->
+            <rect x="95" y="270" width="270" height="36" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="230" y="293" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans Sinhala, sans-serif" font-size="12.5" font-weight="700">භාණ්ඩ හා සේවා නිෂ්පාදනය</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: STAKEHOLDERS -->
+    <section id="sec-stakeholders" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">ඇල්මැති පාර්ශවයන් (Stakeholders)</span>
+        </div>
+        <span class="warm-tag">පාර්ශව 09 · අපේක්ෂා හා දායකත්ව</span>
+      </div>
+
+      <h2 class="section-title">ව්‍යාපාරය හා බැඳුණු ඇල්මැති පාර්ශව නවය</h2>
+      <p class="prose">
+        <strong>ඇල්මැති පාර්ශවයන්</strong> යනු ව්‍යාපාරයක කටයුතු පිළිබඳව උනන්දුවක් හෝ සම්බන්ධතාවයක් දක්වන පාර්ශවයන් ය. පහතින් එක් එක් පාර්ශවය තෝරා ඔවුන්ගේ කාර්යභාරය, ව්‍යාපාරයෙන් ඇති අපේක්ෂා සහ ව්‍යාපාරයට ලබාදෙන දායකත්වය පරීක්ෂා කරන්න.
+      </p>
+
+      <div class="filter-pills" role="group" aria-label="පාර්ශව පෙරහන">
+        <button type="button" class="btn btn-secondary pill-btn is-active" id="sh-filter-all" onclick="filterStakeholders('all')">සියලුම පාර්ශව (09)</button>
+        <button type="button" class="btn btn-secondary pill-btn" id="sh-filter-internal" onclick="filterStakeholders('internal')">අභ්‍යන්තර පාර්ශව (03)</button>
+        <button type="button" class="btn btn-secondary pill-btn" id="sh-filter-external" onclick="filterStakeholders('external')">බාහිර පාර්ශව (06)</button>
+        <button type="button" class="btn btn-secondary pill-btn" id="sh-filter-contrib" onclick="filterStakeholders('contrib')">විශේෂ දායකත්ව දක්වන (05)</button>
+      </div>
+
+      <div id="stakeholder-chips" class="stakeholder-chip-grid"></div>
+
+      <div class="asymmetric-grid-wide">
+        <div class="figure-card">
+          <div class="dossier-meta">ඇල්මැති පාර්ශව පරිසර පද්ධතිය</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">පාර්ශවයක් තෝරා සම්බන්ධතාව බලන්න</h3>
+          <svg id="stakeholder-svg" viewBox="0 0 480 380" class="svg-box" role="img" aria-label="ඇල්මැති පාර්ශව නවය සහ ව්‍යාපාරය අතර සම්බන්ධතා සටහන"></svg>
+        </div>
+
+        <div id="stakeholder-detail" class="figure-card"></div>
+      </div>
+
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="sub-title">ප්‍රධාන ඇල්මැති පාර්ශවයන් ව්‍යාපාරයට ලබාදෙන දායකත්වය</h3>
+        <div class="table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>පාර්ශවය</th>
+                <th>ව්‍යාපාරය වෙත ලබාදෙන දායකත්වය</th>
+                <th>ව්‍යාපාරයෙන් ඇති ප්‍රධාන අපේක්ෂා</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>අයිතිකරුවෝ</strong></td>
+                <td>ප්‍රමාණවත් ප්‍රාග්ධනය ලබා දීම, කැපවීමෙන් කටයුතු කිරීම සහ සුපරීක්ෂණය</td>
+                <td>ආයෝජන සුරක්ෂිතතාව, ප්‍රමාණවත් ලාභ ලැබීම සහ ව්‍යාපාරික වර්ධනය</td>
+              </tr>
+              <tr>
+                <td><strong>කළමනාකරුවෝ</strong></td>
+                <td>සැලසුම් ක්‍රියාත්මක කිරීම සහ නිවැරදි තීරණ ගැනීම</td>
+                <td>කළමනාකරණ තීරණ ක්‍රියාත්මක කිරීම, රැකියා වර්ධනය සහ තෘප්තිය</td>
+              </tr>
+              <tr>
+                <td><strong>සේවකයෝ</strong></td>
+                <td>පැවරුණු රාජකාරි ඉටු කිරීම සහ ඵලදායිතාව ඉහළ නැංවීම</td>
+                <td>සාධාරණ වැටුප් සහ රැකියා සුරක්ෂිතතාව</td>
+              </tr>
+              <tr>
+                <td><strong>සැපයුම්කරුවෝ</strong></td>
+                <td>ගුණාත්මක අමුද්‍රව්‍ය වේලාවට සැපයීම</td>
+                <td>අඛණ්ඩ ඇණවුම් ලබා ගැනීම සහ නිසි වේලාවට මුදල් ලැබීම</td>
+              </tr>
+              <tr>
+                <td><strong>රජය</strong></td>
+                <td>හිතකර ව්‍යාපාරික දිරි ගැන්වීම් ලබා දීම</td>
+                <td>නිසි බදු ආදායම් ලබා ගැනීම, රැකියා උත්පාදනය සහ ජාතික නිෂ්පාදනය වර්ධනය කිරීම</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: SELF-CHECK QUIZ -->
+    <section id="sec-quiz" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">පාඩම ස්වයං ඇගයීම</span>
+        </div>
+        <span class="dossier-pill">ප්‍රශ්න 06</span>
+      </div>
+
+      <h2 class="section-title">පරිච්ඡේදය පිළිබඳ ඔබේ දැනුම පරීක්ෂා කරන්න</h2>
+
+      <div class="quiz-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <span id="quiz-progress" class="dossier-meta">ප්‍රශ්නය 1 / 6</span>
+          <span id="quiz-score-badge" class="slate-tag">ලකුණු: 0 / 6</span>
+        </div>
+
+        <h3 id="quiz-question" class="sub-title" style="margin: 0;"></h3>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="feedback-banner is-neutral" style="display: none;"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; align-items: center;">
+          <div style="display: flex; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="prevQuizQuestion()">පෙර ප්‍රශ්නය</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()">ඊළඟ ප්‍රශ්නය</button>
+          </div>
+          <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">නැවත අරඹන්න</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="chapter-footer">
+      <div>මූලාශ්‍රය: 10 ශ්‍රේණිය වාණිජ්‍යය — 01 වන පරිච්ඡේදය (ව්‍යාපාර පසුබිම)</div>
+      <div>සියලු කරුණු මූලාශ්‍ර පාඨය මත පදනම්ව සකසන ලදී.</div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================
+    // 01. BARTER SIMULATOR DATA & HANDLERS
+    // =========================================================
+    const barterScenarios = [
+      {
+        have: `සහල් අතිරික්තය`,
+        need: `මැටි බඳුන්`,
+        villagers: [
+          { name: `කමල් (වඩු කාර්මික)`, has: `ලී ගෘහ භාණ්ඩ`, wants: `රෙදිපිළි`, match: false },
+          { name: `නිමල් (කුඹල් කාර්මික)`, has: `මැටි බඳුන්`, wants: `සහල්`, match: true },
+          { name: `මාලා (පෙහෙකරු)`, has: `රෙදිපිළි`, wants: `මැටි බඳුන්`, match: false }
+        ]
+      },
+      {
+        have: `රෙදිපිළි අතිරික්තය`,
+        need: `සහල්`,
+        villagers: [
+          { name: `සුනිල් (ගොවි මහතා)`, has: `සහල්`, wants: `රෙදිපිළි`, match: true },
+          { name: `නිමල් (කුඹල් කාර්මික)`, has: `මැටි බඳුන්`, wants: `ලී ගෘහ භාණ්ඩ`, match: false },
+          { name: `සරත් (කම්මල්කරු)`, has: `කෘෂි උපකරණ`, wants: `සහල්`, match: false }
+        ]
+      },
+      {
+        have: `මැටි බඳුන් අතිරික්තය`,
+        need: `රෙදිපිළි`,
+        villagers: [
+          { name: `සුනිල් (ගොවි මහතා)`, has: `සහල්`, wants: `කෘෂි උපකරණ`, match: false },
+          { name: `සරත් (කම්මල්කරු)`, has: `කෘෂි උපකරණ`, wants: `සහල්`, match: false },
+          { name: `මාලා (පෙහෙකරු)`, has: `රෙදිපිළි`, wants: `මැටි බඳුන්`, match: true }
+        ]
+      }
+    ];
+
+    let currentBarterIdx = 0;
+
+    function selectBarterScenario(idxStr) {
+      currentBarterIdx = parseInt(idxStr, 10) || 0;
+      renderBarterScenario(-1);
+    }
+
+    function attemptBarterTrade(villagerIdx) {
+      renderBarterScenario(villagerIdx);
+    }
+
+    function renderBarterScenario(clickedVillagerIdx) {
+      const sc = barterScenarios[currentBarterIdx];
+      const container = document.getElementById('barter-villagers');
+      const feedback = document.getElementById('barter-feedback');
+      if (!container || !feedback || !sc) return;
+
+      container.innerHTML = sc.villagers.map(function(v, i) {
+        let stateClass = '';
+        if (clickedVillagerIdx === i) {
+          stateClass = v.match ? ' is-match' : ' is-mismatch';
+        }
+        return `
+          <div class="villager-card${stateClass}">
+            <div>
+              <strong>${v.name}</strong>
+              <div class="muted-note">සතු අතිරික්තය: ${v.has} · අවශ්‍ය දෙය: ${v.wants}</div>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="attemptBarterTrade(${i})">
+              හුවමාරු කරන්න
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      for (let f = 1; f <= 4; f++) {
+        const stepEl = document.getElementById('flow-' + f);
+        if (stepEl) stepEl.classList.remove('is-highlighted');
+      }
+
+      if (clickedVillagerIdx >= 0) {
+        const chosen = sc.villagers[clickedVillagerIdx];
+        if (chosen && chosen.match) {
+          feedback.className = 'feedback-banner is-success';
+          feedback.textContent = `සාර්ථක හුවමාරුවකි! ඔබ සතු ${sc.have} ලබා දී ${chosen.name} වෙතින් ${sc.need} ලබා ගත්තේය. මුදල් භාවිතයට පෙර බාටර් ක්‍රමය ක්‍රියාත්මක වූයේ මේ ආකාරයටයි.`;
+          for (let f = 1; f <= 4; f++) {
+            const stepEl = document.getElementById('flow-' + f);
+            if (stepEl) stepEl.classList.add('is-highlighted');
+          }
+        } else if (chosen) {
+          feedback.className = 'feedback-banner is-warn';
+          feedback.textContent = `හුවමාරුව අසාර්ථකයි — ${chosen.name} සතු වන්නේ ${chosen.has} වන අතර ඔහුට/ඇයට අවශ්‍ය වන්නේ ${chosen.wants} පමණි. ගැලපෙන අනෙක් ගැමියා පරීක්ෂා කරන්න.`;
+        }
+      } else {
+        feedback.className = 'feedback-banner is-neutral';
+        feedback.textContent = `ගැලපෙන හුවමාරු සහකරුවෙකු තෝරා "හුවමාරු කරන්න" බොත්තම ඔබන්න.`;
+      }
+    }
+
+    // =========================================================
+    // 03. NEEDS VS WANTS & GOODS VS SERVICES CLASSIFIER
+    // =========================================================
+    const classifierData = {
+      nw: {
+        optA: { key: 'need', label: `අවශ්‍යතාවයක්` },
+        optB: { key: 'want', label: `වුවමනාවක්` },
+        items: [
+          { id: 'nw1', title: `ආහාර`, answer: 'need', reason: `ජීවත් වීම සඳහා අනිවාර්යයෙන්ම සපුරා ගත යුතු මූලික අවශ්‍යතාවයකි.` },
+          { id: 'nw2', title: `අයිස්ක්‍රීම්`, answer: 'want', reason: `ආහාර අවශ්‍යතාවය සපුරා ගන්නා විවිධ ආකාරයක් බැවින් වුවමනාවකි.` },
+          { id: 'nw3', title: `නිවාස`, answer: 'need', reason: `සැමට පොදු වූ, ජීවත් වීමට අත්‍යවශ්‍ය මූලික අවශ්‍යතාවයකි.` },
+          { id: 'nw4', title: `කේක්`, answer: 'want', reason: `ව්‍යාපාරිකයන්ට නිර්මාණය කළ හැකි, අත්‍යවශ්‍ය නොවන වුවමනාවකි.` }
+        ]
+      },
+      gs: {
+        optA: { key: 'good', label: `භාණ්ඩ නිෂ්පාදන` },
+        optB: { key: 'service', label: `සේවා සැපයීමේ` },
+        items: [
+          { id: 'gs1', title: `මෝටර් රථ`, answer: 'good', reason: `ස්පර්ශ කළ හැකි භෞතික පැවැත්මක් ඇති බැවින් භාණ්ඩ නිෂ්පාදන ව්‍යාපාරයකි.` },
+          { id: 'gs2', title: `බැංකු`, answer: 'service', reason: `පාරිභෝගිකයන් වෙනුවෙන් ඉටුකරන ක්‍රියාවලියක් බැවින් සේවා සැපයීමේ ව්‍යාපාරයකි.` },
+          { id: 'gs3', title: `ජංගම දුරකථන`, answer: 'good', reason: `භෞතිකව ස්පර්ශ කළ හැකි නිෂ්පාදනයක් බැවින් භාණ්ඩයකි.` },
+          { id: 'gs4', title: `රූපලාවන්‍යාගාර`, answer: 'service', reason: `පාරිභෝගිකයන් වෙනුවෙන් ඉටුකරන ක්‍රියාවලියක් බැවින් සේවා ව්‍යාපාරයකි.` }
+        ]
+      }
+    };
+
+    let classifierMode = 'nw';
+    const classifierAnswers = {};
+
+    function setClassifierMode(mode) {
+      classifierMode = mode;
+      const tabNw = document.getElementById('tab-nw');
+      const tabGs = document.getElementById('tab-gs');
+      if (tabNw) tabNw.classList.toggle('is-active', mode === 'nw');
+      if (tabGs) tabGs.classList.toggle('is-active', mode === 'gs');
+      renderClassifier();
+    }
+
+    function answerClassifier(itemId, choice) {
+      classifierAnswers[itemId] = choice;
+      renderClassifier();
+    }
+
+    function resetClassifier() {
+      const items = classifierData[classifierMode].items;
+      items.forEach(function(it) {
+        delete classifierAnswers[it.id];
+      });
+      renderClassifier();
+    }
+
+    function renderClassifier() {
+      const grid = document.getElementById('classifier-grid');
+      const summary = document.getElementById('classifier-summary');
+      const config = classifierData[classifierMode];
+      if (!grid || !summary || !config) return;
+
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      grid.innerHTML = config.items.map(function(item) {
+        const picked = classifierAnswers[item.id];
+        let feedbackHtml = '';
+        if (picked) {
+          answeredCount++;
+          const isOk = picked === item.answer;
+          if (isOk) correctCount++;
+          feedbackHtml = `<div class="feedback-banner ${isOk ? 'is-success' : 'is-warn'}" style="margin-top: 0;">${isOk ? 'නිවැරදියි — ' : 'නැවත සිතන්න — '}${item.reason}</div>`;
+        }
+        return `
+          <div class="classifier-item-card">
+            <strong>${item.title}</strong>
+            <div class="classifier-actions">
+              <button type="button" class="btn btn-secondary ${picked === config.optA.key ? 'is-active' : ''}" onclick="answerClassifier('${item.id}', '${config.optA.key}')">${config.optA.label}</button>
+              <button type="button" class="btn btn-secondary ${picked === config.optB.key ? 'is-active' : ''}" onclick="answerClassifier('${item.id}', '${config.optB.key}')">${config.optB.label}</button>
+            </div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join('');
+
+      if (answeredCount === config.items.length) {
+        summary.className = correctCount === config.items.length ? 'feedback-banner is-success' : 'feedback-banner is-neutral';
+        summary.textContent = `සියලු අයිතම වර්ග කර අවසන්: නිවැරදි පිළිතුරු ${correctCount} / ${config.items.length}`;
+      } else {
+        summary.className = 'feedback-banner is-neutral';
+        summary.textContent = `මෙම කොටසේ අයිතම ${config.items.length}න් ${answeredCount}ක් වර්ග කර ඇත.`;
+      }
+    }
+
+    // =========================================================
+    // 04. FACTORS OF PRODUCTION EXPLORER
+    // =========================================================
+    const factorsData = {
+      land: {
+        num: `01`,
+        name: `භූමිය`,
+        def: `සොබාදහමෙන් ලැබී ඇති සියලුම සම්පත් භූමිය ලෙස හැඳින්වේ.`,
+        examples: `ඛනිජ, වනාන්තර, පස`,
+        scenario: `උදාහරණයක් ලෙස බේකරි හෝ කෘෂි ව්‍යාපාරයකදී ඉඩම, පිරිසිදු ජලය සහ ස්වාභාවික අමුද්‍රව්‍ය භූමිය යටතට ගැනේ.`
+      },
+      labour: {
+        num: `02`,
+        name: `ශ්‍රමය`,
+        def: `නිෂ්පාදනය සඳහා යොදවන කායික හා මානසික දායකත්වයයි.`,
+        examples: `කම්කරු සේවාව, ඉංජිනේරුවන්ගේ හා කළමනාකරුවන්ගේ බුද්ධිමය දායකත්වය`,
+        scenario: `භාණ්ඩ නිපදවීමේදී ශාරීරික ශක්තිය මෙන්ම සැලසුම් කිරීමේ මානසික ශ්‍රමය ද අත්‍යවශ්‍ය වේ.`
+      },
+      capital: {
+        num: `03`,
+        name: `ප්‍රාග්ධනය`,
+        def: `නිෂ්පාදනයට උදව් වන මිනිසා විසින් නිපදවන ලද දේ ප්‍රාග්ධනය වේ.`,
+        examples: `යන්ත්‍ර සූත්‍ර, ගොඩනැගිලි, මුදල්`,
+        scenario: `ස්වාභාවික සම්පත් මෙන් නොව, ප්‍රාග්ධනය යනු නිෂ්පාදන ක්‍රියාවලිය පහසු කිරීමට මිනිසා විසින්ම සකස් කරගත් මෙවලම් හා සම්පත් ය.`
+      },
+      enterprise: {
+        num: `04`,
+        name: `ව්‍යවසාය`,
+        def: `භූමිය, ශ්‍රමය, ප්‍රාග්ධනය යන සාධක සංවිධානය කරමින්, අවදානම දරමින් ව්‍යාපාරයක් ඇරඹීම සහ පවත්වාගෙන යාමයි.`,
+        examples: `නව ව්‍යාපාරයක් ආරම්භ කර අවදානම කළමනාකරණය කරන ව්‍යවසායකයා`,
+        scenario: `අනෙක් සාධක තුන නිවැරදිව එකලස් කර ආර්ථික කටයුත්ත මෙහෙයවන්නේ ව්‍යවසාය මඟිනි.`
+      }
+    };
+
+    function selectFactor(factorKey) {
+      const f = factorsData[factorKey];
+      const detailEl = document.getElementById('factor-detail');
+      if (!f || !detailEl) return;
+
+      ['land', 'labour', 'capital', 'enterprise'].forEach(function(k) {
+        const btn = document.getElementById('fbtn-' + k);
+        if (btn) btn.classList.toggle('is-active', k === factorKey);
+
+        const svgGroup = document.getElementById('svg-' + k);
+        if (svgGroup) {
+          svgGroup.style.opacity = k === factorKey ? '1' : '0.68';
+        }
+      });
+
+      detailEl.innerHTML = `
+        <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="index-num">${f.num}</span>
+          <h3 class="sub-title" style="margin: 0;">${f.name}</h3>
+        </div>
+        <p class="prose" style="margin-bottom: var(--space-sm);">${f.def}</p>
+        <div class="detail-block" style="margin-bottom: var(--space-sm);">
+          <div class="figure-label">මූලාශ්‍ර උදාහරණ</div>
+          <strong>${f.examples}</strong>
+        </div>
+        <p class="muted-note">${f.scenario}</p>
+      `;
+    }
+
+    // =========================================================
+    // 05. STAKEHOLDERS INTERACTIVE ECOSYSTEM
+    // =========================================================
+    const stakeholdersData = [
+      {
+        id: 'owners',
+        name: `අයිතිකරුවෝ`,
+        group: 'internal',
+        hasContrib: true,
+        role: `ව්‍යාපාරයට සම්පත් සපයන, එය හිමි තනි පුද්ගලයෙක් හෝ කණ්ඩායමක්.`,
+        expectations: `ආයෝජන සුරක්ෂිතතාව, ප්‍රමාණවත් ලාභ ලැබීම සහ ව්‍යාපාරික වර්ධනය.`,
+        contribution: `ප්‍රමාණවත් ප්‍රාග්ධනය ලබා දීම, කැපවීමෙන් කටයුතු කිරීම සහ සුපරීක්ෂණය.`
+      },
+      {
+        id: 'managers',
+        name: `කළමනාකරුවෝ`,
+        group: 'internal',
+        hasContrib: true,
+        role: `ව්‍යාපාරය මෙහෙයවන සහ අයිතිකරුවන්ගේ තීරණ ක්‍රියාත්මක කරන පිරිස.`,
+        expectations: `කළමනාකරණ තීරණ ක්‍රියාත්මක කිරීම, රැකියා වර්ධනය සහ තෘප්තිය.`,
+        contribution: `සැලසුම් ක්‍රියාත්මක කිරීම සහ නිවැරදි තීරණ ගැනීම.`
+      },
+      {
+        id: 'employees',
+        name: `සේවකයෝ`,
+        group: 'internal',
+        hasContrib: true,
+        role: `ව්‍යාපාරික කාර්යයන් ඉටු කරන පුද්ගලයින්.`,
+        expectations: `සාධාරණ වැටුප් සහ රැකියා සුරක්ෂිතතාව.`,
+        contribution: `පැවරුණු රාජකාරි ඉටු කිරීම සහ ඵලදායිතාව ඉහළ නැංවීම.`
+      },
+      {
+        id: 'customers',
+        name: `ගනුදෙනුකරුවෝ`,
+        group: 'external',
+        hasContrib: false,
+        role: `පරිභෝජනයට හෝ නැවත විකිණීමට භාණ්ඩ හා සේවා මිලදී ගන්නන්.`,
+        expectations: `සාධාරණ මිලකට ගුණාත්මක නිෂ්පාදන ලබා ගැනීම.`,
+        contribution: `භාණ්ඩ හා සේවා මිලදී ගැනීමෙන් ව්‍යාපාරයට ආදායම් සලසා දීම.`
+      },
+      {
+        id: 'suppliers',
+        name: `සැපයුම්කරුවෝ`,
+        group: 'external',
+        hasContrib: true,
+        role: `අමුද්‍රව්‍ය, ප්‍රවාහන ආදී විවිධ අවශ්‍යතා සපයන්නන්.`,
+        expectations: `අඛණ්ඩ ඇණවුම් ලබා ගැනීම සහ නිසි වේලාවට මුදල් ලැබීම.`,
+        contribution: `ගුණාත්මක අමුද්‍රව්‍ය වේලාවට සැපයීම.`
+      },
+      {
+        id: 'competitors',
+        name: `තරගකරුවෝ`,
+        group: 'external',
+        hasContrib: false,
+        role: `සමාන භාණ්ඩ හෝ සේවා නිෂ්පාදනය හා අලෙවි කරන්නන්.`,
+        expectations: `තම නිෂ්පාදනවල මිල තීරණය කිරීම සහ තරගකාරීත්වයට මුහුණ දීම.`,
+        contribution: `සාධාරණ තරගකාරීත්වය තුළින් ගුණාත්මකභාවය හා නවෝත්පාදනය දිරිමත් වීම.`
+      },
+      {
+        id: 'finance',
+        name: `මූල්‍ය ආයතන`,
+        group: 'external',
+        hasContrib: false,
+        role: `ණය සහ උපදෙස් සේවා සපයන බැංකු හා අනෙකුත් ආයතන.`,
+        expectations: `ලබාදුන් ණය අයකර ගැනීම සහ තවදුරටත් ණය සැපයීම.`,
+        contribution: `ව්‍යාපාර කටයුතු සඳහා අවශ්‍ය ණය හා මූල්‍ය උපදෙස් සැපයීම.`
+      },
+      {
+        id: 'government',
+        name: `රජය`,
+        group: 'external',
+        hasContrib: true,
+        role: `රටක ආර්ථික දියුණුවට අවශ්‍ය ප්‍රතිපත්ති සම්පාදනය කරන්නා.`,
+        expectations: `නිසි බදු ආදායම් ලබා ගැනීම, රැකියා උත්පාදනය සහ ජාතික නිෂ්පාදනය වර්ධනය කිරීම.`,
+        contribution: `හිතකර ව්‍යාපාරික දිරි ගැන්වීම් ලබා දීම.`
+      },
+      {
+        id: 'community',
+        name: `ප්‍රජාව`,
+        group: 'external',
+        hasContrib: false,
+        role: `ව්‍යාපාරයෙන් පිටත ජීවත් වන ජනතාව.`,
+        expectations: `පරිසර හිතකාමී බව සහ සමාජ සුභසාධන දායකත්වය පරීක්ෂා කිරීම.`,
+        contribution: `ව්‍යාපාරයේ පැවැත්මට සුදුසු සමාජ වටපිටාව සහ පිළිගැනීම ලබා දීම.`
+      }
+    ];
+
+    let activeStakeholderFilter = 'all';
+    let activeStakeholderId = 'owners';
+
+    function filterStakeholders(filterKey) {
+      activeStakeholderFilter = filterKey;
+      ['all', 'internal', 'external', 'contrib'].forEach(function(k) {
+        const btn = document.getElementById('sh-filter-' + k);
+        if (btn) btn.classList.toggle('is-active', k === filterKey);
+      });
+
+      const visible = getFilteredStakeholders();
+      if (visible.length > 0 && !visible.some(function(s) { return s.id === activeStakeholderId; })) {
+        activeStakeholderId = visible[0].id;
+      }
+      renderStakeholders();
+    }
+
+    function selectStakeholder(id) {
+      activeStakeholderId = id;
+      renderStakeholders();
+    }
+
+    function getFilteredStakeholders() {
+      return stakeholdersData.filter(function(s) {
+        if (activeStakeholderFilter === 'internal') return s.group === 'internal';
+        if (activeStakeholderFilter === 'external') return s.group === 'external';
+        if (activeStakeholderFilter === 'contrib') return s.hasContrib;
+        return true;
+      });
+    }
+
+    function renderStakeholders() {
+      const chipsEl = document.getElementById('stakeholder-chips');
+      const detailEl = document.getElementById('stakeholder-detail');
+      const svgEl = document.getElementById('stakeholder-svg');
+      if (!chipsEl || !detailEl || !svgEl) return;
+
+      const visibleList = getFilteredStakeholders();
+      const visibleIds = visibleList.map(function(s) { return s.id; });
+
+      chipsEl.innerHTML = visibleList.map(function(s) {
+        return `
+          <button type="button" class="stakeholder-chip ${s.id === activeStakeholderId ? 'is-active' : ''}" onclick="selectStakeholder('${s.id}')">
+            ${s.name}
+          </button>
+        `;
+      }).join('');
+
+      const active = stakeholdersData.find(function(s) { return s.id === activeStakeholderId; }) || stakeholdersData[0];
+      const groupBadge = active.group === 'internal'
+        ? `<span class="slate-tag">අභ්‍යන්තර පාර්ශවය</span>`
+        : `<span class="warm-tag">බාහිර පාර්ශවය</span>`;
+
+      detailEl.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <h3 class="sub-title" style="margin: 0;">${active.name}</h3>
+          ${groupBadge}
+        </div>
+        <p class="prose" style="margin-bottom: var(--space-sm);">${active.role}</p>
+
+        <div class="detail-split">
+          <div class="detail-block">
+            <div class="figure-label">ව්‍යාපාරයෙන් ඇති අපේක්ෂා</div>
+            <p style="margin: var(--space-xs) 0 0;">${active.expectations}</p>
+          </div>
+          <div class="detail-block">
+            <div class="figure-label">ව්‍යාපාරයට ලබාදෙන දායකත්වය</div>
+            <p style="margin: var(--space-xs) 0 0;">${active.contribution}</p>
+          </div>
+        </div>
+      `;
+
+      // Render Hub-and-Spoke SVG
+      const cx = 240;
+      const cy = 190;
+      const rx = 175;
+      const ry = 142;
+
+      let linesSvg = '';
+      let nodesSvg = '';
+
+      stakeholdersData.forEach(function(s, idx) {
+        const angle = (idx / stakeholdersData.length) * Math.PI * 2 - Math.PI / 2;
+        const nx = Math.round(cx + rx * Math.cos(angle));
+        const ny = Math.round(cy + ry * Math.sin(angle));
+        const isSelected = s.id === activeStakeholderId;
+        const isVisible = visibleIds.indexOf(s.id) !== -1;
+        const opacity = isVisible ? '1' : '0.28';
+
+        linesSvg += `<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="${isSelected ? 'var(--secondary)' : 'var(--outline-variant)'}" stroke-width="${isSelected ? '2.5' : '1.2'}" opacity="${opacity}" />`;
+
+        const pillW = 104;
+        const pillH = 32;
+        const fill = isSelected ? 'var(--primary)' : (s.group === 'internal' ? 'var(--secondary-soft)' : 'var(--surface-container-low)');
+        const textFill = isSelected ? 'var(--on-primary)' : 'var(--on-surface)';
+        const stroke = isSelected ? 'var(--primary)' : 'var(--outline)';
+
+        nodesSvg += `
+          <g class="svg-node" opacity="${opacity}" onclick="selectStakeholder('${s.id}')">
+            <rect x="${nx - pillW / 2}" y="${ny - pillH / 2}" width="${pillW}" height="${pillH}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="${isSelected ? '2' : '1'}" />
+            <text x="${nx}" y="${ny + 4}" text-anchor="middle" fill="${textFill}" font-family="Noto Sans Sinhala, sans-serif" font-size="11" font-weight="700">${s.name}</text>
+          </g>
+        `;
+      });
+
+      svgEl.innerHTML = `
+        ${linesSvg}
+        <circle cx="${cx}" cy="${cy}" r="42" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+        <text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="var(--on-primary-container)" font-family="Noto Sans Sinhala, sans-serif" font-size="13" font-weight="700">ව්‍යාපාරය</text>
+        ${nodesSvg}
+      `;
+    }
+
+    // =========================================================
+    // 06. SELF-CHECK QUIZ
+    // =========================================================
+    const quizQuestions = [
+      {
+        q: `මුදල් භාවිතයට පෙර තමා සතු අතිරික්ත භාණ්ඩ වෙනත් අයෙකුගේ භාණ්ඩ සමඟ හුවමාරු කර ගැනීම කුමන නමකින් හැඳින්වේද?`,
+        options: [
+          `නිෂ්පාදන සාධක ක්‍රමය`,
+          `බාටර් ක්‍රමය (භාණ්ඩ හුවමාරු ක්‍රමය)`,
+          `ව්‍යවසායකත්ව ක්‍රමය`,
+          `සේවා සැපයීමේ ක්‍රමය`
+        ],
+        correct: 1,
+        explanation: `මුදල් භාවිතයට පෙර අතිරික්ත භාණ්ඩ හුවමාරු කර ගැනීම බාටර් ක්‍රමය (Barter system) ලෙස හැඳින්වේ.`
+      },
+      {
+        q: `ව්‍යාපාරයක ප්‍රධාන අරමුණු දෙක වන්නේ කුමක්ද?`,
+        options: [
+          `රැකියා උත්පාදනය හා සේවක සුභසාධනය`,
+          `අමුද්‍රව්‍ය සැපයීම හා බදු ගෙවීම`,
+          `ලාභ ඉපැයීම හා පාරිභෝගික තෘප්තිය ඉහළ නැංවීම`,
+          `භාණ්ඩ ආනයනය හා ප්‍රචාරණය`
+        ],
+        correct: 2,
+        explanation: `ලාභ ඉපැයීම සහ පාරිභෝගික තෘප්තිය ඉහළ නැංවීම ව්‍යාපාරයක ප්‍රධාන අරමුණු වේ. රැකියා උත්පාදනය හා සේවක සුභසාධනය උප අරමුණු වේ.`
+      },
+      {
+        q: `පහත සඳහන් ලක්ෂණ අතරින් "අවශ්‍යතා" වලට අදාළ නිවැරදි ලක්ෂණය කුමක්ද?`,
+        options: [
+          `ව්‍යාපාරිකයන්ට නිර්මාණය කළ හැකි වීම`,
+          `සංකීර්ණ හා අසීමිත වීම`,
+          `අත්‍යවශ්‍ය නොවීම`,
+          `සැමට පොදු වීම හා සීමිත වීම`
+        ],
+        correct: 3,
+        explanation: `අවශ්‍යතා අත්‍යවශ්‍ය වේ, සැමට පොදු වේ, ව්‍යාපාරිකයන්ට නිර්මාණය කළ නොහැකි අතර සීමිත වේ.`
+      },
+      {
+        q: `නිෂ්පාදනයට උදව් වන මිනිසා විසින් නිපදවන ලද යන්ත්‍ර සූත්‍ර, ගොඩනැගිලි හා මුදල් අයත් වන්නේ කුමන නිෂ්පාදන සාධකයට ද?`,
+        options: [
+          `භූමිය`,
+          `ශ්‍රමය`,
+          `ප්‍රාග්ධනය`,
+          `ව්‍යවසාය`
+        ],
+        correct: 2,
+        explanation: `යන්ත්‍ර සූත්‍ර, ගොඩනැගිලි සහ මුදල් යනු නිෂ්පාදනයට උදව් වන මිනිසා විසින් නිපදවන ලද දේ වන බැවින් ඒවා ප්‍රාග්ධනයට අයත් වේ.`
+      },
+      {
+        q: `පහත සඳහන් ව්‍යාපාර අතරින් "සේවා සැපයීමේ ව්‍යාපාරයකට" උදාහරණයක් වන්නේ කුමක්ද?`,
+        options: [
+          `මෝටර් රථ නිෂ්පාදනය`,
+          `රූපලාවන්‍යාගාර සහ බැංකු`,
+          `ජංගම දුරකථන නිෂ්පාදනය`,
+          `ගෘහ භාණ්ඩ නිෂ්පාදනය`
+        ],
+        correct: 1,
+        explanation: `බැංකු, රක්ෂණ, අධ්‍යාපන ආයතන සහ රූපලාවන්‍යාගාර පාරිභෝගිකයන් වෙනුවෙන් ක්‍රියාවලි ඉටු කරන සේවා සැපයීමේ ව්‍යාපාර වේ.`
+      },
+      {
+        q: `"අඛණ්ඩ ඇණවුම් ලබා ගැනීම සහ නිසි වේලාවට මුදල් ලැබීම" යන්න කුමන ඇල්මැති පාර්ශවයේ අපේක්ෂාවක් ද?`,
+        options: [
+          `ගනුදෙනුකරුවෝ`,
+          `සැපයුම්කරුවෝ`,
+          `තරගකරුවෝ`,
+          `මූල්‍ය ආයතන`
+        ],
+        correct: 1,
+        explanation: `සැපයුම්කරුවෝ ව්‍යාපාරයට ගුණාත්මක අමුද්‍රව්‍ය වේලාවට සපයන අතර අඛණ්ඩ ඇණවුම් සහ නිසි වේලාවට මුදල් ලැබීම අපේක්ෂා කරති.`
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    const quizUserAnswers = {};
+
+    function answerQuizOption(optIdx) {
+      if (quizUserAnswers[currentQuizIdx] !== undefined) return;
+      quizUserAnswers[currentQuizIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIdx < quizQuestions.length - 1) {
+        currentQuizIdx++;
+        renderQuiz();
+      }
+    }
+
+    function prevQuizQuestion() {
+      if (currentQuizIdx > 0) {
+        currentQuizIdx--;
+        renderQuiz();
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `තහවුරු කිරීමට නැවත ඔබන්න`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `නැවත අරඹන්න`;
+      }
+      Object.keys(quizUserAnswers).forEach(function(k) {
+        delete quizUserAnswers[k];
+      });
+      currentQuizIdx = 0;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const q = quizQuestions[currentQuizIdx];
+      const progressEl = document.getElementById('quiz-progress');
+      const scoreEl = document.getElementById('quiz-score-badge');
+      const questionEl = document.getElementById('quiz-question');
+      const optionsEl = document.getElementById('quiz-options');
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (!q || !progressEl || !scoreEl || !questionEl || !optionsEl || !feedbackEl) return;
+
+      let totalScore = 0;
+      quizQuestions.forEach(function(item, i) {
+        if (quizUserAnswers[i] === item.correct) totalScore++;
+      });
+
+      progressEl.textContent = `ප්‍රශ්නය ${currentQuizIdx + 1} / ${quizQuestions.length}`;
+      scoreEl.textContent = `ලකුණු: ${totalScore} / ${quizQuestions.length}`;
+      questionEl.textContent = q.q;
+
+      const userChoice = quizUserAnswers[currentQuizIdx];
+      const isAnswered = userChoice !== undefined;
+
+      optionsEl.innerHTML = q.options.map(function(opt, idx) {
+        let cls = 'quiz-opt-btn';
+        if (isAnswered) {
+          if (idx === q.correct) cls += ' is-correct';
+          else if (idx === userChoice) cls += ' is-wrong';
+        }
+        return `
+          <button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuizOption(${idx})">
+            <span class="index-num">0${idx + 1}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      if (isAnswered) {
+        const isCorrect = userChoice === q.correct;
+        feedbackEl.style.display = 'block';
+        feedbackEl.className = isCorrect ? 'feedback-banner is-success' : 'feedback-banner is-warn';
+        feedbackEl.textContent = (isCorrect ? `නිවැරදියි! ` : `වැරදියි. `) + q.explanation;
+      } else {
+        feedbackEl.style.display = 'none';
+      }
+
+      if (prevBtn) prevBtn.disabled = currentQuizIdx === 0;
+      if (nextBtn) nextBtn.disabled = currentQuizIdx === quizQuestions.length - 1;
+    }
+
+    // =========================================================
+    // NAVIGATION & SCROLL REVEAL
+    // =========================================================
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function initScrollReveal() {
+      if (!('IntersectionObserver' in window)) return;
+      const sections = document.querySelectorAll('.reveal-section');
+      const observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(function(sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          sec.classList.add('is-pending');
+        }
+        observer.observe(sec);
+      });
+    }
+
+    // Initialize everything on load
+    document.addEventListener('DOMContentLoaded', function() {
+      renderBarterScenario(-1);
+      renderClassifier();
+      selectFactor('land');
+      renderStakeholders();
+      renderQuiz();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
