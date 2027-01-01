@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>ව්‍යාපාර සංවිධාන — 10 ශ්‍රේණිය වාණිජ්‍යය (03 වන පාඩම)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --surface-tag-warm: #f5e6c4;
+      --surface-positive-tint: #ebf5f0;
+      --surface-error-tint: #fdf2f0;
+      --surface-info-tint: #edf4f7;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #b37400;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Sinhala-first per non-Latin rules) */
+      --font-headline: 'Noto Serif Sinhala', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Sinhala', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--outline-control);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: none;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+    }
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-subhead {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose {
+      max-width: 68ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    /* Hero KPI Strip & Navigation */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Section Spacing */
+    .chapter-section {
+      padding-top: var(--space-md);
+    }
+
+    /* Warm Stone Callout Box */
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin: var(--space-md) 0;
+    }
+    .aside-box-title {
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 0.9375rem;
+    }
+
+    /* Controls & Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: var(--control-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn.is-active, .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-gold {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    /* Taxonomy Interactive Layout (Section 01) */
+    .taxonomy-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .tree-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: var(--space-sm) 0;
+    }
+    .tree-svg {
+      width: 100%;
+      height: auto;
+      min-height: 250px;
+      display: block;
+    }
+    .taxonomy-detail-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-sm) 0 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .taxonomy-detail-item {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .taxonomy-detail-item strong {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Scale Comparison Chart (Section 01/02 Anchor) */
+    .threshold-bars {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .threshold-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .threshold-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .threshold-track {
+      height: 20px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+      border: var(--card-border);
+    }
+    .threshold-fill {
+      height: 100%;
+      border-radius: 0;
+    }
+    .threshold-fill-1 { background-color: var(--data-1); }
+    .threshold-fill-2 { background-color: var(--data-2); }
+    .threshold-fill-3 { background-color: var(--data-3); }
+    .threshold-fill-4 { background-color: var(--data-4); }
+    .threshold-val {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Pair Comparator (Section 02) */
+    .compare-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field-select, .field-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .field-select:focus-visible, .field-input:focus-visible {
+      border-color: var(--secondary);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+    .briefing-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background-color: var(--surface-container);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+    .briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+    .briefing-table .col-attr {
+      font-weight: 600;
+      color: var(--secondary);
+      width: 24%;
+    }
+
+    /* Organization Dossier Cards */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .org-dossier-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .org-card {
+      container-type: inline-size;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .org-card.is-hidden {
+      display: none;
+    }
+    .org-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .org-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background-color: var(--surface-tag-warm);
+      color: var(--tertiary);
+    }
+    .tag-sector {
+      background-color: var(--surface-info-tint);
+      color: var(--secondary);
+    }
+    .org-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .org-meta-item strong {
+      color: var(--secondary);
+      display: block;
+      font-size: var(--label-size);
+    }
+    .org-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 700px) {
+      .org-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .org-col {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: var(--card-border);
+    }
+    .org-col-pros {
+      background-color: var(--surface-positive-tint);
+    }
+    .org-col-cons {
+      background-color: var(--surface-error-tint);
+    }
+    .org-col-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .org-col-pros .org-col-title { color: var(--positive); }
+    .org-col-cons .org-col-title { color: var(--error); }
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .org-examples {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .org-examples strong { color: var(--on-surface); }
+
+    /* Decision Advisor (Section 03) */
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .advisor-controls {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .option-group {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+    .option-legend {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .advisor-result {
+      background-color: var(--surface-container);
+      border-top: 3px solid var(--secondary);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .advisor-badge {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+    }
+    .advisor-rec-title {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    /* Registration Checker & Stepper (Section 04) */
+    .reg-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .reg-checker-form {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .reg-status-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background-color: var(--surface-info-tint);
+      margin-top: var(--space-sm);
+    }
+    .reg-status-box.is-mandatory {
+      border-left-color: var(--warning);
+      background-color: var(--surface-tag-warm);
+    }
+    .reg-status-box.is-optional {
+      border-left-color: var(--positive);
+      background-color: var(--surface-positive-tint);
+    }
+
+    .stepper-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 56px;
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .step-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-btn-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .step-btn-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .step-panel {
+      background-color: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border-top: var(--section-rule);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .benefit-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    /* Quiz Section (Section 05) */
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-score-pill {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-q {
+      font-weight: 700;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--background);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .quiz-opt-btn.is-correct {
+      background-color: var(--surface-positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--surface-error-tint);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-correct {
+      background-color: var(--surface-positive-tint);
+      color: var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background-color: var(--surface-error-tint);
+      color: var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .taxonomy-layout,
+      .advisor-grid,
+      .reg-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .threshold-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .stepper-tabs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO DOSSIER -->
+    <header class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">10 ශ්‍රේණිය · වාණිජ්‍යය</span>
+          <span class="dossier-meta">03 වන පාඩම · අන්තර්ක්‍රියාකාරී අධ්‍යයන සටහන</span>
+        </div>
+        <span class="dossier-meta">ශ්‍රී ලංකා ව්‍යාපාර නීති රාමුව</span>
+      </div>
+
+      <h1 class="title">ව්‍යාපාර සංවිධාන</h1>
+      <p class="standfirst">
+        ජනගහන වර්ධනයත් සමග මිනිසාගේ අවශ්‍යතා සහ වුවමනා සපුරාලීම සඳහා අවශ්‍ය භාණ්ඩ හා සේවා සැපයීමට පුද්ගලයෙකු හෝ පුද්ගල කණ්ඩායමක් එකමුතු වීම ව්‍යාපාර සංවිධානයක් ලෙස හැඳින්වේ.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="label">වර්ගීකරණ නිර්ණායක</div>
+          <div class="value">03</div>
+          <div class="caption">හිමිකාරිත්වය, අරමුණ සහ පරිමාණය යන ප්‍රධාන පදනම් තුන ඔස්සේ ව්‍යාපාර වර්ග කෙරේ.</div>
+        </div>
+        <div class="figure-card">
+          <div class="label">සුළු හා මධ්‍ය පරිමාණ සේවක සීමාව</div>
+          <div class="value">&lt; 25</div>
+          <div class="caption">ජන හා සංඛ්‍යා ලේඛන දෙපාර්තමේන්තුවට අනුව සේවකයන් 25ට අඩු ව්‍යාපාර සුළු හා මධ්‍ය පරිමාණ වේ.</div>
+        </div>
+        <div class="figure-card">
+          <div class="label">හවුල් ව්‍යාපාර සාමාජික සීමාව</div>
+          <div class="value">2 – 20</div>
+          <div class="caption">2007 අංක 07 සමාගම් පනත අනුව උපරිමය සාමාජිකයන් 20කි; රු. 1,000+ ප්‍රාග්ධනයට ලිඛිත ඔප්පුවක් අවශ්‍ය වේ.</div>
+        </div>
+        <div class="figure-card">
+          <div class="label">ඒක පුද්ගල නාම ලියාපදිංචිය</div>
+          <div class="value">දින 14</div>
+          <div class="caption">අයිතිකරුගේ සම්පූර්ණ නමින් හැර වෙනත් නමකින් පවත්වන්නේ නම් ආරම්භ කර දින 14ක් ඇතුළත ලියාපදිංචි කළ යුතුය.</div>
+        </div>
+      </div>
+
+      <nav class="toc-strip" aria-label="පාඩමේ පරිච්ඡේද">
+        <a class="toc-link" href="#sec-classification"><span class="toc-num">01</span> ව්‍යාපාර වර්ගීකරණය</a>
+        <a class="toc-link" href="#sec-types"><span class="toc-num">02</span> සංවිධාන වර්ග හා සංසන්දනය</a>
+        <a class="toc-link" href="#sec-advisor"><span class="toc-num">03</span> යෝග්‍ය සංවිධානය තේරීම</a>
+        <a class="toc-link" href="#sec-registration"><span class="toc-num">04</span> ඒක පුද්ගල නාම ලියාපදිංචිය</a>
+        <a class="toc-link" href="#sec-quiz"><span class="toc-num">05</span> දැනුම පරීක්ෂාව</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: CLASSIFICATION -->
+    <section id="sec-classification" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">වර්ගීකරණ රාමුව</span>
+        </div>
+        <span class="dossier-meta">හිමිකාරිත්වය · අරමුණ · පරිමාණය</span>
+      </div>
+
+      <h2 class="section-heading">ව්‍යාපාර සංවිධාන ප්‍රධාන පදනම් තුනක් යටතේ වර්ග කෙරේ</h2>
+      <p class="prose">
+        ව්‍යාපාර ලෝකයේ පවතින විවිධ සංවිධාන හඳුනා ගැනීම සඳහා ඒවායේ <strong>හිමිකාරිත්වය</strong>, <strong>අරමුණ</strong> සහ <strong>පරිමාණය</strong> යන නිර්ණායක තුන භාවිත කෙරේ. පහත ගවේෂකයෙන් එක් එක් නිර්ණායකය තෝරා එහි ව්‍යුහය පරීක්ෂා කරන්න.
+      </p>
+
+      <div class="figure-card">
+        <div class="btn-row" role="tablist" aria-label="වර්ගීකරණ පදනම්" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn is-active" id="tax-btn-ownership" onclick="selectTaxonomy('ownership')">1. හිමිකාරිත්වය අනුව</button>
+          <button type="button" class="btn" id="tax-btn-purpose" onclick="selectTaxonomy('purpose')">2. අරමුණ අනුව</button>
+          <button type="button" class="btn" id="tax-btn-scale" onclick="selectTaxonomy('scale')">3. පරිමාණය අනුව</button>
+        </div>
+
+        <div class="taxonomy-layout">
+          <div class="tree-svg-wrap" id="taxonomy-diagram" aria-live="polite"></div>
+          <div id="taxonomy-details" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <p class="aside-box-title">හිමිකරුවන් යනු කවුද?</p>
+        <p class="prose" style="margin-bottom: 0;">
+          ව්‍යාපාරවලට අවශ්‍ය අරමුදල් යොදවමින් එහි අවදානම දරන පුද්ගලයෝ <strong>හිමිකරුවන්</strong> ලෙස හැඳින්වෙති. රාජ්‍ය අංශයේ ව්‍යාපාර මධ්‍යම රජය, පළාත් සභා සහ පළාත් පාලන ආයතන යටතේ පවතී.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 02: DEEP DIVE & COMPARISON -->
+    <section id="sec-types" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">ව්‍යාපාර සංවිධාන වර්ග ගැඹුරින්</span>
+        </div>
+        <span class="dossier-meta">සාමාජික සීමා · ලක්ෂණ · වාසි හා අවාසි</span>
+      </div>
+
+      <h2 class="section-heading">නෛතික පුද්ගල භාවය, වගකීම සහ සාමාජික සීමාව අනුව සංවිධාන වෙනස් වන ආකාරය</h2>
+      <p class="prose">
+        පෞද්ගලික අංශයේ හා රාජ්‍ය අංශයේ එක් එක් ව්‍යාපාර සංවිධානයට ආවේණික නීතිමය රාමුවක්, ප්‍රාග්ධන රැස්කිරීමේ ක්‍රමවේදයක් සහ වගකීමේ ස්වභාවයක් පවතී. පළමුව සාමාජික හා සේවක සීමාවන් ද, අනතුරුව ඕනෑම ආයතන වර්ග දෙකක් එකිනෙක සමඟ සංසන්දනය කර බලන්න.
+      </p>
+
+      <!-- Quantitative Legal Thresholds Visual -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <h3 class="section-subhead" style="margin-bottom: var(--space-xs);">පනත් සහ ප්‍රමිතීන් මගින් නියම කර ඇති පුද්ගල සංඛ්‍යා සීමාවන්</h3>
+        <p class="caption" style="margin: 0 0 var(--space-md) 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+          පාඩමේ සඳහන් නීතිමය සාමාජික සීමා සහ සේවක සංඛ්‍යා නිර්ණායක (දර්ශක සංසන්දනය)
+        </p>
+        <div class="threshold-bars">
+          <div class="threshold-row">
+            <span class="threshold-label">ඒක පුද්ගල ව්‍යාපාර</span>
+            <div class="threshold-track" aria-hidden="true">
+              <div class="threshold-fill threshold-fill-1" style="width: 4%;"></div>
+            </div>
+            <span class="threshold-val">හිමිකරු 1</span>
+          </div>
+          <div class="threshold-row">
+            <span class="threshold-label">සමුපකාර සමිති (අවමය)</span>
+            <div class="threshold-track" aria-hidden="true">
+              <div class="threshold-fill threshold-fill-3" style="width: 40%;"></div>
+            </div>
+            <span class="threshold-val">අවම සාමාජිකයන් 10</span>
+          </div>
+          <div class="threshold-row">
+            <span class="threshold-label">හවුල් ව්‍යාපාර (සීමාව)</span>
+            <div class="threshold-track" aria-hidden="true">
+              <div class="threshold-fill threshold-fill-2" style="width: 80%;"></div>
+            </div>
+            <span class="threshold-val">අවම 2 – උපරිම 20</span>
+          </div>
+          <div class="threshold-row">
+            <span class="threshold-label">සුළු හා මධ්‍ය පරිමාණ සේවක</span>
+            <div class="threshold-track" aria-hidden="true">
+              <div class="threshold-fill threshold-fill-4" style="width: 100%;"></div>
+            </div>
+            <span class="threshold-val">සේවකයන් 25ට අඩු</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Side-by-Side Comparator -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <h3 class="section-subhead" style="margin-bottom: var(--space-xs);">සංවිධාන වර්ග දෙකක් එකිනෙක සංසන්දනය කරන්න</h3>
+        <p class="caption" style="margin: 0 0 var(--space-md) 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+          විභාග ප්‍රශ්න සඳහා ඉතා වැදගත් වන සංසන්දනාත්මක වෙනස්කම් ක්ෂණිකව බලාගැනීමට වර්ග දෙකක් තෝරන්න.
+        </p>
+
+        <div class="compare-controls">
+          <div class="field-group">
+            <label class="field-label" for="compare-select-a">පළමු ව්‍යාපාර සංවිධානය</label>
+            <select id="compare-select-a" class="field-select" onchange="updateComparison()">
+              <option value="sole" selected>ඒක පුද්ගල ව්‍යාපාර</option>
+              <option value="partnership">හවුල් ව්‍යාපාර</option>
+              <option value="company">සංස්ථාපිත සමාගම්</option>
+              <option value="coop">සමුපකාර සමිති</option>
+              <option value="state_corp">රාජ්‍ය සංස්ථා</option>
+              <option value="dept">රාජ්‍ය දෙපාර්තමේන්තු</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="compare-select-b">දෙවන ව්‍යාපාර සංවිධානය</label>
+            <select id="compare-select-b" class="field-select" onchange="updateComparison()">
+              <option value="sole">ඒක පුද්ගල ව්‍යාපාර</option>
+              <option value="partnership" selected>හවුල් ව්‍යාපාර</option>
+              <option value="company">සංස්ථාපිත සමාගම්</option>
+              <option value="coop">සමුපකාර සමිති</option>
+              <option value="state_corp">රාජ්‍ය සංස්ථා</option>
+              <option value="dept">රාජ්‍ය දෙපාර්තමේන්තු</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="setComparePreset('partnership', 'company')">හවුල් vs සමාගම්</button>
+            <button type="button" class="btn" onclick="setComparePreset('state_corp', 'dept')">සංස්ථා vs දෙපාර්තමේන්තු</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="comparison-table-wrap" aria-live="polite"></div>
+      </div>
+
+      <!-- Filterable Complete Dossier Cards -->
+      <div class="filter-toolbar">
+        <div>
+          <h3 class="section-subhead" style="margin: 0;">සියලුම ව්‍යාපාර සංවිධානවල සම්පූර්ණ විස්තර</h3>
+        </div>
+        <div class="btn-row" role="group" aria-label="අංශය හෝ අරමුණ අනුව පෙරහන් කරන්න">
+          <button type="button" class="btn is-active" data-filter="all" onclick="filterOrgCards('all', this)">සියල්ල (6)</button>
+          <button type="button" class="btn" data-filter="private" onclick="filterOrgCards('private', this)">පෞද්ගලික අංශය</button>
+          <button type="button" class="btn" data-filter="public" onclick="filterOrgCards('public', this)">රාජ්‍ය අංශය</button>
+          <button type="button" class="btn" data-filter="profit" onclick="filterOrgCards('profit', this)">ලාභ අරමුණු</button>
+          <button type="button" class="btn" data-filter="welfare" onclick="filterOrgCards('welfare', this)">සුභ සාධන</button>
+        </div>
+      </div>
+
+      <div class="org-dossier-list" id="org-dossier-list">
+        <!-- 1. Sole Proprietorship -->
+        <article class="org-card" data-tags="private profit">
+          <div class="org-card-header">
+            <h4 class="org-card-title">01. ඒක පුද්ගල ව්‍යාපාර (තනි පුද්ගල ව්‍යාපාර)</h4>
+            <div class="tag-group">
+              <span class="tag tag-sector">පෞද්ගලික අංශය</span>
+              <span class="tag">ලාභ අරමුණු</span>
+            </div>
+          </div>
+          <p class="prose">
+            හිමිකාරිත්වය එක් පුද්ගලයෙකු සතු ව්‍යාපාර තනි පුද්ගල ව්‍යාපාර ලෙස හැඳින්වේ. කුඩා ප්‍රාග්ධනයක් අවශ්‍ය වීම නිසා පහසුවෙන් ආරම්භ කළ හැකි අතර ස්වාධීනව තීරණ ගත හැකිය.
+          </p>
+          <div class="org-meta-strip">
+            <div class="org-meta-item"><strong>සාමාජික සංඛ්‍යාව</strong>තනි පුද්ගලයෙකු (1)</div>
+            <div class="org-meta-item"><strong>වගකීම</strong>අයිතිකරුගේ වගකීම අසීමිතය</div>
+            <div class="org-meta-item"><strong>නෛතික පුද්ගල භාවය</strong>නොමැත</div>
+            <div class="org-meta-item"><strong>ලියාපදිංචිය</strong>අනිවාර්ය නොවේ (වෙනත් නමකින් නම් අනිවාර්යයි)</div>
+          </div>
+          <div class="org-columns">
+            <div class="org-col">
+              <h5 class="org-col-title">ලක්ෂණ</h5>
+              <ul class="clean-list">
+                <li>ප්‍රාග්ධනය අයිතිකරු වන තනි පුද්ගලයෙකු විසින් යෙදවීම</li>
+                <li>ලාභ හෝ අලාභ තනිව භුක්ති විඳීම</li>
+                <li>අයිතිකරුගේ වගකීම අසීමිත වීම</li>
+                <li>නීතිමය පුද්ගල භාවයක් නොමැති වීම</li>
+                <li>අඛණ්ඩ පැවැත්මක් නොමැති වීම</li>
+                <li>ලියාපදිංචිය අනිවාර්ය නොවීම</li>
+                <li>තනිව තීරණ ගතහැකි වීම සහ පාලනය අයිතිකරු සිදු කිරීම</li>
+                <li>අයිතිකරුගේ කැමැත්ත පරිදි ව්‍යාපාරය අවසන් කළ හැකි වීම</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-pros">
+              <h5 class="org-col-title">වාසි</h5>
+              <ul class="clean-list">
+                <li>පහසුවෙන් ආරම්භ කළ හැකි වීම</li>
+                <li>සියලු ම ලාභ අයිතිකරු සතු වීම</li>
+                <li>ව්‍යාපාරික තොරතුරුවල රහස්‍යභාවය ආරක්ෂා වීම</li>
+                <li>තම දක්ෂතා උපරිමව යෙදිය හැකි වීම</li>
+                <li>තීරණ ගැනීමේ ස්වාධීන බව</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-cons">
+              <h5 class="org-col-title">අවාසි</h5>
+              <ul class="clean-list">
+                <li>අයිතිකරුගේ වගකීම අසීමිත වීම</li>
+                <li>ප්‍රාග්ධනය රැස්කර ගැනීමේ දුෂ්කරතා පැවතීම</li>
+                <li>අඛණ්ඩ පැවැත්මක් නොමැති වීම</li>
+                <li>ව්‍යාපාරයට නෛතික පුද්ගලභාවයක් හිමි නොවීම</li>
+                <li>අයිතිකරු තනිව ගන්නා තීරණ ඇතැම් විට අසාර්ථක විය හැකි වීම</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Partnership -->
+        <article class="org-card" data-tags="private profit">
+          <div class="org-card-header">
+            <h4 class="org-card-title">02. හවුල් ව්‍යාපාර</h4>
+            <div class="tag-group">
+              <span class="tag tag-sector">පෞද්ගලික අංශය</span>
+              <span class="tag">ලාභ අරමුණු</span>
+            </div>
+          </div>
+          <p class="prose">
+            ලාභ ලැබීමේ අරමුණින් පොදුවේ පවත්වාගෙන යන පුද්ගලයන් අතර පවත්නා සම්බන්ධතාව හවුල් ව්‍යාපාරයක් ලෙස හැඳින්වේ. <strong>1890 හවුල් ව්‍යාපාර ආඥා පනත</strong> හවුල් ව්‍යාපාර සඳහා බලපායි.
+          </p>
+          <div class="org-meta-strip">
+            <div class="org-meta-item"><strong>සාමාජික සංඛ්‍යාව</strong>අවමය 2 · උපරිමය 20 (2007 අංක 07 සමාගම් පනත)</div>
+            <div class="org-meta-item"><strong>හවුල් ගිවිසුම</strong>ලිඛිත, වාචික හෝ ව්‍යංගයෙන්</div>
+            <div class="org-meta-item"><strong>වංචා වැලැක්වීමේ ආඥාපනත</strong>ප්‍රාග්ධනය රු. 1,000+ නම් ලිඛිත හවුල් ඔප්පුව අනිවාර්යයි</div>
+            <div class="org-meta-item"><strong>වගකීම හා නෛතික භාවය</strong>අසීමිත වගකීම · නෛතික පුද්ගල භාවයක් නැත</div>
+          </div>
+          <div class="org-columns">
+            <div class="org-col">
+              <h5 class="org-col-title">ලක්ෂණ</h5>
+              <ul class="clean-list">
+                <li>අවම සාමාජිකයන් 2ක් සහ උපරිම සාමාජිකයන් 20ක් සිටීම</li>
+                <li>හවුල්කරුවන් අතර එකඟතාව (හවුල් ගිවිසුම) මත ඇති වීම</li>
+                <li>හවුල්කරුවන්ගේ වගකීම අසීමිත වීම</li>
+                <li>ලියාපදිංචිය අනිවාර්ය නොවීම</li>
+                <li>නෛතික පුද්ගල භාවයක් නොමැති වීම</li>
+                <li>අඛණ්ඩ පැවැත්මක් නොමැති වීම</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-pros">
+              <h5 class="org-col-title">වාසි</h5>
+              <ul class="clean-list">
+                <li>පහසුවෙන් ආරම්භ කළ හැකි වීම</li>
+                <li>වැඩි ප්‍රාග්ධනයක් රැස්කරගත හැකි වීම</li>
+                <li>හවුල්කරුවන් සතු විවිධ දක්ෂතා ප්‍රයෝජනයට ගත හැකි වීම</li>
+                <li>වගකීම හවුල්කරුවන් අතර බෙදී යාම</li>
+                <li>සාමුහික තීරණ ගත හැකි වීම</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-cons">
+              <h5 class="org-col-title">අවාසි</h5>
+              <ul class="clean-list">
+                <li>අසීමිත වගකීම</li>
+                <li>ලාභය හවුල්කරුවන් අතර බෙදී යාම</li>
+                <li>හවුල්කරුවන් අතර මතභේද ඇතිවිය හැකි වීම</li>
+                <li>අඛණ්ඩ පැවැත්මක් නොමැති වීම</li>
+                <li>නෛතික පුද්ගල භාවයක් නොමැති වීම</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Incorporated Companies -->
+        <article class="org-card" data-tags="private profit">
+          <div class="org-card-header">
+            <h4 class="org-card-title">03. සංස්ථාපිත සමාගම් (සීමා සහිත සමාගම්)</h4>
+            <div class="tag-group">
+              <span class="tag tag-sector">පෞද්ගලික අංශය</span>
+              <span class="tag">ලාභ අරමුණු</span>
+            </div>
+          </div>
+          <p class="prose">
+            <strong>2007 අංක 07 දරන සමාගම් පනත</strong> යටතේ ලියාපදිංචි කළ යුතු, නෛතික පුද්ගල භාවයක් සහිත ව්‍යාපාර සංවිධානයකි. කොටස් නිකුත් කරමින් ප්‍රාග්ධනය සපයා ගත හැකි අතර කොටස් මිලදී ගත් කොටස්කරුවන් අයිතිකරුවන් වේ. ඔවුන්ගේ වගකීම මිලදී ගත් කොටස් වෙනුවෙන් ගෙවූ හෝ ගෙවීමට බැඳී සිටින වටිනාකමට පමණක් සීමා වේ.
+          </p>
+          <div class="org-meta-strip">
+            <div class="org-meta-item"><strong>අදාළ පනත</strong>2007 අංක 07 දරන සමාගම් පනත</div>
+            <div class="org-meta-item"><strong>වගකීම</strong>සීමිත වගකීම (කොටස් වටිනාකමට සීමා වේ)</div>
+            <div class="org-meta-item"><strong>නෛතික පුද්ගල භාවය</strong>ඇත</div>
+            <div class="org-meta-item"><strong>කළමනාකරණය</strong>අධ්‍යක්ෂ මණ්ඩලයක් මගින්</div>
+          </div>
+          <div class="org-columns">
+            <div class="org-col">
+              <h5 class="org-col-title">ලක්ෂණ</h5>
+              <ul class="clean-list">
+                <li>සමාගම් පනත යටතේ සංස්ථාපනය කිරීම</li>
+                <li>අඛණ්ඩ පැවැත්මක් තිබීම</li>
+                <li>සීමිත වගකීම සහිතව ලියාපදිංචි කළ හැකි වීම</li>
+                <li>කොටස් නිකුතුවෙන් ප්‍රාග්ධනය රැස්කරගත හැකි වීම</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-pros">
+              <h5 class="org-col-title">වාසි</h5>
+              <ul class="clean-list">
+                <li>වැඩි ප්‍රාග්ධනයක් රැස්කරගත හැකි වීම</li>
+                <li>නෛතික පුද්ගලභාවයක් හිමි වීම</li>
+                <li>අඛණ්ඩ පැවැත්මක් තිබීම</li>
+                <li>වගකීම් සීමා සහිත වීම</li>
+                <li>අධ්‍යක්ෂ මණ්ඩලයක් මගින් කළමනාකරණය කිරීම</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-cons">
+              <h5 class="org-col-title">අවාසි</h5>
+              <ul class="clean-list">
+                <li>නීතිමය විධි විධාන අධික වීම</li>
+                <li>ලාභය සහ අයිතිය බෙදී යාම</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Cooperative Societies & Associations -->
+        <article class="org-card" data-tags="private welfare">
+          <div class="org-card-header">
+            <h4 class="org-card-title">04. සමුපකාර සමිති සහ සමිති සංවිධාන</h4>
+            <div class="tag-group">
+              <span class="tag tag-sector">පෞද්ගලික අංශය</span>
+              <span class="tag">සුභ සාධන</span>
+            </div>
+          </div>
+          <p class="prose">
+            <strong>1972 අංක 05 දරන සමූපකාර සමිති පනත</strong> යටතේ ලියාපදිංචි කළ යුතු, ප්‍රජාතන්ත්‍රවාදීව පාලනය වන ස්වාධීන සංවිධානයකි. ස්වේච්ඡාවෙන් එකට එකතු වී සාමුහික අයිතියක් භුක්ති විඳින පුද්ගල කණ්ඩායමක පොදු අවශ්‍යතා ඉටුකර ගැනීම මෙහි අරමුණයි. සාමාජික අරමුදලින් ප්‍රාග්ධනය සැපයේ.
+          </p>
+          <div class="org-meta-strip">
+            <div class="org-meta-item"><strong>අදාළ පනත</strong>1972 අංක 05 දරන සමූපකාර සමිති පනත</div>
+            <div class="org-meta-item"><strong>ආරම්භක අවමය</strong>සාමාජිකයන් 10 දෙනෙකුගෙන් ආරම්භ කළ හැක</div>
+            <div class="org-meta-item"><strong>පාලනය</strong>ප්‍රජාතන්ත්‍රවාදී පාලනය</div>
+            <div class="org-meta-item"><strong>ප්‍රාග්ධනය</strong>සාමාජික අරමුදලින් සැපයේ</div>
+          </div>
+          <div class="org-columns">
+            <div class="org-col">
+              <h5 class="org-col-title">ලක්ෂණ</h5>
+              <ul class="clean-list">
+                <li>ප්‍රජාතන්ත්‍රවාදී පාලනයක් පැවතීම</li>
+                <li>ස්වේච්ඡා හා විවෘත සාමාජිකත්වය</li>
+                <li>සාමාජිකයන්ගේ සාමූහික අයිතිය</li>
+                <li>පොදු අවශ්‍යතා හා අරමුණුවලින් යුක්ත වීම</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-pros">
+              <h5 class="org-col-title">වාසි</h5>
+              <ul class="clean-list">
+                <li>ප්‍රජාතන්ත්‍රවාදී පාලනයක් පැවතීම</li>
+                <li>සාමාජිකයන්ගේ සුභ සාධනය වෙනුවෙන් කටයුතු කිරීම</li>
+                <li>සමූපකාර සමිති පවත්වා ගැනීම වෙනුවෙන් විවිධ වූ රාජ්‍ය අනුග්‍රහ හිමි වීම</li>
+                <li>ආර්ථික ප්‍රතිලාභ බෙදී යාම</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-cons">
+              <h5 class="org-col-title">අවාසි</h5>
+              <ul class="clean-list">
+                <li>ප්‍රාග්ධනය සීමිත වීම</li>
+                <li>සමූපකාර ප්‍රතිපත්ති මත ම කටයුතු කළ යුතු වීම</li>
+              </ul>
+            </div>
+          </div>
+          <div class="org-examples">
+            <strong>සමිති සංවිධාන:</strong> සමාජ සුභසාධනය අරමුණු කරගත් සංවිධානයකි. <strong>නිදසුන්:</strong> ක්‍රීඩා සමිති, ගොවි සමිති, අන්‍යෝන්‍යාධාර සමිති, මරණාධාර සමිති.
+          </div>
+        </article>
+
+        <!-- 5. State Corporations -->
+        <article class="org-card" data-tags="public">
+          <div class="org-card-header">
+            <h4 class="org-card-title">05. රාජ්‍ය සංස්ථා</h4>
+            <div class="tag-group">
+              <span class="tag tag-sector">රාජ්‍ය අංශය</span>
+              <span class="tag">විශේෂ හෝ පොදු පනත්</span>
+            </div>
+          </div>
+          <p class="prose">
+            සමාගම් පනත යටතේ හැර වෙනත් නීතියක් යටතේ සංස්ථාපනය කළ පූර්ණ අයිතිය රජය සතුවන හෝ අයිතියෙන් වැඩි ප්‍රමාණයක් රජය සතුවන ව්‍යාපාර රාජ්‍ය සංස්ථා නම් වේ. විශේෂ හෝ පොදු පාර්ලිමේන්තු පනත් මගින් ආරම්භ කෙරෙන අතර රජය විසින් පත් කරන අධ්‍යක්ෂ මණ්ඩලයක් මගින් පාලනය වේ.
+          </p>
+          <div class="org-meta-strip">
+            <div class="org-meta-item"><strong>හඳුන්වන වෙනත් නම්</strong>රාජ්‍ය නීතිගත සංස්ථාව, කොමිසම, අධිකාරිය, මණ්ඩලය, කාර්යාංශය</div>
+            <div class="org-meta-item"><strong>නෛතික පුද්ගල භාවය</strong>ඇත</div>
+            <div class="org-meta-item"><strong>අඛණ්ඩ පැවැත්ම</strong>ඇත</div>
+            <div class="org-meta-item"><strong>පාලනය</strong>රජය පත් කරන අධ්‍යක්ෂ මණ්ඩලය</div>
+          </div>
+          <div class="org-columns">
+            <div class="org-col">
+              <h5 class="org-col-title">ලක්ෂණ</h5>
+              <ul class="clean-list">
+                <li>අයිතිය හා පාලනය රජය සතු වීම</li>
+                <li>නෛතික පුද්ගල භාවයක් තිබීම</li>
+                <li>විශේෂ පනතක් හෝ පවත්නා පොදු පනතක් යටතේ ආරම්භ කළහැකි වීම</li>
+                <li>අඛණ්ඩ පැවැත්මක් තිබීම</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-pros">
+              <h5 class="org-col-title">වාසි</h5>
+              <ul class="clean-list">
+                <li>අත්‍යවශ්‍ය සේවා සම්පාදනය සඳහා උචිත වීම</li>
+                <li>පෞද්ගලික අංශයේ ඒකාධිකාරි බලපෑම් අවම කිරීමට දායක වීම</li>
+                <li>ලාභය මහජනතාව සතු වීම</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-cons">
+              <h5 class="org-col-title">අවාසි</h5>
+              <ul class="clean-list">
+                <li>තීරණ ගැනීමේ ස්වාධීනත්වය නැති වීම</li>
+                <li>රජයේ මූල්‍ය රෙගුලාසිවලට යටත් වීම</li>
+              </ul>
+            </div>
+          </div>
+          <div class="org-examples">
+            <strong>නිදසුන්:</strong> ශ්‍රී ලංකා රූපවාහිනී සංස්ථාව · ශ්‍රී ලංකා වරාය අධිකාරිය · පොල් සංවර්ධන අධිකාරිය · රාජ්‍ය ඖෂධ නීතිගත සංස්ථාව · විදේශ සේවා නියුක්ති කාර්යාංශය · කෘෂි රක්ෂණ මණ්ඩලය.
+          </div>
+        </article>
+
+        <!-- 6. Government Departments -->
+        <article class="org-card" data-tags="public welfare">
+          <div class="org-card-header">
+            <h4 class="org-card-title">06. රාජ්‍ය දෙපාර්තමේන්තු</h4>
+            <div class="tag-group">
+              <span class="tag tag-sector">රාජ්‍ය අංශය</span>
+              <span class="tag">සුභ සාධන</span>
+            </div>
+          </div>
+          <p class="prose">
+            අමාත්‍යාංශයක් යටතේ ක්‍රියාත්මක වන මුළුමනින්ම රජයේ සෘජු පාලනයට අයත්වන ආයතන රාජ්‍ය දෙපාර්තමේන්තු නම් වේ. බොහෝ විට මහජනතාව සඳහා විවිධ සේවා සැපයීමට දෙපාර්තමේන්තු ක්‍රියාත්මක වේ.
+          </p>
+          <div class="org-meta-strip">
+            <div class="org-meta-item"><strong>අයිතිය හා පාලනය</strong>මුළුමනින්ම රජයේ සෘජු පාලනය</div>
+            <div class="org-meta-item"><strong>නීතිමය කටයුතු</strong>දෙපාර්තමේන්තු ප්‍රධානියා සිය නිල නාමයෙන් පෙනී සිටී</div>
+            <div class="org-meta-item"><strong>අරමුදල්</strong>රජය මගින් සැපයේ</div>
+            <div class="org-meta-item"><strong>අඛණ්ඩ පැවැත්ම</strong>ඇත</div>
+          </div>
+          <div class="org-columns">
+            <div class="org-col">
+              <h5 class="org-col-title">ලක්ෂණ</h5>
+              <ul class="clean-list">
+                <li>අයිතිය හා පාලනය රජය සතු වීම</li>
+                <li>නීතිමය කටයුතුවල දී දෙපාර්තමේන්තු ප්‍රධානියා සිය නිල නාමයෙන් පෙනී සිටිය යුතු වීම</li>
+                <li>අඛණ්ඩ පැවැත්ම</li>
+                <li>අරමුදල් රජය මගින් සැපයීම</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-pros">
+              <h5 class="org-col-title">වාසි</h5>
+              <ul class="clean-list">
+                <li>ජනතාවට අත්‍යවශ්‍ය වන සේවා සැපයීම</li>
+                <li>විශාල ප්‍රාග්ධනයක් අවශ්‍ය දිගුකාලීන සංවර්ධනය සඳහා මැදිහත් වීම</li>
+                <li>විශාල රැකියා අවස්ථා ප්‍රමාණයක් සැලසීම</li>
+                <li>ජනතාවගේ සුභ සිද්ධිය සඳහා ලාභ අපේක්ෂාවෙන් තොරව සේවා සැපයීම</li>
+              </ul>
+            </div>
+            <div class="org-col org-col-cons">
+              <h5 class="org-col-title">අවාසි</h5>
+              <ul class="clean-list">
+                <li>රජයේ මූල්‍ය නීති සංග්‍රහය, ආයතන සංග්‍රහය හා චක්‍රලේඛවලට අනුව කටයුතු කිරීම හා තීරණ ගැනීමේ ස්වාධීනත්වය නැති වීම</li>
+                <li>සේවයේ නියුතු අතිරික්ත සේවකයන් ප්‍රමාණය වැඩි නිසා ශ්‍රම පිරිවැය වැඩි වීම</li>
+              </ul>
+            </div>
+          </div>
+          <div class="org-examples">
+            <strong>නිදසුන්:</strong> ශ්‍රී ලංකා දුම්රිය දෙපාර්තමේන්තුව · ශ්‍රී ලංකා තැපැල් දෙපාර්තමේන්තුව.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 03: CHOOSING THE RIGHT ORGANIZATION -->
+    <section id="sec-advisor" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">ව්‍යාපාර සංවිධාන තේරීම</span>
+        </div>
+        <span class="dossier-meta">අරමුණ · පරිමාණය · කළමනාකරණය</span>
+      </div>
+
+      <h2 class="section-heading">යෝග්‍ය ව්‍යාපාර සංවිධාන ක්‍රමයක් තෝරා ගැනීමේ සාධක තුන</h2>
+      <p class="prose">
+        නව ව්‍යාපාරයක් ආරම්භ කිරීමේදී වඩාත් උචිත සංවිධාන ක්‍රමය තෝරා ගැනීමට <strong>අරමුණ</strong>, <strong>පරිමාණය</strong> සහ <strong>කළමනාකරණ කටයුතු සිදු කරනුයේ කවුරුන්ද</strong> යන සාධක සැලකිල්ලට ගනු ලැබේ. පහත අවස්ථා තෝරා ඔබේ ව්‍යාපාරයට ගැළපෙන සංවිධාන වර්ගය පරීක්ෂා කරන්න.
+      </p>
+
+      <div class="figure-card">
+        <div class="advisor-grid">
+          <div class="advisor-controls">
+            <fieldset class="option-group">
+              <legend class="option-legend">1. ව්‍යාපාරයේ ප්‍රධාන අරමුණ</legend>
+              <div class="btn-row">
+                <button type="button" class="btn is-active" id="adv-purpose-profit" onclick="setAdvisorOption('purpose', 'profit')">ලාභ ලැබීමේ අරමුණ</button>
+                <button type="button" class="btn" id="adv-purpose-welfare" onclick="setAdvisorOption('purpose', 'welfare')">සමාජ සුභ සාධන අරමුණ</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="option-group">
+              <legend class="option-legend">2. පරිමාණය සහ මූල්‍ය ශක්තිය</legend>
+              <div class="btn-row">
+                <button type="button" class="btn is-active" id="adv-scale-small" onclick="setAdvisorOption('scale', 'small')">සුළු පරිමාණ (කුඩා ප්‍රාග්ධනය)</button>
+                <button type="button" class="btn" id="adv-scale-large" onclick="setAdvisorOption('scale', 'large')">මහා පරිමාණ (විශාල සම්පත්)</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="option-group">
+              <legend class="option-legend">3. කළමනාකරණය සිදු කරන්නේ කවුරුන්ද?</legend>
+              <div class="btn-row">
+                <button type="button" class="btn is-active" id="adv-mgmt-single" onclick="setAdvisorOption('mgmt', 'single')">තනි පුද්ගලයෙකු විසින්</button>
+                <button type="button" class="btn" id="adv-mgmt-group" onclick="setAdvisorOption('mgmt', 'group')">කිහිප දෙනෙකු / මණ්ඩලයක්</button>
+                <button type="button" class="btn" id="adv-mgmt-coop" onclick="setAdvisorOption('mgmt', 'coop')">සාමාජික ප්‍රජාතන්ත්‍රවාදී / රජය</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="advisor-result" id="advisor-output" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <p class="aside-box-title">කළමනාකරණය සහ පරිමාණය තීරණය කිරීමේ සාධක</p>
+        <p class="prose" style="margin-bottom: var(--space-xs);">
+          <strong>කළමනාකරණය</strong> යනු ව්‍යාපාරයක් සතු සම්පත් <em>සැලසුම් කිරීම, සංවිධානය කිරීම, මග පෙන්වීම හා පාලනය කිරීම</em> තුළින් ව්‍යාපාරයේ අරමුණු ඉටු කරගැනීම සඳහා කටයුතු කිරීමේ ක්‍රියාවලියකි. ඒක පුද්ගල ව්‍යාපාරයක අයිතිකරු ම අයිතිකරු, නායකයා සහ කළමනාකරු ද වේ.
+        </p>
+        <p class="prose" style="margin-bottom: 0;">
+          <strong>පරිමාණය තීරණය කිරීමේ සාධක:</strong> අයිතිකරුගේ මූල්‍ය ශක්තිය, කුසලතා හා පළපුරුද්ද, විවිධ සබඳතා, නිපදවන භාණ්ඩ හා සේවා ප්‍රමාණය, සහ නිෂ්පාදනයට අදාළ වෙළඳපළ කොටස.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 04: SOLE PROPRIETORSHIP REGISTRATION -->
+    <section id="sec-registration" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">නෛතික ක්‍රියා පටිපාටිය</span>
+        </div>
+        <span class="dossier-meta">පළාත් සභා ව්‍යාපාර නාම ප්‍රඥප්තිය</span>
+      </div>
+
+      <h2 class="section-heading">ඒක පුද්ගල ව්‍යාපාර නාමයක් ලියාපදිංචි කිරීම අනිවාර්ය වන්නේ කවදාද?</h2>
+      <p class="prose">
+        ඒක පුද්ගල ව්‍යාපාරයක් <strong>අයිතිකරුගේ සම්පූර්ණ නමින් හැර වෙනත් නමකින්</strong> ව්‍යාපාර නාමය පවත්වා ගෙන යන්නේ නම්, අදාළ පළාත් සභා ව්‍යාපාර නාම ප්‍රඥප්තිය යටතේ ව්‍යාපාර නාමය ලියාපදිංචි කිරීම අනිවාර්ය වේ. බලධරයා වනුයේ අදාළ පළාත් සභාවේ <strong>ව්‍යාපාර නාම රෙජිස්ට්‍රාර්වරයා</strong> ය.
+      </p>
+
+      <div class="reg-grid">
+        <!-- Interactive Name Rule Checker -->
+        <div class="figure-card">
+          <h3 class="section-subhead" style="margin-bottom: var(--space-xs);">ව්‍යාපාර නාම ලියාපදිංචි අවශ්‍යතා පරීක්ෂකය</h3>
+          <p class="caption" style="margin: 0 0 var(--space-md) 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+            අයිතිකරුගේ සම්පූර්ණ නම සහ ව්‍යාපාර නාමය ඇතුළත් කර හෝ පූර්ව නිදසුන් තෝරා නීතිමය තත්ත්වය පරීක්ෂා කරන්න.
+          </p>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn" onclick="applyRegPreset('සුනිල් පෙරේරා', 'සුනිල් පෙරේරා')">නිදසුන 1: සම්පූර්ණ නමින්</button>
+            <button type="button" class="btn" onclick="applyRegPreset('සුනිල් පෙරේරා', 'සුනිල් එන්ටර්ප්‍රයිසස්')">නිදසුන 2: වෙනත් නමකින්</button>
+          </div>
+
+          <div class="reg-checker-form">
+            <div class="field-group">
+              <label class="field-label" for="reg-owner-name">අයිතිකරුගේ සම්පූර්ණ නම</label>
+              <input type="text" id="reg-owner-name" class="field-input" value="සුනිල් පෙරේරා" oninput="checkBusinessNameRule()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="reg-biz-name">පවත්වාගෙන යන ව්‍යාපාර නාමය</label>
+              <input type="text" id="reg-biz-name" class="field-input" value="සුනිල් එන්ටර්ප්‍රයිසස්" oninput="checkBusinessNameRule()">
+            </div>
+          </div>
+
+          <div id="reg-rule-result" class="reg-status-box is-mandatory" aria-live="polite"></div>
+        </div>
+
+        <!-- Interactive 3-Step Procedure -->
+        <div class="figure-card">
+          <h3 class="section-subhead" style="margin-bottom: var(--space-xs);">ලියාපදිංචි කිරීමේ නෛතික පියවර 03</h3>
+          <p class="caption" style="margin: 0 0 var(--space-md) 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+            ව්‍යාපාරය ආරම්භ කර <strong>දින 14ක් ඇතුළත</strong> අනුගමනය කළ යුතු ක්‍රියා පටිපාටිය පියවරෙන් පියවර බලන්න.
+          </p>
+
+          <div class="stepper-tabs" role="tablist" aria-label="ලියාපදිංචි පියවර">
+            <button type="button" class="step-btn is-active" id="step-btn-1" onclick="selectRegStep(1)">
+              <span class="step-btn-num">පියවර 01</span>
+              <span class="step-btn-label">ඉල්ලුම් පත්‍ර ලබා ගැනීම</span>
+            </button>
+            <button type="button" class="step-btn" id="step-btn-2" onclick="selectRegStep(2)">
+              <span class="step-btn-num">පියවර 02</span>
+              <span class="step-btn-label">වාර්තා හා ගාස්තු භාරදීම</span>
+            </button>
+            <button type="button" class="step-btn" id="step-btn-3" onclick="selectRegStep(3)">
+              <span class="step-btn-num">පියවර 03</span>
+              <span class="step-btn-label">සහතිකය නිකුත් කිරීම</span>
+            </button>
+          </div>
+
+          <div class="step-panel" id="reg-step-panel" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <h3 class="section-subhead" style="margin-top: var(--space-lg); margin-bottom: var(--space-sm);">ව්‍යාපාර නාමය ලියාපදිංචි කිරීමෙන් ලබාගත හැකි ප්‍රයෝජන</h3>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <span class="index-num">01</span>
+          <div><strong>අනන්‍යතාවක් ලැබීම</strong><br><span style="font-size: 0.9rem; color: var(--on-surface-variant);">ව්‍යාපාරයට පැහැදිලි හඳුනාගැනීමක් හිමිවීම.</span></div>
+        </div>
+        <div class="benefit-card">
+          <span class="index-num">02</span>
+          <div><strong>නාමයේ අයිතිය තහවුරු වීම</strong><br><span style="font-size: 0.9rem; color: var(--on-surface-variant);">ව්‍යාපාර නාමය සඳහා නෛතික අයිතිය තහවුරු වේ.</span></div>
+        </div>
+        <div class="benefit-card">
+          <span class="index-num">03</span>
+          <div><strong>රජයේ දිරිගැන්වීම් සඳහා සුදුසුකමක් වීම</strong><br><span style="font-size: 0.9rem; color: var(--on-surface-variant);">රජයෙන් ලබා දෙන සහන හා දිරිගැන්වීම් ලබා ගැනීමට හැකියාව.</span></div>
+        </div>
+        <div class="benefit-card">
+          <span class="index-num">04</span>
+          <div><strong>ණය ලබා ගැනීමේදී පහසුවක් ලැබීම</strong><br><span style="font-size: 0.9rem; color: var(--on-surface-variant);">බැංකු හා මූල්‍ය ආයතනවලින් ණය පහසුකම් ලබා ගැනීමේ පහසුව.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: INTERACTIVE QUIZ -->
+    <section id="sec-quiz" class="chapter-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">ස්වයං ඇගයීම</span>
+        </div>
+        <span class="dossier-meta">පාඩම පිළිබඳ දැනුම පරීක්ෂාව</span>
+      </div>
+
+      <div class="quiz-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin-bottom: var(--space-xs);">පාඩමෙන් උගත් කරුණු පරීක්ෂා කරන්න</h2>
+          <p class="prose" style="margin-bottom: 0;">සෑම ප්‍රශ්නයක් සඳහා ම නිවැරදි පිළිතුර තෝරා ක්ෂණික පැහැදිලි කිරීම ලබාගන්න.</p>
+        </div>
+        <div class="btn-row">
+          <span class="quiz-score-pill" id="quiz-score-display">ලකුණු: 0 / 6</span>
+          <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuiz(this)">නැවත ආරම්භ කරන්න</button>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-container"></div>
+    </section>
+
+    <footer class="source-footer">
+      <span>මූලාශ්‍රය: 10 ශ්‍රේණිය වාණිජ්‍යය — 03 වන පාඩම (ව්‍යාපාර සංවිධාන)</span>
+      <span>ශ්‍රී ලංකා පාසල් විෂය නිර්දේශය මත පදනම් වූ අන්තර්ක්‍රියාකාරී සටහන</span>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ==========================================================
+       1. TAXONOMY EXPLORER DATA & RENDERER (Section 01)
+       ========================================================== */
+    const taxonomyData = {
+      ownership: {
+        title: `හිමිකාරිත්වය මත ව්‍යාපාර සංවිධාන වර්ග කිරීම`,
+        summary: `ව්‍යාපාරවලට අවශ්‍ය අරමුදල් යොදවමින් එහි අවදානම දරන පුද්ගලයෝ හිමිකරුවන් ලෙස හැඳින්වෙති.`,
+        svg: `
+          <svg class="tree-svg" viewBox="0 0 560 270" role="img" aria-label="හිමිකාරිත්වය මත ව්‍යාපාර සංවිධාන සටහන">
+            <rect x="180" y="10" width="200" height="44" rx="4" fill="var(--primary)" />
+            <text x="280" y="37" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">හිමිකාරිත්වය අනුව</text>
+            <path d="M280 54 V84 M140 84 H420 M140 84 V108 M420 84 V108" stroke="var(--outline)" stroke-width="2" fill="none" />
+            <rect x="30" y="108" width="220" height="42" rx="4" fill="var(--secondary)" />
+            <text x="140" y="134" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">පෞද්ගලික අංශය</text>
+            <rect x="310" y="108" width="220" height="42" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="420" y="134" text-anchor="middle" fill="var(--on-primary-container)" font-size="14" font-weight="700">රාජ්‍ය අංශය</text>
+            <rect x="30" y="162" width="220" height="96" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+            <text x="45" y="184" fill="var(--on-surface)" font-size="12.5" font-weight="600">• ඒක පුද්ගල ව්‍යාපාර</text>
+            <text x="45" y="203" fill="var(--on-surface)" font-size="12.5" font-weight="600">• හවුල් ව්‍යාපාර</text>
+            <text x="45" y="222" fill="var(--on-surface)" font-size="12.5" font-weight="600">• සංස්ථාපිත සමාගම්</text>
+            <text x="45" y="241" fill="var(--on-surface)" font-size="12.5" font-weight="600">• සමුපකාර හා සමිති සංවිධාන</text>
+            <rect x="310" y="162" width="220" height="96" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+            <text x="325" y="186" fill="var(--on-surface)" font-size="12.5" font-weight="600">• රාජ්‍ය දෙපාර්තමේන්තු</text>
+            <text x="325" y="208" fill="var(--on-surface)" font-size="12.5" font-weight="600">• රාජ්‍ය සංස්ථා</text>
+            <text x="325" y="230" fill="var(--on-surface)" font-size="12.5" font-weight="600">• රාජ්‍ය සමාගම්</text>
+          </svg>
+        `,
+        items: [
+          {
+            head: `පෞද්ගලික අංශයේ ව්‍යාපාර සංවිධාන`,
+            body: `ඒක පුද්ගල ව්‍යාපාර, හවුල් ව්‍යාපාර, සංස්ථාපිත සමාගම්, සමුපකාර සමිති සහ සමිති සංවිධාන.`
+          },
+          {
+            head: `රාජ්‍ය අංශයේ ව්‍යාපාර සංවිධාන`,
+            body: `මධ්‍යම රජය, පළාත් සභා සහ පළාත් පාලන ආයතන යටතේ පවතින ව්‍යාපාර (නිදසුන්: රාජ්‍ය දෙපාර්තමේන්තු, රාජ්‍ය සංස්ථා, රාජ්‍ය සමාගම්).`
+          }
+        ]
+      },
+      purpose: {
+        title: `අරමුණු අනුව ව්‍යාපාර සංවිධාන වර්ග කිරීම`,
+        summary: `ව්‍යාපාරයක් ක්‍රියාත්මක වීමේ මූලික අභිප්‍රාය ලාභ ඉපැයීම ද නැතහොත් සුභ සාධනය ද යන්න මත මෙම වර්ගීකරණය සිදු වේ.`,
+        svg: `
+          <svg class="tree-svg" viewBox="0 0 560 250" role="img" aria-label="අරමුණු අනුව ව්‍යාපාර සංවිධාන සටහන">
+            <rect x="180" y="10" width="200" height="44" rx="4" fill="var(--primary)" />
+            <text x="280" y="37" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">අරමුණ අනුව</text>
+            <path d="M280 54 V84 M140 84 H420 M140 84 V108 M420 84 V108" stroke="var(--outline)" stroke-width="2" fill="none" />
+            <rect x="30" y="108" width="220" height="42" rx="4" fill="var(--data-3)" />
+            <text x="140" y="134" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">ලාභ අරමුණු කරගත්</text>
+            <rect x="310" y="108" width="220" height="42" rx="4" fill="var(--secondary)" />
+            <text x="420" y="134" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">ලාභ අරමුණු කර නොගත්</text>
+            <rect x="30" y="162" width="220" height="76" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+            <text x="45" y="185" fill="var(--on-surface)" font-size="12.5" font-weight="600">• තනි පුද්ගල හා හවුල් ව්‍යාපාර</text>
+            <text x="45" y="206" fill="var(--on-surface)" font-size="12.5" font-weight="600">• සංස්ථාපිත සමාගම්</text>
+            <text x="45" y="227" fill="var(--on-surface)" font-size="12.5" font-weight="600">• රාජ්‍ය සමාගම්</text>
+            <rect x="310" y="162" width="220" height="76" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+            <text x="325" y="185" fill="var(--on-surface)" font-size="12.5" font-weight="600">• ගොවි / ක්‍රීඩා / මරණාධාර සමිති</text>
+            <text x="325" y="206" fill="var(--on-surface)" font-size="12.5" font-weight="600">• සමුපකාර සමිති</text>
+            <text x="325" y="227" fill="var(--on-surface)" font-size="12.5" font-weight="600">• රාජ්‍ය දෙපාර්තමේන්තු</text>
+          </svg>
+        `,
+        items: [
+          {
+            head: `ලාභ අරමුණු කරගත් ව්‍යාපාර`,
+            body: `ලාභ ඉපැයීම ප්‍රධාන අරමුණ කරගත් ව්‍යාපාර වේ (තනි පුද්ගල, හවුල් ව්‍යාපාර, සංස්ථාපිත සමාගම් හා රාජ්‍ය සමාගම්).`
+          },
+          {
+            head: `ලාභ අරමුණු කර නොගත් ව්‍යාපාර`,
+            body: `සාමාජිකයන්ගේ සහ සමාජයීය සුභ සාධනය ප්‍රධාන අරමුණ වේ. විපත් හා අසහනයට පත් වූ ජනතාවට සහන සැලසීම ආදිය ද සිදු කරයි.`
+          }
+        ]
+      },
+      scale: {
+        title: `පරිමාණය අනුව ව්‍යාපාර සංවිධාන වර්ග කිරීම`,
+        summary: `ව්‍යාපාරයක පරිමාණය ප්‍රාග්ධන ප්‍රමාණය, සේවක සංඛ්‍යාව, බල ශක්ති ප්‍රමාණය සහ වෙළඳපල කොටස යන නිර්ණායක 4 මත තීරණය වේ.`,
+        svg: `
+          <svg class="tree-svg" viewBox="0 0 560 250" role="img" aria-label="පරිමාණය අනුව ව්‍යාපාර සංවිධාන සටහන">
+            <rect x="180" y="10" width="200" height="44" rx="4" fill="var(--primary)" />
+            <text x="280" y="37" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">පරිමාණය අනුව</text>
+            <path d="M280 54 V84 M140 84 H420 M140 84 V108 M420 84 V108" stroke="var(--outline)" stroke-width="2" fill="none" />
+            <rect x="30" y="108" width="220" height="42" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="140" y="134" text-anchor="middle" fill="var(--on-primary-container)" font-size="14" font-weight="700">සුළු හා මධ්‍ය පරිමාණ</text>
+            <rect x="310" y="108" width="220" height="42" rx="4" fill="var(--secondary)" />
+            <text x="420" y="134" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="700">මහා පරිමාණ ව්‍යාපාර</text>
+            <rect x="30" y="162" width="220" height="76" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+            <text x="45" y="185" fill="var(--on-surface)" font-size="12.5" font-weight="600">• කුඩා ප්‍රාග්ධනය හා වෙළඳපල කොටස</text>
+            <text x="45" y="206" fill="var(--on-surface)" font-size="12.5" font-weight="600">• අඩු සේවක සංඛ්‍යාව</text>
+            <text x="45" y="227" fill="var(--secondary)" font-size="12.5" font-weight="700">• සේවකයන් 25ට අඩු ව්‍යාපාර</text>
+            <rect x="310" y="162" width="220" height="76" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+            <text x="325" y="185" fill="var(--on-surface)" font-size="12.5" font-weight="600">• වැඩි ප්‍රාග්ධනය හා සේවක පිරිස</text>
+            <text x="325" y="206" fill="var(--on-surface)" font-size="12.5" font-weight="600">• විශාල වෙළඳපල කොටස</text>
+            <text x="325" y="227" fill="var(--on-surface)" font-size="12.5" font-weight="600">• කර්මාන්තය තුළ විශාල බලපෑම</text>
+          </svg>
+        `,
+        items: [
+          {
+            head: `සුළු හා මධ්‍ය පරිමාණ ව්‍යාපාර`,
+            body: `කුඩා ප්‍රාග්ධනයක්, අඩු සේවක සංඛ්‍යාවක් සහ කුඩා වෙළඳපල කොටසක් හිමි ව්‍යාපාර. ජන හා සංඛ්‍යා ලේඛන දෙපාර්තමේන්තුවට අනුව සේවක සංඛ්‍යාව 25ට අඩු ව්‍යාපාර මීට අයත් වේ.`
+          },
+          {
+            head: `මහා පරිමාණ ව්‍යාපාර`,
+            body: `වැඩි ප්‍රාග්ධනයක්, විශාල සේවක සංඛ්‍යාවක් සහ විශාල වෙළඳපල කොටසක් හිමි, කර්මාන්තය තුළ විශාල බලපෑමක් කළ හැකි ව්‍යාපාර (නිදසුන්: විශාල සේවකයන් ප්‍රමාණයක් සේවය කරන කර්මාන්තශාලාවක්).`
+          }
+        ]
+      }
+    };
+
+    function selectTaxonomy(key) {
+      const keys = ['ownership', 'purpose', 'scale'];
+      keys.forEach((k) => {
+        const btn = document.getElementById(`tax-btn-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      });
+      const data = taxonomyData[key];
+      const diag = document.getElementById('taxonomy-diagram');
+      const details = document.getElementById('taxonomy-details');
+      if (!data || !diag || !details) return;
+
+      diag.innerHTML = data.svg;
+      let listHtml = '';
+      data.items.forEach((item) => {
+        listHtml += `<li class="taxonomy-detail-item"><strong>${item.head}</strong><span>${item.body}</span></li>`;
+      });
+      details.innerHTML = `
+        <h3 class="section-subhead" style="margin-bottom: var(--space-xs);">${data.title}</h3>
+        <p style="margin: 0 0 var(--space-sm) 0; color: var(--on-surface-variant); font-size: 0.9375rem;">${data.summary}</p>
+        <ul class="taxonomy-detail-list">${listHtml}</ul>
+      `;
+    }
+
+    /* ==========================================================
+       2. COMPARISON MATRIX & FILTERING (Section 02)
+       ========================================================== */
+    const orgProfiles = {
+      sole: {
+        name: `ඒක පුද්ගල ව්‍යාපාර`,
+        sector: `පෞද්ගලික අංශය (ලාභ අරමුණු)`,
+        act: `විශේෂ පනතක් නැත (නාම ලියාපදිංචියට පළාත් සභා ප්‍රඥප්තිය)`,
+        members: `තනි පුද්ගලයෙකු (1)`,
+        liability: `අසීමිත වගකීම`,
+        legal: `නෛතික පුද්ගල භාවයක් නොමැත`,
+        continuity: `අඛණ්ඩ පැවැත්මක් නොමැත`,
+        registration: `අනිවාර්ය නොවේ (වෙනත් නමකින් නම් දින 14 තුළ අනිවාර්යයි)`,
+        advantage: `පහසුවෙන් ආරම්භ කළ හැකි වීම හා සියලු ලාභ තනිව හිමි වීම`
+      },
+      partnership: {
+        name: `හවුල් ව්‍යාපාර`,
+        sector: `පෞද්ගලික අංශය (ලාභ අරමුණු)`,
+        act: `1890 හවුල් ව්‍යාපාර ආඥා පනත (සාමාජික සීමාව 2007 සමාගම් පනත)`,
+        members: `අවම 2 – උපරිම 20`,
+        liability: `අසීමිත වගකීම`,
+        legal: `නෛතික පුද්ගල භාවයක් නොමැත`,
+        continuity: `අඛණ්ඩ පැවැත්මක් නොමැත`,
+        registration: `අනිවාර්ය නොවේ (ප්‍රාග්ධනය රු. 1,000+ නම් ලිඛිත හවුල් ඔප්පුව අනිවාර්යයි)`,
+        advantage: `වැඩි ප්‍රාග්ධනයක් හා හවුල්කරුවන්ගේ විවිධ දක්ෂතා එක් කරගත හැකි වීම`
+      },
+      company: {
+        name: `සංස්ථාපිත සමාගම්`,
+        sector: `පෞද්ගලික අංශය (ලාභ අරමුණු)`,
+        act: `2007 අංක 07 දරන සමාගම් පනත`,
+        members: `කොටස් මිලදී ගන්නා කොටස්කරුවන්`,
+        liability: `සීමිත වගකීම (මිලදී ගත් කොටස් වටිනාකමට පමණක් සීමා වේ)`,
+        legal: `නෛතික පුද්ගල භාවයක් සහිතය`,
+        continuity: `අඛණ්ඩ පැවැත්මක් ඇත`,
+        registration: `සමාගම් පනත යටතේ ලියාපදිංචිය අනිවාර්යයි`,
+        advantage: `කොටස් නිකුත් කරමින් විශාල ප්‍රාග්ධනයක් රැස්කිරීම හා අධ්‍යක්ෂ මණ්ඩල පාලනය`
+      },
+      coop: {
+        name: `සමුපකාර සමිති`,
+        sector: `පෞද්ගලික අංශය (සාමාජික සුභ සාධන)`,
+        act: `1972 අංක 05 දරන සමූපකාර සමිති පනත`,
+        members: `අවම වශයෙන් සාමාජිකයන් 10 දෙනෙකු`,
+        liability: `සාමූහික අයිතිය හා සාමාජික අරමුදලින් ප්‍රාග්ධනය සැපයේ`,
+        legal: `ප්‍රජාතන්ත්‍රවාදීව පාලනය වන ස්වාධීන සංවිධානයකි`,
+        continuity: `ස්වේච්ඡා හා විවෘත සාමාජිකත්වය මත පවතී`,
+        registration: `1972 අංක 05 සමූපකාර සමිති පනත යටතේ ලියාපදිංචි කළ යුතුය`,
+        advantage: `ප්‍රජාතන්ත්‍රවාදී පාලනය, සාමාජික සුභ සාධනය සහ රාජ්‍ය අනුග්‍රහය`
+      },
+      state_corp: {
+        name: `රාජ්‍ය සංස්ථා`,
+        sector: `රාජ්‍ය අංශය`,
+        act: `විශේෂ හෝ පොදු පාර්ලිමේන්තු පනත් (සමාගම් පනත යටතේ නොවේ)`,
+        members: `පූර්ණ හෝ වැඩි අයිතිය රජය සතුය (අධ්‍යක්ෂ මණ්ඩලය රජය පත් කරයි)`,
+        liability: `රාජ්‍ය අයිතිය හා පාලනය යටතේ පවතී`,
+        legal: `නෛතික පුද්ගල භාවයක් ඇත`,
+        continuity: `අඛණ්ඩ පැවැත්මක් ඇත`,
+        registration: `පාර්ලිමේන්තු පනත් මගින් සංස්ථාපනය කෙරේ`,
+        advantage: `අත්‍යවශ්‍ය සේවා සැපයීම, ඒකාධිකාරි බලපෑම් අවම කිරීම හා ලාභය මහජනතාවට හිමි වීම`
+      },
+      dept: {
+        name: `රාජ්‍ය දෙපාර්තමේන්තු`,
+        sector: `රාජ්‍ය අංශය (ලාභ අරමුණින් තොර සේවා)`,
+        act: `මුළුමනින්ම රජයේ සෘජු පාලනය (මූල්‍ය හා ආයතන සංග්‍රහයට යටත්)`,
+        members: `අමාත්‍යාංශයක් යටතේ ක්‍රියාත්මක වේ`,
+        liability: `නීතිමය කටයුතුවලදී දෙපාර්තමේන්තු ප්‍රධානියා නිල නාමයෙන් පෙනී සිටී`,
+        legal: `වෙනම නෛතික පුද්ගල භාවයක් නැත (නිල නාමයෙන් පෙනී සිටී)`,
+        continuity: `අඛණ්ඩ පැවැත්මක් ඇත`,
+        registration: `රජයේ අමාත්‍යාංශ යටතේ ස්ථාපිත කෙරේ`,
+        advantage: `ලාභ අපේක්ෂාවෙන් තොරව අත්‍යවශ්‍ය සේවා සැපයීම හා විශාල රැකියා අවස්ථා සැලසීම`
+      }
+    };
+
+    function updateComparison() {
+      const selA = document.getElementById('compare-select-a');
+      const selB = document.getElementById('compare-select-b');
+      const wrap = document.getElementById('comparison-table-wrap');
+      if (!selA || !selB || !wrap) return;
+
+      const a = orgProfiles[selA.value];
+      const b = orgProfiles[selB.value];
+      if (!a || !b) return;
+
+      const rows = [
+        [`අංශය හා අරමුණ`, a.sector, b.sector],
+        [`අදාළ පනත / නීතිය`, a.act, b.act],
+        [`සාමාජික සංඛ්‍යාව / අයිතිය`, a.members, b.members],
+        [`වගකීමේ ස්වභාවය`, a.liability, b.liability],
+        [`නෛතික පුද්ගල භාවය`, a.legal, b.legal],
+        [`අඛණ්ඩ පැවැත්ම`, a.continuity, b.continuity],
+        [`ලියාපදිංචිය`, a.registration, b.registration],
+        [`ප්‍රධාන වාසිය`, a.advantage, b.advantage]
+      ];
+
+      let bodyHtml = '';
+      rows.forEach((r) => {
+        bodyHtml += `
+          <tr>
+            <td class="col-attr">${r[0]}</td>
+            <td>${r[1]}</td>
+            <td>${r[2]}</td>
+          </tr>
+        `;
+      });
+
+      wrap.innerHTML = `
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>නිර්ණායකය</th>
+              <th>${a.name}</th>
+              <th>${b.name}</th>
+            </tr>
+          </thead>
+          <tbody>${bodyHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function setComparePreset(keyA, keyB) {
+      const selA = document.getElementById('compare-select-a');
+      const selB = document.getElementById('compare-select-b');
+      if (selA) selA.value = keyA;
+      if (selB) selB.value = keyB;
+      updateComparison();
+    }
+
+    function filterOrgCards(tag, btn) {
+      const buttons = document.querySelectorAll('.filter-toolbar .btn');
+      buttons.forEach((b) => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+
+      const cards = document.querySelectorAll('#org-dossier-list .org-card');
+      cards.forEach((card) => {
+        const cardTags = card.getAttribute('data-tags') || '';
+        const show = tag === 'all' || cardTags.indexOf(tag) !== -1;
+        card.classList.toggle('is-hidden', !show);
+      });
+    }
+
+    /* ==========================================================
+       3. DECISION ADVISOR (Section 03)
+       ========================================================== */
+    const advisorState = {
+      purpose: 'profit',
+      scale: 'small',
+      mgmt: 'single'
+    };
+
+    function setAdvisorOption(group, val) {
+      advisorState[group] = val;
+      const map = {
+        purpose: ['profit', 'welfare'],
+        scale: ['small', 'large'],
+        mgmt: ['single', 'group', 'coop']
+      };
+      const options = map[group] || [];
+      options.forEach((opt) => {
+        const btn = document.getElementById(`adv-${group}-${opt}`);
+        if (btn) btn.classList.toggle('is-active', opt === val);
+      });
+      renderAdvisorOutput();
+    }
+
+    function renderAdvisorOutput() {
+      const out = document.getElementById('advisor-output');
+      if (!out) return;
+
+      const { purpose, scale, mgmt } = advisorState;
+      let badge = `නිර්දේශිත ව්‍යාපාර සංවිධානය`;
+      let title = ``;
+      let reason = ``;
+      let notes = ``;
+
+      if (purpose === 'welfare') {
+        if (mgmt === 'coop' && scale === 'large') {
+          title = `රාජ්‍ය දෙපාර්තමේන්තු හෝ රාජ්‍ය සංස්ථා`;
+          reason = `මහජනතාවට ලාභ අපේක්ෂාවෙන් තොරව අත්‍යවශ්‍ය සේවා සැපයීමට හා විශාල ප්‍රාග්ධනයක් අවශ්‍ය දිගුකාලීන සංවර්ධන කටයුතු සඳහා රාජ්‍ය දෙපාර්තමේන්තු හෝ රාජ්‍ය සංස්ථා වඩාත් උචිත වේ.`;
+          notes = `නිදසුන්: ශ්‍රී ලංකා දුම්රිය දෙපාර්තමේන්තුව, ශ්‍රී ලංකා තැපැල් දෙපාර්තමේන්තුව.`;
+        } else {
+          title = `සමුපකාර සමිති හෝ සමිති සංවිධාන`;
+          reason = `සාමාජිකයන්ගේ සහ සමාජයීය සුභ සාධනය ප්‍රධාන අරමුණ කරගත්, විපත් හා අසහනයට පත් ජනතාවට සහන සැලසීම හෝ පොදු අවශ්‍යතා ඉටුකර ගැනීම සඳහා සමුපකාර සමිති හෝ සමිති සංවිධාන ගැළපේ.`;
+          notes = `සමුපකාර සමිතියක් සඳහා අවම සාමාජිකයන් 10ක් අවශ්‍ය වන අතර 1972 අංක 05 සමූපකාර සමිති පනත යටතේ ලියාපදිංචි කළ යුතුය. (වෙනත් නිදසුන්: ගොවි සමිති, ක්‍රීඩා සමිති, මරණාධාර සමිති).`;
+        }
+      } else {
+        if (mgmt === 'single' && scale === 'small') {
+          title = `ඒක පුද්ගල ව්‍යාපාරය (තනි පුද්ගල ව්‍යාපාරය)`;
+          reason = `සුළු ප්‍රාග්ධනයකින්, අවම නීතිමය බලපෑම් යටතේ පහසුවෙන් ආරම්භ කිරීමටත්, අයිතිකරු විසින් ම ස්වාධීනව කළමනාකරණ තීරණ ගැනීමටත් ඒක පුද්ගල ව්‍යාපාරය ඉතා උචිත වේ.`;
+          notes = `අයිතිකරුගේ සම්පූර්ණ නමින් හැර වෙනත් නමකින් පවත්වා ගෙන යන්නේ නම් ආරම්භ කර දින 14ක් ඇතුළත ව්‍යාපාර නාමය ලියාපදිංචි කිරීම අනිවාර්ය වේ.`;
+        } else if (mgmt === 'single' && scale === 'large') {
+          title = `සංස්ථාපිත සමාගමක් (හෝ හවුල් ව්‍යාපාරයක්) වෙත යොමු වීම සුදුසුය`;
+          reason = `මහා පරිමාණ ව්‍යාපාරයක් සඳහා විශාල සම්පත් හා ප්‍රාග්ධනයක් අවශ්‍ය වේ. තනි පුද්ගලයෙකුට ප්‍රාග්ධනය රැස්කිරීමේ දුෂ්කරතා පවතින බැවින් කොටස් නිකුත් කළ හැකි සංස්ථාපිත සමාගමක් වඩාත් ප්‍රායෝගික වේ.`;
+          notes = `සංස්ථාපිත සමාගමක වගකීම සීමිත වන අතර අඛණ්ඩ පැවැත්මක් ද හිමි වේ.`;
+        } else if (mgmt === 'group' && scale === 'small') {
+          title = `හවුල් ව්‍යාපාරය`;
+          reason = `කළමනාකරණ කටයුතු පුද්ගලයන් කිහිප දෙනෙකු (2 සිට 20 දක්වා) මගින් සිදු කර ගැනීමටත්, සාමුහික තීරණ ගැනීමටත් හවුල් ව්‍යාපාර සංවිධානයක් උචිත වේ.`;
+          notes = `ආරම්භක ප්‍රාග්ධනය රු. 1,000ක් හෝ ඊට වැඩි නම් වංචා වැලැක්වීමේ ආඥාපනත අනුව ලිඛිත හවුල් ඔප්පුවක් යටතේ පවත්වා ගෙන යා යුතුය.`;
+        } else if (mgmt === 'group' && scale === 'large') {
+          title = `සංස්ථාපිත සමාගම`;
+          reason = `මහා පරිමාණ ව්‍යාපාරයක් සඳහා විශාල ප්‍රාග්ධනයක් කොටස් නිකුතුවෙන් රැස්කිරීමටත්, අධ්‍යක්ෂ මණ්ඩලයක් මගින් කළමනාකරණය කිරීමටත් 2007 අංක 07 සමාගම් පනත යටතේ ලියාපදිංචි සංස්ථාපිත සමාගම වඩාත් උචිත වේ.`;
+          notes = `නෛතික පුද්ගල භාවය, අඛණ්ඩ පැවැත්ම සහ සීමිත වගකීම මහා පරිමාණ මෙහෙයුම් සඳහා ප්‍රබල ශක්තියකි.`;
+        } else {
+          title = `රාජ්‍ය සංස්ථා හෝ සමුපකාර සමිති`;
+          reason = `රජයේ මැදිහත්වීම හා අධ්‍යක්ෂ මණ්ඩල පාලනය යටතේ අත්‍යවශ්‍ය සේවා හා ව්‍යාපාර කටයුතු සිදු කිරීමට රාජ්‍ය සංස්ථා ද, සාමාජිකයන්ගේ සාමුහික අයිතිය යටතේ සමුපකාර සමිති ද යොදාගත හැක.`;
+          notes = `රාජ්‍ය සංස්ථා පාර්ලිමේන්තු පනත් මගින් ද, සමුපකාර සමිති 1972 අංක 05 පනත යටතේ ද පිහිටුවනු ලැබේ.`;
+        }
+      }
+
+      out.innerHTML = `
+        <span class="advisor-badge">${badge}</span>
+        <h3 class="advisor-rec-title">${title}</h3>
+        <p class="prose" style="margin-bottom: var(--space-sm);">${reason}</p>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--secondary); font-weight: 600;">${notes}</p>
+      `;
+    }
+
+    /* ==========================================================
+       4. REGISTRATION RULE CHECKER & STEPPER (Section 04)
+       ========================================================== */
+    function applyRegPreset(owner, biz) {
+      const ownerInput = document.getElementById('reg-owner-name');
+      const bizInput = document.getElementById('reg-biz-name');
+      if (ownerInput) ownerInput.value = owner;
+      if (bizInput) bizInput.value = biz;
+      checkBusinessNameRule();
+    }
+
+    function checkBusinessNameRule() {
+      const ownerInput = document.getElementById('reg-owner-name');
+      const bizInput = document.getElementById('reg-biz-name');
+      const box = document.getElementById('reg-rule-result');
+      if (!ownerInput || !bizInput || !box) return;
+
+      const owner = ownerInput.value.trim();
+      const biz = bizInput.value.trim();
+
+      if (!owner || !biz) {
+        box.className = 'reg-status-box';
+        box.innerHTML = `<strong>තොරතුරු ඇතුළත් කරන්න:</strong> අයිතිකරුගේ සම්පූර්ණ නම සහ ව්‍යාපාර නාමය දෙකම සඳහන් කර පරීක්ෂා කරන්න.`;
+        return;
+      }
+
+      const isSame = owner.toLowerCase() === biz.toLowerCase();
+      if (isSame) {
+        box.className = 'reg-status-box is-optional';
+        box.innerHTML = `
+          <strong>ලියාපදිංචිය අනිවාර්ය නොවේ:</strong> ව්‍යාපාර නාමය (<em>${biz}</em>) අයිතිකරුගේ සම්පූර්ණ නමට සමාන බැවින් ව්‍යාපාර නාම ලියාපදිංචිය අනිවාර්ය නොවේ. කෙසේ වෙතත් ලියාපදිංචි කිරීමෙන් අනන්‍යතාව, රජයේ දිරිගැන්වීම් හා ණය පහසුකම් ලබා ගැනීමේ පහසුව හිමි වේ.
+        `;
+      } else {
+        box.className = 'reg-status-box is-mandatory';
+        box.innerHTML = `
+          <strong>ලියාපදිංචිය අනිවාර්ය වේ:</strong> ව්‍යාපාර නාමය (<em>${biz}</em>) අයිතිකරුගේ සම්පූර්ණ නමින් (<em>${owner}</em>) වෙනස් බැවින්, ව්‍යාපාරය ආරම්භ කර <strong>දින 14ක් ඇතුළත</strong> අදාළ පළාත් සභාවේ ව්‍යාපාර නාම රෙජිස්ට්‍රාර්වරයා වෙත (ප්‍රාදේශීය ලේකම් කාර්යාලය හරහා) ලියාපදිංචි කළ යුතුය.
+        `;
+      }
+    }
+
+    const regStepsData = {
+      1: {
+        title: `පියවර 01: ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් අදාළ ඉල්ලුම් පත්‍ර ලබා ගැනීම`,
+        desc: `මේ සඳහා පහත දැක්වෙන ඉල්ලුම් පත්‍ර දෙක ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් ලබා ගත යුතුය:`,
+        bullets: [
+          `ඒක පුද්ගල ව්‍යාපාර නාමය ලියා පදිංචි කිරීම සඳහා වූ ඉල්ලුම් පත්‍රය.`,
+          `ව්‍යාපාර නාම ලියාපදිංචි කිරීම සඳහා අවශ්‍ය වන ග්‍රාම නිලධාරී වාර්තාව ලබා ගැනීම සඳහා වූ ඉල්ලුම් පත්‍රය.`
+        ]
+      },
+      2: {
+        title: `පියවර 02: ග්‍රාම නිලධාරී වාර්තාව හා ගාස්තුව සමඟ භාර දීම`,
+        desc: `සම්පූර්ණ කරන ලද ලේඛන අදාළ ගාස්තුව ද සමග ඉදිරිපත් කිරීම:`,
+        bullets: [
+          `ග්‍රාම නිලධාරී සහතික කළ වාර්තාව ලබා ගැනීම.`,
+          `නිවැරදිව සම්පූර්ණ කරන ලද ඉල්ලුම් පත්‍රය සහ පළාත් සභාව නියම කර ඇති ලියාපදිංචි ගාස්තුව ප්‍රාදේශීය ලේකම් වෙත භාර දීම (ආරම්භ කර දින 14ක් ඇතුළත).`
+        ]
+      },
+      3: {
+        title: `පියවර 03: ලියාපදිංචි කිරීමේ සහතිකය නිකුත් කිරීම හා ප්‍රදර්ශනය`,
+        desc: `බලධරයා විසින් ලේඛන පරීක්ෂා කිරීමෙන් පසු සහතිකය නිකුත් කෙරේ:`,
+        bullets: [
+          `ප්‍රාදේශීය ලේකම් විසින් ඉහත ලේඛන සලකා බැලීමෙන් අනතුරුව ව්‍යාපාර නාමය ලියාපදිංචි කිරීමේ සහතිකය නිකුත් කිරීම.`,
+          `මෙම සහතිකය ව්‍යාපාරික ස්ථානයේ ප්‍රදර්ශනය කළ යුතු වේ.`
+        ]
+      }
+    };
+
+    function selectRegStep(stepNum) {
+      [1, 2, 3].forEach((n) => {
+        const btn = document.getElementById(`step-btn-${n}`);
+        if (btn) btn.classList.toggle('is-active', n === stepNum);
+      });
+      const panel = document.getElementById('reg-step-panel');
+      const data = regStepsData[stepNum];
+      if (!panel || !data) return;
+
+      let bulletsHtml = '';
+      data.bullets.forEach((b) => {
+        bulletsHtml += `<li>${b}</li>`;
+      });
+
+      panel.innerHTML = `
+        <h4 style="margin: 0 0 var(--space-xs) 0; color: var(--on-surface); font-size: 1.05rem;">${data.title}</h4>
+        <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.9375rem; color: var(--on-surface-variant);">${data.desc}</p>
+        <ul class="clean-list">${bulletsHtml}</ul>
+      `;
+    }
+
+    /* ==========================================================
+       5. SELF-ASSESSMENT QUIZ (Section 05)
+       ========================================================== */
+    const quizQuestions = [
+      {
+        q: `1. ජන හා සංඛ්‍යා ලේඛන දෙපාර්තමේන්තුව හඳුන්වා දෙන පරිදි සුළු හා මධ්‍ය පරිමාණ ව්‍යාපාරයක සේවක සංඛ්‍යාව කොපමණ විය යුතුද?`,
+        options: [`සේවකයන් 10ට අඩු`, `සේවකයන් 25ට අඩු`, `සේවකයන් 50ට අඩු`, `සේවකයන් 100ට අඩු`],
+        answer: 1,
+        explanation: `ජන හා සංඛ්‍යා ලේඛන දෙපාර්තමේන්තුව හඳුන්වාදෙන පරිදි සේවක සංඛ්‍යාව 25ට අඩු ව්‍යාපාර සුළු හා මධ්‍ය පරිමාණ ව්‍යාපාර ලෙස සැලකේ.`
+      },
+      {
+        q: `2. වංචා වැලැක්වීමේ ආඥාපනතට අනුව හවුල් ව්‍යාපාරයක් ලිඛිත හවුල් ඔප්පුවක් යටතේ පවත්වා ගෙන යා යුතු අවම ආරම්භක ප්‍රාග්ධනය කොපමණද?`,
+        options: [`රු. 500ක් හෝ ඊට වැඩි නම්`, `රු. 1,000ක් හෝ ඊට වැඩි නම්`, `රු. 10,000ක් හෝ ඊට වැඩි නම්`, `රු. 100,000ක් හෝ ඊට වැඩි නම්`],
+        answer: 1,
+        explanation: `වංචා වැලැක්වීමේ ආඥාපනතට අනුව ආරම්භක ප්‍රාග්ධනය රු. 1,000ක් හෝ ඊට වැඩි නම් හවුල් ව්‍යාපාරය ලිඛිත ගිවිසුමක් (හවුල් ඔප්පුව) යටතේ පවත්වා ගෙන යා යුතුය.`
+      },
+      {
+        q: `3. 2007 අංක 07 දරන සමාගම් පනත අනුව හවුල් ව්‍යාපාරයක සිටිය හැකි උපරිම සාමාජික සංඛ්‍යාව කීයද?`,
+        options: [`සාමාජිකයන් 10`, `සාමාජිකයන් 15`, `සාමාජිකයන් 20`, `සාමාජිකයන් 50`],
+        answer: 2,
+        explanation: `හවුල් ව්‍යාපාරයක අවමය සාමාජිකයන් 2ක් වන අතර 2007 අංක 07 සමාගම් පනත අනුව උපරිමය සාමාජිකයන් 20කි.`
+      },
+      {
+        q: `4. 1972 අංක 05 දරන සමූපකාර සමිති පනත යටතේ සමුපකාර සමිතියක් ආරම්භ කිරීමට අවම වශයෙන් සාමාජිකයන් කීදෙනෙකු අවශ්‍යද?`,
+        options: [`2 දෙනෙකු`, `5 දෙනෙකු`, `10 දෙනෙකු`, `25 දෙනෙකු`],
+        answer: 2,
+        explanation: `සමුපකාර සමිතියක් අවම වශයෙන් සාමාජිකයන් 10 දෙනෙකුගේ සහභාගිත්වයෙන් ආරම්භ කළ හැක.`
+      },
+      {
+        q: `5. නීතිමය කටයුතුවල දී දෙපාර්තමේන්තු ප්‍රධානියා සිය නිල නාමයෙන් පෙනී සිටිය යුතු ව්‍යාපාර සංවිධාන වර්ගය කුමක්ද?`,
+        options: [`සංස්ථාපිත සමාගම්`, `රාජ්‍ය සංස්ථා`, `රාජ්‍ය දෙපාර්තමේන්තු`, `සමුපකාර සමිති`],
+        answer: 2,
+        explanation: `රාජ්‍ය දෙපාර්තමේන්තුවල නීතිමය කටයුතුවල දී දෙපාර්තමේන්තු ප්‍රධානියා සිය නිල නාමයෙන් පෙනී සිටිය යුතුය.`
+      },
+      {
+        q: `6. ඒක පුද්ගල ව්‍යාපාරයක් අයිතිකරුගේ සම්පූර්ණ නමින් හැර වෙනත් නමකින් පවත්වන්නේ නම් ආරම්භ කර දින කීයක් ඇතුළත ලියාපදිංචියට අයදුම්පත් ඉදිරිපත් කළ යුතුද?`,
+        options: [`දින 7ක් ඇතුළත`, `දින 14ක් ඇතුළත`, `දින 21ක් ඇතුළත`, `දින 30ක් ඇතුළත`],
+        answer: 1,
+        explanation: `ඒක පුද්ගල ව්‍යාපාරයක් ආරම්භ කර දින 14ක් ඇතුළත ව්‍යාපාර නාමය ලියාපදිංචිය සඳහා අයදුම්පත් ඉදිරිපත් කළ යුතු වේ.`
+      }
+    ];
+
+    let quizAnswers = new Array(quizQuestions.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let html = '';
+      quizQuestions.forEach((item, qIdx) => {
+        let optsHtml = '';
+        item.options.forEach((opt, oIdx) => {
+          optsHtml += `
+            <button type="button" class="quiz-opt-btn" id="q-${qIdx}-opt-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">
+              ${opt}
+            </button>
+          `;
+        });
+        html += `
+          <div class="quiz-item">
+            <p class="quiz-q">${item.q}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            <div class="quiz-feedback" id="q-fb-${qIdx}" aria-live="polite"></div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      const item = quizQuestions[qIdx];
+      if (!item) return;
+
+      quizAnswers[qIdx] = optIdx;
+      const isCorrect = optIdx === item.answer;
+
+      item.options.forEach((_, i) => {
+        const btn = document.getElementById(`q-${qIdx}-opt-${i}`);
+        if (!btn) return;
+        btn.disabled = true;
+        if (i === item.answer) {
+          btn.classList.add('is-correct');
+        } else if (i === optIdx && !isCorrect) {
+          btn.classList.add('is-wrong');
+        }
+      });
+
+      const fb = document.getElementById(`q-fb-${qIdx}`);
+      if (fb) {
+        fb.classList.add('is-visible', isCorrect ? 'is-correct' : 'is-wrong');
+        fb.innerHTML = `<strong>${isCorrect ? 'නිවැරදියි!' : 'වැරදියි.'}</strong> ${item.explanation}`;
+      }
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const pill = document.getElementById('quiz-score-display');
+      if (!pill) return;
+      let correct = 0;
+      quizAnswers.forEach((ans, idx) => {
+        if (ans === quizQuestions[idx].answer) correct++;
+      });
+      pill.textContent = `ලකුණු: ${correct} / ${quizQuestions.length}`;
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `තහවුරු කිරීමට නැවත ඔබන්න`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `නැවත ආරම්භ කරන්න`;
+      }
+      quizAnswers = new Array(quizQuestions.length).fill(null);
+      renderQuiz();
+    }
+
+    /* ==========================================================
+       6. INITIALIZATION & SCROLL REVEAL
+       ========================================================== */
+    function initScrollReveals() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach((el) => observer.observe(el));
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      selectTaxonomy('ownership');
+      updateComparison();
+      renderAdvisorOutput();
+      checkBusinessNameRule();
+      selectRegStep(1);
+      renderQuiz();
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>
